@@ -20,7 +20,9 @@ class Page(HTMLParser):
             if (v:=a.get(k)): self.links.append((t,k,v))
 pages = {}
 for f in sorted(root.rglob('*.html')):
-    p=Page(); p.feed(f.read_text())
+    p=Page(); p.feed(f.read_text(encoding='utf-8'))
+    if f.name in ('Stack-Ledger.html', 'Cabin_Brief.html'):
+        p.err.append('standalone review file must not be in dist')
     if not p.title or p.h1!=1 or not p.desc: p.err.append(f'title/H1/description {p.title}/{p.h1}/{p.desc}')
     pages[f]=p
 assert (root/'index.html') in pages, 'index.html missing'

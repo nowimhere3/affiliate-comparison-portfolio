@@ -8,8 +8,8 @@ out=here/'dist'
 out.mkdir(exist_ok=True)
 base=sys.argv[1].rstrip('/') if len(sys.argv)>1 else ''
 if base and (not base.startswith('https://') or not urlparse(base).hostname or urlparse(base).path or any(c in base for c in ['?', '#', '"','<','@',' '])): raise SystemExit('Use a bare approved HTTPS origin')
-css=(here/'theme.css').read_text()
-js=(here/'lab.js').read_text()
+css=(here/'theme.css').read_text(encoding='utf-8')
+js=(here/'lab.js').read_text(encoding='utf-8')
 date='2026-12-16'
 p={'HighLevel':'https://www.gohighlevel.com/pricing','Pipedrive':'https://www.pipedrive.com/en/pricing','Systeme.io':'https://systeme.io/pricing','DashThis':'https://dashthis.com/pricing/','AgencyAnalytics':'https://agencyanalytics.com/pricing','Client definition':'https://help.agencyanalytics.com/en/articles/10344666-create-and-manage-clients','Search Atlas':'https://searchatlas.com/pricing/','Kinsta':'https://kinsta.com/pricing/'}
 def refs(*names): return '<div class="sources">' + ''.join(f'<a href="{p[n]}">{n} ↗</a>' for n in names)+'</div>'
@@ -88,8 +88,9 @@ def roundup(single=False):
 def article(i,single=False):
  slug,title,intro,cat,body=chapters[i]
  h='h2' if single else 'h1'
- return f'<article id="{slug}"><div class="text"><div class="eyebrow">{cat} / Comparison 0{i+1}</div><{h}>{title}</{h}><p class="lead">{intro}</p>'+ (disclosure if i>0 else '<p class="mini">Plan research · Untracked vendor references · USD / annual billing</p>')+(body if single else body.replace('<h3>','<h2 class="question">').replace('</h3>','</h2>'))+('<a class="cta" href="#calc">Check your own costs ↓</a>' if i==0 else '')+'</div></article>'
-def render(slug,title,desc,body):
+ extra_note='<p class="mini">Plan research · Untracked vendor references · USD / annual billing</p>' if i==0 else ''
+ return f'<article id="{slug}"><div class="text"><div class="eyebrow">{cat} / Comparison 0{i+1}</div><{h}>{title}</{h}><p class="lead">{intro}</p>{disclosure}{extra_note}'+(body if single else body.replace('<h3>','<h2 class="question">').replace('</h3>','</h2>'))+('<a class="cta" href="#calc">Check your own costs ↓</a>' if i==0 else '')+'</div></article>'
+def render(slug,title,desc,body,standalone=False):
  if slug and 'id="crm-shortlist"' not in body: home_crm='index.html'
  else: home_crm=''
  payload=json.dumps(comparison_data)
@@ -100,8 +101,8 @@ def render(slug,title,desc,body):
  if slug.startswith('review-'):
   vendor=next(v for v in crm.products if 'review-'+v['id']==slug)
   schema['about']={'@type':'SoftwareApplication','name':vendor['name'],'url':vendor['url']}
- if base: schema['url']=link
- canonical=f'<link rel="canonical" href="{link}">' if base else '<meta name="robots" content="noindex,nofollow">'
+ if base and not standalone: schema['url']=link
+ canonical=f'<link rel="canonical" href="{link}">' if (base and not standalone) else '<meta name="robots" content="noindex,nofollow">'
  return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stack Ledger</title><meta name="description" content="{escape(desc)}">{canonical}<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta name="theme-color" content="#090b09"><script type="application/ld+json">{json.dumps(schema)}</script><style>{css}</style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap" id="top"><header><a class="brand" href="{home}#top" aria-label="Stack Ledger home"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path d="M1 27L20 18L39 27L20 37Z" fill="#13283b"/><path d="M1 20L20 11L39 20L20 30Z" fill="#d5ff48" stroke="#13283b"/><path d="M1 13L20 4L39 13L20 23Z" fill="#83b590"/></svg>Stack Ledger</a>
 <nav aria-label="Main"><a href="{home_crm}#crm-shortlist">CRM picks</a><a href="{home}#directory">All tools</a><a href="{home}#guides">Guides</a><a href="{home}#calc">Calculator</a><a href="{demo_link}#demo">Walkthrough</a><a href="#method">Method</a></nav></header>
 <div class="meta"><span>Business software field guide &nbsp; / &nbsp; 01</span><span>Pricing checked · 16 Dec 2026</span></div><main id="main" tabindex="-1">{body}{method}</main>
@@ -109,13 +110,17 @@ def render(slug,title,desc,body):
 title='Software costs for small agencies: CRM, funnels and reporting'
 desc='Compare four CRMs by sales job, starting price, billing basis and feature limits. Explore software buying guides and model client reporting costs.'
 crm_pages=crm.topics(disclosure)
-(out/'index.html').write_text(render('',title,desc,crm.homepage()+disclosure+crm.shortlist()+directory+calc+roundup()+demo))
-for slug,(t,d,b) in crm_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,b))
-for i,(slug,t,d,*_) in enumerate(chapters): (out/(slug+'.html')).write_text(render(slug,t,d,article(i)+(calc if not i else '')+roundup()))
-(here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+''.join(b for t,d,b in crm.topics(disclosure,True).values())))
+(out/'index.html').write_text(render('',title,desc,crm.homepage()+disclosure+crm.shortlist()+directory+calc+roundup()+demo),encoding='utf-8')
+for slug,(t,d,b) in crm_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,b),encoding='utf-8')
+for i,(slug,t,d,*_) in enumerate(chapters): (out/(slug+'.html')).write_text(render(slug,t,d,article(i)+(calc if not i else '')+roundup()),encoding='utf-8')
+(out/'Stack-Ledger.html').unlink(missing_ok=True)
 if base:
- (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
- (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in ['']+[v[0]+'.html' for v in chapters]+[slug+'.html' for slug in crm_pages])+'</urlset>')
+ (here/'Stack-Ledger.html').unlink(missing_ok=True)
 else:
- (out/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+ (here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+''.join(b for t,d,b in crm.topics(disclosure,True).values()),standalone=True),encoding='utf-8')
+if base:
+ (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n',encoding='utf-8')
+ (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in ['']+[v[0]+'.html' for v in chapters]+[slug+'.html' for slug in crm_pages])+'</urlset>',encoding='utf-8')
+else:
+ (out/'robots.txt').write_text('User-agent: *\nDisallow: /\n',encoding='utf-8')
  (out/'sitemap.xml').unlink(missing_ok=True)

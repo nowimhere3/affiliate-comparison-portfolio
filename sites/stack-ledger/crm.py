@@ -3,7 +3,7 @@ from html import escape as e
 from pathlib import Path
 import json
 
-products=json.loads(Path(__file__).with_name('crm.json').read_text())
+products=json.loads(Path(__file__).with_name('crm.json').read_text(encoding='utf-8'))
 labels={'yes':'Listed on entry tier','other':'Different plan','conditional':'Conditional','unknown':'Not verified'}
 keys=['Contact and deal tracking','Full email inbox sync','Automation','Native two-way SMS','Permanent free option']
 assert len({v['id'] for v in products}) == len(products)

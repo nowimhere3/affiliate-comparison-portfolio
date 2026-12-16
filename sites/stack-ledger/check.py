@@ -1,9 +1,10 @@
 from pathlib import Path
 import re,json
-assert Path('dist/robots.txt').read_text() == 'User-agent: *\nDisallow: /\n'
+assert Path('dist/robots.txt').read_text(encoding='utf-8') == 'User-agent: *\nDisallow: /\n'
 assert not Path('dist/sitemap.xml').exists()
+assert not Path('dist/Stack-Ledger.html').exists()
 for path in [Path('Stack-Ledger.html'), *Path('dist').glob('*.html')]:
- s=path.read_text()
+ s=path.read_text(encoding='utf-8')
  assert s.count('<h1>')==1
  assert '<meta name="robots" content="noindex,nofollow">' in s
  assert 'rel="canonical"' not in s
@@ -12,7 +13,7 @@ for path in [Path('Stack-Ledger.html'), *Path('dist').glob('*.html')]:
  for href in re.findall(r' href="([^"]+)"',s):
   if href.startswith('https://'):continue
   name,_,id=href.partition('#')
-  target=(path.parent/name if name else path).read_text()
+  target=(path.parent/name if name else path).read_text(encoding='utf-8')
   assert not id or f'id="{id}"' in target
  print('Pass:',path)
 
@@ -32,10 +33,13 @@ class Rendered(HTMLParser):
         if not self.skip and data.strip(): self.text.append(data.strip())
 def no_js(path, descriptions, links):
     doc=Rendered()
-    doc.feed(Path(path).read_text())
+    doc.feed(Path(path).read_text(encoding='utf-8'))
     assert all(x in ' '.join(doc.text) for x in descriptions), path
     assert all(x in doc.links for x in links), path
 no_js('dist/index.html',['Compare CRMs.','Four small-team jobs','Price your reporting setup.'],['best-crm-software.html','compare-crm-software.html','review-pipedrive.html'])
 no_js('dist/compare-crm-software.html',['Not verified','Different plan','Conditional','Not included:','Check mailbox integration'],['review-zoho-crm.html','review-highlevel.html','review-hubspot.html','review-pipedrive.html'])
 no_js('dist/review-pipedrive.html',['Who should shortlist it?','Where does the fit break?','One practical test before you buy'],['https://www.pipedrive.com/en/pricing'])
+for slug in ['dashthis-vs-agencyanalytics','highlevel-vs-pipedrive','systeme-io-vs-highlevel']:
+    html=Path('dist',slug+'.html').read_text(encoding='utf-8')
+    assert 'How we’re funded:' in html.split('<h2 class="question">',1)[0], slug
 print('Core comparison and review evidence present as HTML without JavaScript')
