@@ -1,0 +1,120 @@
+{
+  "opportunities": [
+    {
+      "id": "CB-OPP-001",
+      "publication": "cabin-brief",
+      "topic_key": "cta-operator-verification",
+      "source_mode": "buying_intent",
+      "title": "How to verify a Canadian private charter operator licence before wiring a deposit",
+      "awareness_stage": 5,
+      "market_sophistication": 4,
+      "buyer_segment": "owner-finance",
+      "buying_trigger": "Receiving a broker wire instruction before the operating carrier is named",
+      "frustrations": ["Broker names vs actual Air Operator Certificate (AOC) holder are often unclear on quotes"],
+      "objections": ["Broker deposit insolvency and unlicensed charter risk"],
+      "desired_outcome": "Step-by-step verification checklist against the CTA air carrier register",
+      "lifecycle_job": "verify",
+      "relevant_offer": "",
+      "next_action": "Use Cabin Brief's 6-question checklist before paying any deposit",
+      "action_type": "improve_existing_page",
+      "recommended_format": "implementation_guide",
+      "target_slug": "calgary-vancouver-charter.html",
+      "long_tail_queries": ["check air charter operator licence canada", "verify private jet broker canada"],
+      "conversational_prompts": ["How do I check if a Canadian charter company is actually licensed to operate our flight?"],
+      "evidence_items": [
+        {"kind": "regulatory_register", "source": "https://portail-portal.otc-cta.gc.ca/en/air-carrier-licences", "date": "2026-12-16", "summary": "Official CTA register lists licensed air carriers.", "is_observed": true}
+      ],
+      "scoring_inputs": {"demand_evidence": 2, "commercial_relevance": 2, "purchase_proximity": 3, "competitor_gap": 3, "original_contribution": 3, "distribution_potential": 2, "coverage_gap": 1, "offer_availability": 0, "effort": 1},
+      "status": "discovered"
+    },
+    {
+      "id": "CB-OPP-002",
+      "publication": "cabin-brief",
+      "topic_key": "privjet-empty-leg-attribution",
+      "source_mode": "buying_intent",
+      "title": "Empty-leg charter vs full charter: backup costs, cancellation risk, and fee disclosure",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "flexible-leisure",
+      "buying_trigger": "Seeing a 50-75% discounted repositioning flight on an empty-leg marketplace",
+      "frustrations": ["Empty-leg service fees paid before carrier name disclosure on marketplaces"],
+      "objections": ["Schedule-critical meetings cannot absorb short-notice empty-leg cancellations"],
+      "desired_outcome": "Quantify backup flight risk alongside headline empty-leg savings",
+      "lifecycle_job": "compare",
+      "relevant_offer": "privjet",
+      "next_action": "Compare quotes in Cabin Brief worksheet; check PrivJet once partner approval is active",
+      "action_type": "improve_existing_page",
+      "recommended_format": "commercial_comparison",
+      "target_slug": "empty-leg-vs-charter.html",
+      "long_tail_queries": ["empty leg flight cancellation risk", "privjet service fee empty leg"],
+      "conversational_prompts": ["Is an empty-leg flight safe to book for a fixed-date meeting in Canada?"],
+      "evidence_items": [
+        {"kind": "vendor_doc", "source": "https://www.privjet.net/en/guides/how-to-book-an-empty-leg", "date": "2026-12-16", "summary": "PrivJet empty-leg process releases carrier details after service fee payment.", "is_observed": true}
+      ],
+      "scoring_inputs": {"demand_evidence": 2, "commercial_relevance": 3, "purchase_proximity": 3, "competitor_gap": 2, "original_contribution": 2, "distribution_potential": 1, "coverage_gap": 1, "offer_availability": 1, "effort": 1},
+      "status": "discovered"
+    },
+    {
+      "id": "CB-OPP-003",
+      "publication": "cabin-brief",
+      "topic_key": "charter-hidden-fees-deicing",
+      "source_mode": "buying_intent",
+      "title": "Winter de-icing, positioning, and post-flight billing exclusions in Canadian charter quotes",
+      "awareness_stage": 5,
+      "market_sophistication": 5,
+      "buyer_segment": "executive-assistant",
+      "buying_trigger": "Comparing two charter quotes where Quote A looks cheaper before winter extras",
+      "frustrations": ["De-icing and crew overnight charges billed after landing can erase quote savings"],
+      "objections": ["Unbudgeted post-trip invoices rejected by corporate finance"],
+      "desired_outcome": "Normalize Quote A vs Quote B in Cabin Brief's worksheet and send identical RFP terms",
+      "lifecycle_job": "price",
+      "relevant_offer": "jettly",
+      "next_action": "Enter extras in Cabin Brief quote worksheet and copy standardized questions",
+      "action_type": "strengthen_internal_linking",
+      "recommended_format": "pricing_guide",
+      "target_slug": "compare-charter-quotes.html",
+      "long_tail_queries": ["private jet de-icing cost canada", "charter quote hidden fees"],
+      "conversational_prompts": ["How much does winter de-icing add to a Canadian private jet charter quote?"],
+      "evidence_items": [
+        {"kind": "vendor_doc", "source": "https://www.flyvictor.com/en-gb/faq/chartering-flight/", "date": "2026-12-16", "summary": "Victor FAQ notes de-icing and certain extras can remain outside initial quote.", "is_observed": true}
+      ],
+      "scoring_inputs": {"demand_evidence": 1, "commercial_relevance": 2, "purchase_proximity": 3, "competitor_gap": 2, "original_contribution": 2, "distribution_potential": 2, "coverage_gap": 1, "offer_availability": 1, "effort": 1},
+      "status": "discovered"
+    }
+  ],
+  "interceptor_seeds": [
+    {
+      "opp_id": "CB-INT-001",
+      "term": "Empty-leg flight",
+      "topic_key": "empty-leg-flight",
+      "buyer_segment": "flexible-leisure",
+      "business_problem": "Travelers mistake empty-leg discounts for guaranteed scheduled departures",
+      "desired_outcome": "Understand repositioning dependency and backup requirements before paying a service fee",
+      "buying_trigger": "Seeing discounted one-way private flight listings between Canadian hubs",
+      "relevant_offer": "privjet",
+      "next_action": "Read empty-leg risk guide before requesting a flight"
+    },
+    {
+      "opp_id": "CB-INT-002",
+      "term": "Jet card",
+      "topic_key": "jet-card-definition",
+      "buyer_segment": "owner-finance",
+      "business_problem": "Buyers prepay six-figure balances without noticing peak-day surcharges or non-refundable rules",
+      "desired_outcome": "Compare prepaid jet-card hourly math against on-demand charter quotes",
+      "buying_trigger": "Flying 15-30 hours/year and being pitched a prepaid membership",
+      "relevant_offer": "jettly",
+      "next_action": "Compare Jettly jet card terms against on-demand charter baseline"
+    },
+    {
+      "opp_id": "CB-INT-003",
+      "term": "Aircraft repositioning",
+      "topic_key": "aircraft-repositioning",
+      "buyer_segment": "executive-assistant",
+      "business_problem": "Local-sounding brokers still bill ferry/positioning hours when no aircraft sits at your departure airport",
+      "desired_outcome": "Ask Question 1 on aircraft base location before comparing quote totals",
+      "buying_trigger": "Two quotes for the same route differing by $4,000+",
+      "relevant_offer": "",
+      "next_action": "Copy Cabin Brief's 6-question RFP checklist"
+    }
+  ]
+}

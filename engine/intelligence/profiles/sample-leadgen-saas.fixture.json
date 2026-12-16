@@ -1,0 +1,44 @@
+{
+  "id": "sample-leadgen-saas-fixture",
+  "name": "Sample AI DevOps Product (Direct Lead-Gen Portability Fixture)",
+  "monetization_model": "direct_lead",
+  "is_fixture": true,
+  "local_dist_relpath": null,
+  "business_objectives": [
+    "Demonstrate independent consumption of engine/intelligence without Stack Ledger or Cabin Brief assumptions",
+    "Convert engineering leads encountering AI coding workflow failures into direct product trials or architecture demos"
+  ],
+  "products_and_offers": [
+    {"id": "sample-harness", "name": "Direct Product Trial / Demo", "category": "AI agent orchestration & verification", "link_mode": "direct"}
+  ],
+  "target_audiences": [
+    {"segment": "solo-builder", "description": "Developer hitting context loss and broken diffs with AI coding tools"},
+    {"segment": "engineering-lead", "description": "Team lead evaluating deterministic multi-agent workflows and tool integration"}
+  ],
+  "awareness_stages_enabled": [1, 2, 3, 4, 5],
+  "market_sophistication": 3,
+  "conversion_objectives": {
+    "stage_1_2": "Clarify emerging terminology and diagnose workflow reliability failure",
+    "stage_3_4": "Compare structured orchestration vs ad-hoc prompt loops",
+    "stage_5": "Book architecture walkthrough or start direct workspace trial"
+  },
+  "content_inventory": [
+    {"slug": "index", "topic_key": "product-overview", "lifecycle_job": "compare", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "is_anchor_pillar": true, "supporting_gaps": ["MCP server primer", "AI agent harness architecture"], "links_to": ["demo"]}
+  ],
+  "evidence_sources": [
+    "Primary developer documentation, specification repos, and release changelogs",
+    "First-party product demo bookings and signup logs"
+  ],
+  "editorial_requirements": [
+    "Never invent benchmark speedups or customer case metrics",
+    "Clearly mark fixture examples as non-production demonstrations"
+  ],
+  "publishing_restrictions": [
+    "Fixture only: do not deploy or execute live lead capture"
+  ],
+  "distribution_channels": [
+    "youtube",
+    "newsletters",
+    "communities"
+  ]
+}

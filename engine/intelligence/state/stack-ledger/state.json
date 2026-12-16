@@ -1,0 +1,2387 @@
+{
+  "publication": "stack-ledger",
+  "as_of_date": "2026-12-16",
+  "merge_stats": {
+    "added": 0,
+    "merged": 18,
+    "total": 18
+  },
+  "opportunities": [
+    {
+      "id": "SL-OPP-006",
+      "publication": "stack-ledger",
+      "topic_key": "saas-mode-breakeven",
+      "source_mode": "buying_intent",
+      "title": "HighLevel $297 Unlimited vs $497 SaaS Mode: how many clients break even?",
+      "awareness_stage": 4,
+      "market_sophistication": 5,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Considering upgrading from Unlimited to Agency Pro to resell software subscriptions",
+      "frustrations": [
+        "Paying $2,400/yr extra before client rebilling margin covers the upgrade"
+      ],
+      "objections": [
+        "At-cost rebilling already exists on $297 Unlimited"
+      ],
+      "desired_outcome": "Calculate client count required to justify the +$200/mo SaaS Mode step-up",
+      "lifecycle_job": "compare",
+      "relevant_offer": "highlevel",
+      "next_action": "Compare Unlimited vs SaaS Pro inside HighLevel calculator",
+      "action_type": "create_new_resource",
+      "recommended_format": "commercial_comparison",
+      "long_tail_queries": [
+        "highlevel unlimited vs saas pro",
+        "is gohighlevel 497 plan worth it"
+      ],
+      "conversational_prompts": [
+        "How many SaaS clients do I need before HighLevel $497 beats $297?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.gohighlevel.com/pricing",
+          "date": "2026-12-16",
+          "summary": "$297 at-cost rebilling vs $497 SaaS Configurator + markup.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 3,
+        "original_contribution": 3,
+        "distribution_potential": 3,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|saas-mode-breakeven|compare|small-agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 21,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 3,
+          "original_contribution": 3,
+          "distribution_potential": 3,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-002",
+      "publication": "stack-ledger",
+      "topic_key": "highlevel-total-cost",
+      "source_mode": "buying_intent",
+      "title": "HighLevel real monthly cost: base tiers, LC Phone, A2P & AI fees",
+      "awareness_stage": 5,
+      "market_sophistication": 5,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Comparing Starter $97 vs Unlimited $297 vs SaaS Pro $497 before starting a 14-day trial",
+      "frustrations": [
+        "Advertised $97 base price hides wallet top-ups for SMS, voice, and sub-account #4 jump"
+      ],
+      "objections": [
+        "Fear of unpredictable usage bills"
+      ],
+      "desired_outcome": "Know exact monthly and annual cost for team/client count",
+      "lifecycle_job": "price",
+      "relevant_offer": "highlevel",
+      "next_action": "Run interactive calculator scenario and complete 6-step trial checklist",
+      "action_type": "produce_distribution_asset",
+      "recommended_format": "interactive_calculator",
+      "target_slug": "highlevel-real-cost.html",
+      "long_tail_queries": [
+        "gohighlevel real monthly cost",
+        "highlevel starter vs unlimited",
+        "highlevel lc phone pricing"
+      ],
+      "conversational_prompts": [
+        "What will HighLevel bill me monthly for 3 sub-accounts, 4500 texts, and 25000 emails?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.gohighlevel.com/pricing",
+          "date": "2026-12-16",
+          "summary": "Starter $97 (3 sub-accounts), Unlimited $297, Agency Pro $497.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 3,
+        "original_contribution": 3,
+        "distribution_potential": 3,
+        "coverage_gap": 0,
+        "offer_availability": 3,
+        "effort": 0
+      },
+      "status": "published",
+      "fingerprint": "stack-ledger|highlevel-total-cost|price|small-agency-owner",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 20,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 3,
+          "original_contribution": 3,
+          "distribution_potential": 3,
+          "coverage_gap": 0,
+          "offer_availability": 3,
+          "effort_subtracted": 0
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-005",
+      "publication": "stack-ledger",
+      "topic_key": "highlevel-ai-employee",
+      "source_mode": "buying_intent",
+      "title": "HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even",
+      "awareness_stage": 5,
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Evaluating whether flat-rate AI Employee saves money over per-minute Voice AI",
+      "frustrations": [
+        "Confusion that $97 Unlimited AI still bills LC Phone carrier minutes separately"
+      ],
+      "objections": [
+        "Paying $50-$97/mo per sub-account when call/chat volume is low"
+      ],
+      "desired_outcome": "Know exact monthly call minutes and chat counts where Growth or Unlimited breaks even",
+      "lifecycle_job": "price",
+      "relevant_offer": "highlevel",
+      "next_action": "Toggle AI Employee tiers inside HighLevel Real Cost Calculator",
+      "action_type": "create_new_resource",
+      "recommended_format": "pricing_guide",
+      "long_tail_queries": [
+        "gohighlevel ai employee pricing",
+        "highlevel voice ai cost per minute"
+      ],
+      "conversational_prompts": [
+        "When does HighLevel AI Employee $97 Unlimited beat pay-per-use?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/155000003908-how-to-enable-and-bill-ai-employee",
+          "date": "2026-12-16",
+          "summary": "Growth $50 (1k msgs, 100 voice min); Unlimited $97 fair use; telephony separate.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 3,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 2,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|highlevel-ai-employee|price|local-service-business",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 19,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 3,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 2,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-010",
+      "publication": "stack-ledger",
+      "topic_key": "migrate-clickfunnels-systeme",
+      "source_mode": "buying_intent",
+      "title": "How to migrate from ClickFunnels or Kajabi to Systeme.io (checklist & free migration rules)",
+      "awareness_stage": 5,
+      "market_sophistication": 4,
+      "buyer_segment": "solo-consultant",
+      "buying_trigger": "ClickFunnels/Kajabi renewal shock for solo creators",
+      "frustrations": [
+        "Losing checkout links, domain DNS, or course access during migration"
+      ],
+      "objections": [
+        "Does free migration apply to monthly Startup plans or only Unlimited/annual?"
+      ],
+      "desired_outcome": "Safe cutover plan with zero broken opt-ins",
+      "lifecycle_job": "migrate",
+      "relevant_offer": "systeme-io",
+      "next_action": "Review Systeme.io plans and start free test account",
+      "action_type": "create_new_resource",
+      "recommended_format": "migration_checklist",
+      "long_tail_queries": [
+        "migrate clickfunnels to systeme.io",
+        "systeme.io free migration requirements"
+      ],
+      "conversational_prompts": [
+        "What transfers and what breaks moving from ClickFunnels to Systeme.io?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://systeme.io/free-migration",
+          "date": "2026-12-16",
+          "summary": "Vendor publishes migration conditions tied to plan tier.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|migrate-clickfunnels-systeme|migrate|solo-consultant",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 18,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-003",
+      "publication": "stack-ledger",
+      "topic_key": "pipedrive-to-highlevel",
+      "source_mode": "buying_intent",
+      "title": "How to migrate from Pipedrive to HighLevel without losing deal history",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Pipedrive seat bill rising above $117/mo or needing native SMS workflows",
+      "frustrations": [
+        "CSV imports drop deal notes, stage timestamps, or owner assignments"
+      ],
+      "objections": [
+        "Fear of breaking active sales follow-up during CRM switch"
+      ],
+      "desired_outcome": "Clean field-mapping and parallel-run migration checklist",
+      "lifecycle_job": "migrate",
+      "relevant_offer": "highlevel",
+      "next_action": "Follow migration checklist in 14-day trial before cancelling Pipedrive",
+      "action_type": "create_new_resource",
+      "recommended_format": "migration_checklist",
+      "target_slug": "migrate-pipedrive-to-highlevel.html",
+      "long_tail_queries": [
+        "migrate pipedrive to gohighlevel",
+        "export pipedrive deals to highlevel"
+      ],
+      "conversational_prompts": [
+        "What breaks when migrating pipelines and deal notes from Pipedrive to HighLevel?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.pipedrive.com/en/pricing",
+          "date": "2026-12-16",
+          "summary": "Distinct deal vs opportunity schema and billing models.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|pipedrive-to-highlevel|migrate|small-agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 18,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-011",
+      "publication": "stack-ledger",
+      "topic_key": "dashthis-11th-dashboard",
+      "source_mode": "buying_intent",
+      "title": "DashThis vs AgencyAnalytics: the 11th dashboard cost jump & client slot math",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Adding an 11th client report or 41st connected data source",
+      "frustrations": [
+        "Tier jump from $139/mo to $279/mo for a single extra dashboard"
+      ],
+      "objections": [
+        "Whether reusing ad accounts counts against DashThis source limits"
+      ],
+      "desired_outcome": "Model exact dashboard/client crossover and share with ops lead",
+      "lifecycle_job": "compare",
+      "relevant_offer": "dashthis",
+      "next_action": "Run Reporting Cost Calculator and copy scenario link",
+      "action_type": "produce_distribution_asset",
+      "recommended_format": "interactive_calculator",
+      "target_slug": "dashthis-vs-agencyanalytics.html",
+      "long_tail_queries": [
+        "dashthis vs agencyanalytics",
+        "dashthis 11 dashboards price"
+      ],
+      "conversational_prompts": [
+        "With 10 clients and 11 dashboards, is DashThis or AgencyAnalytics cheaper?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://dashthis.com/pricing/",
+          "date": "2026-12-16",
+          "summary": "Individual $44 (3/15), Professional $139 (10/40), Business $279 (25/100).",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 2,
+        "purchase_proximity": 3,
+        "competitor_gap": 3,
+        "original_contribution": 3,
+        "distribution_potential": 3,
+        "coverage_gap": 0,
+        "offer_availability": 2,
+        "effort": 0
+      },
+      "status": "published",
+      "fingerprint": "stack-ledger|dashthis-11th-dashboard|compare|small-agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 18,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 2,
+          "purchase_proximity": 3,
+          "competitor_gap": 3,
+          "original_contribution": 3,
+          "distribution_potential": 3,
+          "coverage_gap": 0,
+          "offer_availability": 2,
+          "effort_subtracted": 0
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-001",
+      "publication": "stack-ledger",
+      "topic_key": "a2p-10dlc-highlevel",
+      "source_mode": "interceptor",
+      "title": "What is A2P 10DLC? HighLevel SMS registration costs, timelines, and recurring fees",
+      "awareness_stage": 2,
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Texts blocked by US carriers or unexpected Trust Center registration charges during setup",
+      "frustrations": [
+        "Texts failing delivery before brand/campaign registration",
+        "Confusion over Sole Proprietor vs Standard monthly pass-through fees"
+      ],
+      "objections": [
+        "Extra regulatory paperwork and hidden $22.50-$64 setup + $2.10-$10.50/mo carrier fees"
+      ],
+      "desired_outcome": "Understand exact A2P 10DLC requirements and budget true SMS costs before launching HighLevel",
+      "lifecycle_job": "implement",
+      "relevant_offer": "highlevel",
+      "next_action": "Model A2P + SMS usage in HighLevel Real Cost Calculator or review HighLevel checklist",
+      "action_type": "create_new_resource",
+      "recommended_format": "implementation_guide",
+      "target_slug": "a2p-10dlc-guide.html",
+      "long_tail_queries": [
+        "what is a2p 10dlc",
+        "gohighlevel a2p 10dlc cost",
+        "highlevel a2p registration fee"
+      ],
+      "conversational_prompts": [
+        "What is A2P 10DLC and what does HighLevel charge per month for US SMS registration?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/155000000575-a2p-10dlc-messaging-fees-registration-monthly-carrier-costs",
+          "date": "2026-12-16",
+          "summary": "TCR pass-through ~$22.50-$64.00 setup and ~$2.10-$10.50/mo campaign fees.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 2,
+        "competitor_gap": 3,
+        "original_contribution": 3,
+        "distribution_potential": 2,
+        "coverage_gap": 0,
+        "offer_availability": 3,
+        "effort": 0
+      },
+      "status": "published",
+      "fingerprint": "stack-ledger|a2p-10dlc-highlevel|implement|local-service-business",
+      "awareness_label": "Problem aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 18,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 2,
+          "competitor_gap": 3,
+          "original_contribution": 3,
+          "distribution_potential": 2,
+          "coverage_gap": 0,
+          "offer_availability": 3,
+          "effort_subtracted": 0
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-004",
+      "publication": "stack-ledger",
+      "topic_key": "hubspot-free-cliff",
+      "source_mode": "buying_intent",
+      "title": "HubSpot Free to Paid price cliff: what happens at 3 users or 1,001 contacts",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Adding a third teammate or exceeding HubSpot's 1,000-contact free tier ceiling",
+      "frustrations": [
+        "Sudden upgrade shock when outgrowing HubSpot Free CRM"
+      ],
+      "objections": [
+        "Whether to upgrade HubSpot or switch to Zoho Free, Pipedrive Lite, or HighLevel"
+      ],
+      "desired_outcome": "Compare exact cost of staying on HubSpot vs migrating at 3-5 users",
+      "lifecycle_job": "price",
+      "relevant_offer": "hubspot",
+      "next_action": "Compare HubSpot vs Zoho vs Pipedrive in CRM pricing table",
+      "action_type": "create_new_resource",
+      "recommended_format": "pricing_guide",
+      "long_tail_queries": [
+        "hubspot free crm 1000 contact limit",
+        "hubspot 3 users cost"
+      ],
+      "conversational_prompts": [
+        "My team hit HubSpot Free's 2-user and 1,000-contact cap\u2014what is cheapest next?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.hubspot.com/products/crm",
+          "date": "2026-12-16",
+          "summary": "HubSpot Free listed up to 2 users and 1,000 contacts.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 2,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|hubspot-free-cliff|price|small-agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 17,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-009",
+      "publication": "stack-ledger",
+      "topic_key": "systeme-free-limits",
+      "source_mode": "buying_intent",
+      "title": "Can Systeme.io Free run my first funnel? Limits checklist (2,000 contacts vs 1 automation rule)",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "solo-consultant",
+      "buying_trigger": "Launching a first lead magnet without paying $97/mo for an all-in-one CRM",
+      "frustrations": [
+        "Unclear whether 1 automation rule and 1 email campaign block real launches"
+      ],
+      "objections": [
+        "Outgrowing free tier mid-campaign"
+      ],
+      "desired_outcome": "Verify exact free-plan ceiling before signing up",
+      "lifecycle_job": "verify",
+      "relevant_offer": "systeme-io",
+      "next_action": "Check Systeme.io Free vs Startup $17/mo table",
+      "action_type": "improve_existing_page",
+      "recommended_format": "troubleshooting_resource",
+      "target_slug": "systeme-io-vs-highlevel.html",
+      "long_tail_queries": [
+        "systeme.io free plan limits",
+        "is systeme.io free actually usable"
+      ],
+      "conversational_prompts": [
+        "Can I run a lead magnet and welcome sequence on Systeme.io Free?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://systeme.io/pricing",
+          "date": "2026-12-16",
+          "summary": "Free lists 2,000 contacts, 3 funnels, 1 automation rule, 1 email campaign.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 1,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|systeme-free-limits|verify|solo-consultant",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 17,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 1,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-016",
+      "publication": "stack-ledger",
+      "topic_key": "pipedrive-lite-vs-growth",
+      "source_mode": "buying_intent",
+      "title": "Pipedrive Lite ($14/seat) vs Growth ($39/seat): when email sync flips the bill past HighLevel",
+      "awareness_stage": 5,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Needing automated nurturing sequences for a 3-rep sales desk",
+      "frustrations": [
+        "Lite omits full email sync and automated nurturing sequences, nearly tripling seat price on Growth"
+      ],
+      "objections": [
+        "3 Growth seats ($117/mo annual) cost more base than HighLevel Starter ($97/mo)"
+      ],
+      "desired_outcome": "Know exact seat count where Pipedrive Growth loses to HighLevel Starter",
+      "lifecycle_job": "price",
+      "relevant_offer": "pipedrive",
+      "next_action": "Compare Pipedrive Growth vs HighLevel in CRM pricing guide",
+      "action_type": "improve_existing_page",
+      "recommended_format": "pricing_guide",
+      "target_slug": "highlevel-vs-pipedrive.html",
+      "long_tail_queries": [
+        "pipedrive lite vs growth",
+        "pipedrive 3 seats real cost"
+      ],
+      "conversational_prompts": [
+        "Do 3 sales reps need Pipedrive Growth for email sequences or is Lite enough?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.pipedrive.com/en/pricing",
+          "date": "2026-12-16",
+          "summary": "Lite $14/seat annual; Growth $39/seat annual.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 1,
+        "offer_availability": 2,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|pipedrive-lite-vs-growth|price|small-agency-owner",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 15,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 1,
+          "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-012",
+      "publication": "stack-ledger",
+      "topic_key": "looker-studio-vs-paid-reporting",
+      "source_mode": "buying_intent",
+      "title": "Free Looker Studio vs paid client reporting tools: when connectors cost more than DashThis",
+      "awareness_stage": 3,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Client asking for Meta Ads + Google Ads combined in automated PDF/portal",
+      "frustrations": [
+        "Looker Studio is free for Google tools but requires paid Supermetrics/Coupler connectors for Meta/LinkedIn"
+      ],
+      "objections": [
+        "Time spent fixing broken Looker connectors vs $44/mo DashThis"
+      ],
+      "desired_outcome": "Decide honestly when free Looker Studio is enough",
+      "lifecycle_job": "compare",
+      "relevant_offer": "dashthis",
+      "next_action": "Compare DashThis Individual $44 vs Looker + paid connector cost",
+      "action_type": "create_new_resource",
+      "recommended_format": "commercial_comparison",
+      "long_tail_queries": [
+        "looker studio vs dashthis",
+        "free client reporting vs paid"
+      ],
+      "conversational_prompts": [
+        "Is free Looker Studio enough for 5 clients if I also run Meta Ads?"
+      ],
+      "evidence_items": [],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 2,
+        "purchase_proximity": 2,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 2,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|looker-studio-vs-paid-reporting|compare|small-agency-owner",
+      "awareness_label": "Solution aware",
+      "evidence_status": "hypothesis",
+      "priority": {
+        "internal_priority_score": 15,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 2,
+          "purchase_proximity": 2,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-015",
+      "publication": "stack-ledger",
+      "topic_key": "crm-vs-funnel-builder",
+      "source_mode": "buying_intent",
+      "title": "Do I need a CRM, a funnel builder, or both? Decision tree for solo & small teams",
+      "awareness_stage": 3,
+      "market_sophistication": 3,
+      "buyer_segment": "solo-consultant",
+      "buying_trigger": "Having an opt-in form with zero lead follow-up or deal stage tracking",
+      "frustrations": [
+        "Buying a heavy CRM when only a landing page + 1 email sequence is needed"
+      ],
+      "objections": [
+        "Paying for overlapping subscriptions"
+      ],
+      "desired_outcome": "Pick Systeme.io Free, Pipedrive Lite, or HighLevel Starter cleanly",
+      "lifecycle_job": "compare",
+      "relevant_offer": "systeme-io",
+      "next_action": "Compare Systeme vs HighLevel or Pipedrive shortlist",
+      "action_type": "create_new_resource",
+      "recommended_format": "educational_article",
+      "long_tail_queries": [
+        "crm vs funnel builder",
+        "do i need a crm or landing page builder"
+      ],
+      "conversational_prompts": [
+        "I have a contact form and no follow-up system. Do I need a CRM or a funnel builder?"
+      ],
+      "evidence_items": [],
+      "scoring_inputs": {
+        "demand_evidence": 0,
+        "commercial_relevance": 2,
+        "purchase_proximity": 2,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|crm-vs-funnel-builder|compare|solo-consultant",
+      "awareness_label": "Solution aware",
+      "evidence_status": "hypothesis",
+      "priority": {
+        "internal_priority_score": 15,
+        "factors": {
+          "demand_evidence": 0,
+          "commercial_relevance": 2,
+          "purchase_proximity": 2,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-INT-001",
+      "publication": "stack-ledger",
+      "topic_key": "crm-sub-account",
+      "source_mode": "interceptor",
+      "title": "CRM sub-account: what it means, real cost, and when it matters",
+      "terminology_seed": "CRM sub-account",
+      "awareness_stage": 2,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Onboarding a 3rd or 4th client onto a single CRM subscription",
+      "frustrations": [
+        "Agencies mixing multiple clients in one CRM workspace risk leaking contacts and breaking reporting"
+      ],
+      "objections": [
+        "Unclear whether CRM sub-account applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Understand sub-account isolation and why HighLevel Starter caps at 3 sub-accounts",
+      "lifecycle_job": "educate",
+      "relevant_offer": "highlevel",
+      "next_action": "Model sub-account thresholds in HighLevel Real Cost Calculator",
+      "action_type": "create_new_resource",
+      "recommended_format": "glossary_terminology",
+      "long_tail_queries": [
+        "what is crm sub-account",
+        "crm sub-account cost"
+      ],
+      "conversational_prompts": [
+        "Explain CRM sub-account in plain English and whether a small business actually needs it."
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.gohighlevel.com/pricing",
+          "date": "2026-12-16",
+          "summary": "Starter includes 3 sub-accounts; Unlimited removes sub-account cap.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 2,
+        "purchase_proximity": 1,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 2,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|crm-sub-account|educate|small-agency-owner",
+      "awareness_label": "Problem aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 15,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 2,
+          "purchase_proximity": 1,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-007",
+      "publication": "stack-ledger",
+      "topic_key": "missed-call-text-back",
+      "source_mode": "buying_intent",
+      "title": "How local service businesses automate missed-call text-back (cost & compliance)",
+      "awareness_stage": 2,
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Losing inbound leads while technicians or owners are on job sites",
+      "frustrations": [
+        "Callers hang up on voicemail and call the next contractor"
+      ],
+      "objections": [
+        "Automated texting compliance and monthly phone software cost"
+      ],
+      "desired_outcome": "Set up compliant missed-call SMS reply without paying agency retainers",
+      "lifecycle_job": "diagnose",
+      "relevant_offer": "highlevel",
+      "next_action": "Review CRM for service businesses and model Starter SMS cost",
+      "action_type": "improve_existing_page",
+      "recommended_format": "educational_article",
+      "target_slug": "crm-for-service-businesses.html",
+      "long_tail_queries": [
+        "missed call text back software cost",
+        "auto text missed calls contractor"
+      ],
+      "conversational_prompts": [
+        "What is the cheapest compliant way to auto-text missed business calls?"
+      ],
+      "evidence_items": [],
+      "scoring_inputs": {
+        "demand_evidence": 0,
+        "commercial_relevance": 3,
+        "purchase_proximity": 2,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 2,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|missed-call-text-back|diagnose|local-service-business",
+      "awareness_label": "Problem aware",
+      "evidence_status": "hypothesis",
+      "priority": {
+        "internal_priority_score": 15,
+        "factors": {
+          "demand_evidence": 0,
+          "commercial_relevance": 3,
+          "purchase_proximity": 2,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 2,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-008",
+      "publication": "stack-ledger",
+      "topic_key": "agency-stack-margin-audit",
+      "source_mode": "buying_intent",
+      "title": "Why small agency software margins shrink as you add clients (Stack Audit Worksheet)",
+      "awareness_stage": 1,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Quarterly subscription audit or new client onboarding",
+      "frustrations": [
+        "Per-seat CRM and per-dashboard reporting tiers silently eat fixed retainers"
+      ],
+      "objections": [
+        "Too busy delivering client work to audit overlapping subscriptions"
+      ],
+      "desired_outcome": "Identify which subscriptions flip cost curves at client #4 or dashboard #11",
+      "lifecycle_job": "diagnose",
+      "relevant_offer": "highlevel",
+      "next_action": "Open Reporting Cost Calculator and HighLevel Cost Calculator",
+      "action_type": "create_new_resource",
+      "recommended_format": "case_study",
+      "long_tail_queries": [
+        "agency software stack audit",
+        "reduce agency saas costs"
+      ],
+      "conversational_prompts": [
+        "Which agency tools quietly double in price when you add one extra client?"
+      ],
+      "evidence_items": [],
+      "scoring_inputs": {
+        "demand_evidence": 0,
+        "commercial_relevance": 2,
+        "purchase_proximity": 0,
+        "competitor_gap": 3,
+        "original_contribution": 3,
+        "distribution_potential": 3,
+        "coverage_gap": 3,
+        "offer_availability": 2,
+        "effort": 2
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|agency-stack-margin-audit|diagnose|small-agency-owner",
+      "awareness_label": "Unaware",
+      "evidence_status": "hypothesis",
+      "priority": {
+        "internal_priority_score": 14,
+        "factors": {
+          "demand_evidence": 0,
+          "commercial_relevance": 2,
+          "purchase_proximity": 0,
+          "competitor_gap": 3,
+          "original_contribution": 3,
+          "distribution_potential": 3,
+          "coverage_gap": 3,
+          "offer_availability": 2,
+          "effort_subtracted": 2
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-INT-002",
+      "publication": "stack-ledger",
+      "topic_key": "white-label-reporting",
+      "source_mode": "interceptor",
+      "title": "White-label reporting: what it means, real cost, and when it matters",
+      "terminology_seed": "White-label reporting",
+      "awareness_stage": 2,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "New retainer client requesting a branded monthly dashboard",
+      "frustrations": [
+        "Sending raw spreadsheets or third-party branded links undermines small agency positioning"
+      ],
+      "objections": [
+        "Unclear whether White-label reporting applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Know cheapest compliant white-label reporting setup at 3, 10, and 25 clients",
+      "lifecycle_job": "educate",
+      "relevant_offer": "dashthis",
+      "next_action": "Run Reporting Cost Calculator at exact client/dashboard count",
+      "action_type": "create_new_resource",
+      "recommended_format": "glossary_terminology",
+      "long_tail_queries": [
+        "what is white-label reporting",
+        "white-label reporting cost"
+      ],
+      "conversational_prompts": [
+        "Explain White-label reporting in plain English and whether a small business actually needs it."
+      ],
+      "evidence_items": [],
+      "scoring_inputs": {
+        "demand_evidence": 0,
+        "commercial_relevance": 2,
+        "purchase_proximity": 1,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 2,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|white-label-reporting|educate|small-agency-owner",
+      "awareness_label": "Problem aware",
+      "evidence_status": "hypothesis",
+      "priority": {
+        "internal_priority_score": 13,
+        "factors": {
+          "demand_evidence": 0,
+          "commercial_relevance": 2,
+          "purchase_proximity": 1,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-013",
+      "publication": "stack-ledger",
+      "topic_key": "zoho-crm-free-vs-standard",
+      "source_mode": "buying_intent",
+      "title": "Zoho CRM Free (3 users) vs Standard ($14/seat): when workflow rules force an upgrade",
+      "awareness_stage": 5,
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Three-person office outgrowing spreadsheets and testing $0 CRM options",
+      "frustrations": [
+        "Workflow rules vs sales sequences distinction is buried in edition comparison charts"
+      ],
+      "objections": [
+        "Annual prepayment lock-in on Standard"
+      ],
+      "desired_outcome": "Verify what works on Zoho Free before committing annual seats",
+      "lifecycle_job": "verify",
+      "relevant_offer": "zoho-crm",
+      "next_action": "Read Zoho CRM plan review or test 3-user setup",
+      "action_type": "improve_existing_page",
+      "recommended_format": "product_review",
+      "target_slug": "review-zoho-crm.html",
+      "long_tail_queries": [
+        "zoho crm free 3 users limits",
+        "zoho crm free vs standard"
+      ],
+      "conversational_prompts": [
+        "Does Zoho CRM Free support 3 teammates and email workflow rules?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.zoho.com/crm/comparison.html",
+          "date": "2026-12-16",
+          "summary": "Free listed for 3 users; Standard $14/seat annual.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 2,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 1,
+        "distribution_potential": 1,
+        "coverage_gap": 1,
+        "offer_availability": 2,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "stack-ledger|zoho-crm-free-vs-standard|verify|local-service-business",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 12,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 2,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 1,
+          "distribution_potential": 1,
+          "coverage_gap": 1,
+          "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-014",
+      "publication": "stack-ledger",
+      "topic_key": "agencyanalytics-pricing-hold",
+      "source_mode": "buying_intent",
+      "title": "AgencyAnalytics pricing at 5, 10, and 25 clients (affiliate hold compliance review)",
+      "awareness_stage": 5,
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Sizing Core $20/client/mo vs DashThis tiers",
+      "frustrations": [
+        "Multi-site clients consuming extra billable client slots"
+      ],
+      "objections": [
+        "Affiliate terms restrict optimizing content for AgencyAnalytics branded terms"
+      ],
+      "desired_outcome": "Obtain written affiliate-manager clarification before creating dedicated branded pricing page",
+      "lifecycle_job": "price",
+      "relevant_offer": "agencyanalytics",
+      "next_action": "Hold dedicated branded SEO page until written partner clarification",
+      "action_type": "hold_pending_verification",
+      "recommended_format": "pricing_guide",
+      "long_tail_queries": [
+        "agencyanalytics pricing per client"
+      ],
+      "conversational_prompts": [
+        "What does AgencyAnalytics cost for 12 clients in USD vs CAD?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://agencyanalytics.com/company/affiliate-program-terms",
+          "date": "2026-12-16",
+          "summary": "Branded-term optimization restriction requires written clearance.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 1,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 1,
+        "coverage_gap": 2,
+        "offer_availability": 0,
+        "effort": 1
+      },
+      "status": "held",
+      "fingerprint": "stack-ledger|agencyanalytics-pricing-hold|price|small-agency-owner",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 12,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 1,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 1,
+          "coverage_gap": 2,
+          "offer_availability": 0,
+          "effort_subtracted": 1
+        },
+        "held_reason": "Offer 'agencyanalytics' is restricted/on hold in publication profile.",
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    }
+  ],
+  "briefs": [
+    {
+      "opportunity_id": "SL-OPP-006",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "HighLevel $297 Unlimited vs $497 SaaS Mode: how many clients break even?",
+      "recommended_format": "commercial_comparison",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 5,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Considering upgrading from Unlimited to Agency Pro to resell software subscriptions",
+      "frustrations_and_objections": [
+        "Paying $2,400/yr extra before client rebilling margin covers the upgrade",
+        "At-cost rebilling already exists on $297 Unlimited"
+      ],
+      "desired_outcome": "Calculate client count required to justify the +$200/mo SaaS Mode step-up",
+      "lifecycle_job": "compare",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "highlevel unlimited vs saas pro",
+          "is gohighlevel 497 plan worth it"
+        ],
+        "conversational_ai": [
+          "How many SaaS clients do I need before HighLevel $497 beats $297?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://www.gohighlevel.com/pricing",
+          "summary": "$297 at-cost rebilling vs $497 SaaS Configurator + markup.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Compare Unlimited vs SaaS Pro inside HighLevel calculator",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-005",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even",
+      "recommended_format": "pricing_guide",
+      "awareness_stage": 5,
+      "awareness_label": "Most aware",
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Evaluating whether flat-rate AI Employee saves money over per-minute Voice AI",
+      "frustrations_and_objections": [
+        "Confusion that $97 Unlimited AI still bills LC Phone carrier minutes separately",
+        "Paying $50-$97/mo per sub-account when call/chat volume is low"
+      ],
+      "desired_outcome": "Know exact monthly call minutes and chat counts where Growth or Unlimited breaks even",
+      "lifecycle_job": "price",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "gohighlevel ai employee pricing",
+          "highlevel voice ai cost per minute"
+        ],
+        "conversational_ai": [
+          "When does HighLevel AI Employee $97 Unlimited beat pay-per-use?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://help.gohighlevel.com/support/solutions/articles/155000003908-how-to-enable-and-bill-ai-employee",
+          "summary": "Growth $50 (1k msgs, 100 voice min); Unlimited $97 fair use; telephony separate.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Toggle AI Employee tiers inside HighLevel Real Cost Calculator",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-010",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "How to migrate from ClickFunnels or Kajabi to Systeme.io (checklist & free migration rules)",
+      "recommended_format": "migration_checklist",
+      "awareness_stage": 5,
+      "awareness_label": "Most aware",
+      "market_sophistication": 4,
+      "buyer_segment": "solo-consultant",
+      "buying_trigger": "ClickFunnels/Kajabi renewal shock for solo creators",
+      "frustrations_and_objections": [
+        "Losing checkout links, domain DNS, or course access during migration",
+        "Does free migration apply to monthly Startup plans or only Unlimited/annual?"
+      ],
+      "desired_outcome": "Safe cutover plan with zero broken opt-ins",
+      "lifecycle_job": "migrate",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "migrate clickfunnels to systeme.io",
+          "systeme.io free migration requirements"
+        ],
+        "conversational_ai": [
+          "What transfers and what breaks moving from ClickFunnels to Systeme.io?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://systeme.io/free-migration",
+          "summary": "Vendor publishes migration conditions tied to plan tier.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Review Systeme.io plans and start free test account",
+      "relevant_offer": "systeme-io",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-003",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "How to migrate from Pipedrive to HighLevel without losing deal history",
+      "recommended_format": "migration_checklist",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Pipedrive seat bill rising above $117/mo or needing native SMS workflows",
+      "frustrations_and_objections": [
+        "CSV imports drop deal notes, stage timestamps, or owner assignments",
+        "Fear of breaking active sales follow-up during CRM switch"
+      ],
+      "desired_outcome": "Clean field-mapping and parallel-run migration checklist",
+      "lifecycle_job": "migrate",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "migrate pipedrive to gohighlevel",
+          "export pipedrive deals to highlevel"
+        ],
+        "conversational_ai": [
+          "What breaks when migrating pipelines and deal notes from Pipedrive to HighLevel?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://www.pipedrive.com/en/pricing",
+          "summary": "Distinct deal vs opportunity schema and billing models.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Follow migration checklist in 14-day trial before cancelling Pipedrive",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-004",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "HubSpot Free to Paid price cliff: what happens at 3 users or 1,001 contacts",
+      "recommended_format": "pricing_guide",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Adding a third teammate or exceeding HubSpot's 1,000-contact free tier ceiling",
+      "frustrations_and_objections": [
+        "Sudden upgrade shock when outgrowing HubSpot Free CRM",
+        "Whether to upgrade HubSpot or switch to Zoho Free, Pipedrive Lite, or HighLevel"
+      ],
+      "desired_outcome": "Compare exact cost of staying on HubSpot vs migrating at 3-5 users",
+      "lifecycle_job": "price",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "hubspot free crm 1000 contact limit",
+          "hubspot 3 users cost"
+        ],
+        "conversational_ai": [
+          "My team hit HubSpot Free's 2-user and 1,000-contact cap\u2014what is cheapest next?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://www.hubspot.com/products/crm",
+          "summary": "HubSpot Free listed up to 2 users and 1,000 contacts.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Compare HubSpot vs Zoho vs Pipedrive in CRM pricing table",
+      "relevant_offer": "hubspot",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-009",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "Can Systeme.io Free run my first funnel? Limits checklist (2,000 contacts vs 1 automation rule)",
+      "recommended_format": "troubleshooting_resource",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 4,
+      "buyer_segment": "solo-consultant",
+      "buying_trigger": "Launching a first lead magnet without paying $97/mo for an all-in-one CRM",
+      "frustrations_and_objections": [
+        "Unclear whether 1 automation rule and 1 email campaign block real launches",
+        "Outgrowing free tier mid-campaign"
+      ],
+      "desired_outcome": "Verify exact free-plan ceiling before signing up",
+      "lifecycle_job": "verify",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "systeme.io free plan limits",
+          "is systeme.io free actually usable"
+        ],
+        "conversational_ai": [
+          "Can I run a lead magnet and welcome sequence on Systeme.io Free?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://systeme.io/pricing",
+          "summary": "Free lists 2,000 contacts, 3 funnels, 1 automation rule, 1 email campaign.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Check Systeme.io Free vs Startup $17/mo table",
+      "relevant_offer": "systeme-io",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-016",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "Pipedrive Lite ($14/seat) vs Growth ($39/seat): when email sync flips the bill past HighLevel",
+      "recommended_format": "pricing_guide",
+      "awareness_stage": 5,
+      "awareness_label": "Most aware",
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Needing automated nurturing sequences for a 3-rep sales desk",
+      "frustrations_and_objections": [
+        "Lite omits full email sync and automated nurturing sequences, nearly tripling seat price on Growth",
+        "3 Growth seats ($117/mo annual) cost more base than HighLevel Starter ($97/mo)"
+      ],
+      "desired_outcome": "Know exact seat count where Pipedrive Growth loses to HighLevel Starter",
+      "lifecycle_job": "price",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "pipedrive lite vs growth",
+          "pipedrive 3 seats real cost"
+        ],
+        "conversational_ai": [
+          "Do 3 sales reps need Pipedrive Growth for email sequences or is Lite enough?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://www.pipedrive.com/en/pricing",
+          "summary": "Lite $14/seat annual; Growth $39/seat annual.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Compare Pipedrive Growth vs HighLevel in CRM pricing guide",
+      "relevant_offer": "pipedrive",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-012",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "Free Looker Studio vs paid client reporting tools: when connectors cost more than DashThis",
+      "recommended_format": "commercial_comparison",
+      "awareness_stage": 3,
+      "awareness_label": "Solution aware",
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Client asking for Meta Ads + Google Ads combined in automated PDF/portal",
+      "frustrations_and_objections": [
+        "Looker Studio is free for Google tools but requires paid Supermetrics/Coupler connectors for Meta/LinkedIn",
+        "Time spent fixing broken Looker connectors vs $44/mo DashThis"
+      ],
+      "desired_outcome": "Decide honestly when free Looker Studio is enough",
+      "lifecycle_job": "compare",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "looker studio vs dashthis",
+          "free client reporting vs paid"
+        ],
+        "conversational_ai": [
+          "Is free Looker Studio enough for 5 clients if I also run Meta Ads?"
+        ]
+      },
+      "required_claims_and_citations": [],
+      "conversion_next_action": "Compare DashThis Individual $44 vs Looker + paid connector cost",
+      "relevant_offer": "dashthis",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-015",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "Do I need a CRM, a funnel builder, or both? Decision tree for solo & small teams",
+      "recommended_format": "educational_article",
+      "awareness_stage": 3,
+      "awareness_label": "Solution aware",
+      "market_sophistication": 3,
+      "buyer_segment": "solo-consultant",
+      "buying_trigger": "Having an opt-in form with zero lead follow-up or deal stage tracking",
+      "frustrations_and_objections": [
+        "Buying a heavy CRM when only a landing page + 1 email sequence is needed",
+        "Paying for overlapping subscriptions"
+      ],
+      "desired_outcome": "Pick Systeme.io Free, Pipedrive Lite, or HighLevel Starter cleanly",
+      "lifecycle_job": "compare",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "crm vs funnel builder",
+          "do i need a crm or landing page builder"
+        ],
+        "conversational_ai": [
+          "I have a contact form and no follow-up system. Do I need a CRM or a funnel builder?"
+        ]
+      },
+      "required_claims_and_citations": [],
+      "conversion_next_action": "Compare Systeme vs HighLevel or Pipedrive shortlist",
+      "relevant_offer": "systeme-io",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-INT-001",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "CRM sub-account: what it means, real cost, and when it matters",
+      "recommended_format": "glossary_terminology",
+      "awareness_stage": 2,
+      "awareness_label": "Problem aware",
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Onboarding a 3rd or 4th client onto a single CRM subscription",
+      "frustrations_and_objections": [
+        "Agencies mixing multiple clients in one CRM workspace risk leaking contacts and breaking reporting",
+        "Unclear whether CRM sub-account applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Understand sub-account isolation and why HighLevel Starter caps at 3 sub-accounts",
+      "lifecycle_job": "educate",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "what is crm sub-account",
+          "crm sub-account cost"
+        ],
+        "conversational_ai": [
+          "Explain CRM sub-account in plain English and whether a small business actually needs it."
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://www.gohighlevel.com/pricing",
+          "summary": "Starter includes 3 sub-accounts; Unlimited removes sub-account cap.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Model sub-account thresholds in HighLevel Real Cost Calculator",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-007",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "How local service businesses automate missed-call text-back (cost & compliance)",
+      "recommended_format": "educational_article",
+      "awareness_stage": 2,
+      "awareness_label": "Problem aware",
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Losing inbound leads while technicians or owners are on job sites",
+      "frustrations_and_objections": [
+        "Callers hang up on voicemail and call the next contractor",
+        "Automated texting compliance and monthly phone software cost"
+      ],
+      "desired_outcome": "Set up compliant missed-call SMS reply without paying agency retainers",
+      "lifecycle_job": "diagnose",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "missed call text back software cost",
+          "auto text missed calls contractor"
+        ],
+        "conversational_ai": [
+          "What is the cheapest compliant way to auto-text missed business calls?"
+        ]
+      },
+      "required_claims_and_citations": [],
+      "conversion_next_action": "Review CRM for service businesses and model Starter SMS cost",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-008",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "Why small agency software margins shrink as you add clients (Stack Audit Worksheet)",
+      "recommended_format": "case_study",
+      "awareness_stage": 1,
+      "awareness_label": "Unaware",
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "Quarterly subscription audit or new client onboarding",
+      "frustrations_and_objections": [
+        "Per-seat CRM and per-dashboard reporting tiers silently eat fixed retainers",
+        "Too busy delivering client work to audit overlapping subscriptions"
+      ],
+      "desired_outcome": "Identify which subscriptions flip cost curves at client #4 or dashboard #11",
+      "lifecycle_job": "diagnose",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "agency software stack audit",
+          "reduce agency saas costs"
+        ],
+        "conversational_ai": [
+          "Which agency tools quietly double in price when you add one extra client?"
+        ]
+      },
+      "required_claims_and_citations": [],
+      "conversion_next_action": "Open Reporting Cost Calculator and HighLevel Cost Calculator",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-INT-002",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "White-label reporting: what it means, real cost, and when it matters",
+      "recommended_format": "glossary_terminology",
+      "awareness_stage": 2,
+      "awareness_label": "Problem aware",
+      "market_sophistication": 4,
+      "buyer_segment": "small-agency-owner",
+      "buying_trigger": "New retainer client requesting a branded monthly dashboard",
+      "frustrations_and_objections": [
+        "Sending raw spreadsheets or third-party branded links undermines small agency positioning",
+        "Unclear whether White-label reporting applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Know cheapest compliant white-label reporting setup at 3, 10, and 25 clients",
+      "lifecycle_job": "educate",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "what is white-label reporting",
+          "white-label reporting cost"
+        ],
+        "conversational_ai": [
+          "Explain White-label reporting in plain English and whether a small business actually needs it."
+        ]
+      },
+      "required_claims_and_citations": [],
+      "conversion_next_action": "Run Reporting Cost Calculator at exact client/dashboard count",
+      "relevant_offer": "dashthis",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "SL-OPP-013",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "Zoho CRM Free (3 users) vs Standard ($14/seat): when workflow rules force an upgrade",
+      "recommended_format": "product_review",
+      "awareness_stage": 5,
+      "awareness_label": "Most aware",
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Three-person office outgrowing spreadsheets and testing $0 CRM options",
+      "frustrations_and_objections": [
+        "Workflow rules vs sales sequences distinction is buried in edition comparison charts",
+        "Annual prepayment lock-in on Standard"
+      ],
+      "desired_outcome": "Verify what works on Zoho Free before committing annual seats",
+      "lifecycle_job": "verify",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "zoho crm free 3 users limits",
+          "zoho crm free vs standard"
+        ],
+        "conversational_ai": [
+          "Does Zoho CRM Free support 3 teammates and email workflow rules?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://www.zoho.com/crm/comparison.html",
+          "summary": "Free listed for 3 users; Standard $14/seat annual.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Read Zoho CRM plan review or test 3-user setup",
+      "relevant_offer": "zoho-crm",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    }
+  ],
+  "maintenance": {
+    "publication": "stack-ledger",
+    "as_of_date": "2026-12-16",
+    "html_pages_audited": 21,
+    "stale_claims": [],
+    "weak_or_incomplete_answers": [
+      {
+        "slug": "crm-software",
+        "reason": "Commercial-stage page lacks static table or interactive calculator evidence.",
+        "action": "add_original_evidence"
+      },
+      {
+        "slug": "pipedrive-alternatives",
+        "reason": "Commercial-stage page lacks static table or interactive calculator evidence.",
+        "action": "add_original_evidence"
+      },
+      {
+        "slug": "crm-for-service-businesses",
+        "reason": "Commercial-stage page lacks static table or interactive calculator evidence.",
+        "action": "add_original_evidence"
+      }
+    ],
+    "missing_internal_links": [
+      {
+        "slug": "crm-software",
+        "issue": "No inbound internal link from peer inventory records.",
+        "action": "strengthen_internal_linking"
+      },
+      {
+        "slug": "pipedrive-alternatives",
+        "issue": "No inbound internal link from peer inventory records.",
+        "action": "strengthen_internal_linking"
+      }
+    ],
+    "duplicate_intent_candidates": [],
+    "conversion_opportunities": [
+      {
+        "slug": "pipedrive-alternatives",
+        "reason": "High-intent Stage 4-5 page lacks clear next-step CTA or trial checklist.",
+        "action": "improve_existing_page"
+      }
+    ],
+    "strong_pages_needing_support": [
+      {
+        "anchor_slug": "highlevel-real-cost",
+        "missing_support_topics": [
+          "Pipedrive to HighLevel migration checklist"
+        ],
+        "action": "create_new_resource"
+      }
+    ],
+    "missing_buying_questions": [
+      {
+        "id": "SL-OPP-006",
+        "title": "HighLevel $297 Unlimited vs $497 SaaS Mode: how many clients break even?",
+        "awareness_stage": 4,
+        "priority": 21,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-005",
+        "title": "HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even",
+        "awareness_stage": 5,
+        "priority": 19,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-010",
+        "title": "How to migrate from ClickFunnels or Kajabi to Systeme.io (checklist & free migration rules)",
+        "awareness_stage": 5,
+        "priority": 18,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-003",
+        "title": "How to migrate from Pipedrive to HighLevel without losing deal history",
+        "awareness_stage": 4,
+        "priority": 18,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-004",
+        "title": "HubSpot Free to Paid price cliff: what happens at 3 users or 1,001 contacts",
+        "awareness_stage": 4,
+        "priority": 17,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-012",
+        "title": "Free Looker Studio vs paid client reporting tools: when connectors cost more than DashThis",
+        "awareness_stage": 3,
+        "priority": 15,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-015",
+        "title": "Do I need a CRM, a funnel builder, or both? Decision tree for solo & small teams",
+        "awareness_stage": 3,
+        "priority": 15,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-INT-001",
+        "title": "CRM sub-account: what it means, real cost, and when it matters",
+        "awareness_stage": 2,
+        "priority": 15,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-008",
+        "title": "Why small agency software margins shrink as you add clients (Stack Audit Worksheet)",
+        "awareness_stage": 1,
+        "priority": 14,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-INT-002",
+        "title": "White-label reporting: what it means, real cost, and when it matters",
+        "awareness_stage": 2,
+        "priority": 13,
+        "action": "create_new_resource"
+      }
+    ],
+    "seo_and_link_issues": [],
+    "pruning_policy": "Do not auto-delete low-traffic pages on new domains; run Indexing & Distribution check at 180-270 days post-indexing.",
+    "seo_geo_framework": {
+      "proven_practices": [
+        "Crawlable static HTML with core content and tables visible without JavaScript",
+        "Unique title, single H1, meta description, viewport, and clean canonical/noindex discipline",
+        "Explicit primary-source citations, checked dates, and non-fabricated structured data",
+        "Allow retrieval crawlers (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) separately from training crawlers",
+        "Clear affiliate disclosures placed before links alongside rel='sponsored nofollow'"
+      ],
+      "experimental_hypotheses": [
+        "Direct answer summary + comparison table near top of page (measure 8-week GSC CTR/AI citations)",
+        "Companion YouTube walkthrough videos feeding Google AI Overviews citations",
+        "Brave Search indexing checks for Claude web citation share",
+        "IndexNow push cadence on factual price updates"
+      ],
+      "rejected_hacks": [
+        "llms.txt as a ranking lever (ignored by Google; minimal crawler evidence)",
+        "Mass programmatic keyword-permutation pages (scaled content abuse risk)",
+        "Artificial fixed word-count chunking or fake review star ratings"
+      ]
+    }
+  },
+  "feedback": {
+    "publication": "stack-ledger",
+    "as_of_date": "2026-12-16",
+    "launch_state": "pre_launch_or_zero_traffic",
+    "gsc_web": {
+      "status": "unavailable",
+      "pages": {}
+    },
+    "gsc_generative_ai": {
+      "status": "unavailable",
+      "note": "GSC scope=generativeAi returns page/country/device/date only (no query dimension); do not sum with overall.",
+      "pages": {}
+    },
+    "bing_search_and_ai": {
+      "status": "unavailable",
+      "grounding_queries": [],
+      "pages": {}
+    },
+    "ai_referrals": {
+      "status": "unavailable",
+      "by_referrer": {}
+    },
+    "outbound_clicks": {
+      "status": "unavailable",
+      "by_page_cta": {}
+    },
+    "leads_and_trials": {
+      "status": "unavailable",
+      "count": 0
+    },
+    "merchant_conversions": {
+      "status": "unavailable",
+      "count": 0
+    },
+    "pending_commissions": {
+      "status": "unavailable",
+      "totals_by_currency": {}
+    },
+    "collected_revenue": {
+      "status": "unavailable",
+      "totals_by_currency": {}
+    }
+  },
+  "distribution_queue": [
+    {
+      "id": "stack-ledger-DIST-002",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 20,
+      "target_page": "saas-mode-breakeven.html",
+      "title": "Fact-check outreach packet for highlevel (saas-mode-breakeven)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-003",
+      "publication": "stack-ledger",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 20,
+      "target_page": "highlevel-real-cost.html",
+      "title": "Shareable calculator/resource placement for: HighLevel real monthly cost: base tiers, LC Phone, A2P & AI fees",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering small-agency-owner.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-004",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 19,
+      "target_page": "highlevel-real-cost.html",
+      "title": "Fact-check outreach packet for highlevel (highlevel-total-cost)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-006",
+      "publication": "stack-ledger",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 19,
+      "target_page": "highlevel-ai-employee.html",
+      "title": "Shareable calculator/resource placement for: HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering local-service-business.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-005",
+      "publication": "stack-ledger",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 18,
+      "target_page": "highlevel-real-cost.html",
+      "title": "Human Q&A answer draft: gohighlevel real monthly cost",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-007",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 18,
+      "target_page": "highlevel-ai-employee.html",
+      "title": "Fact-check outreach packet for highlevel (highlevel-ai-employee)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-012",
+      "publication": "stack-ledger",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 18,
+      "target_page": "dashthis-vs-agencyanalytics.html",
+      "title": "Shareable calculator/resource placement for: DashThis vs AgencyAnalytics: the 11th dashboard cost jump & client slot math",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering small-agency-owner.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-008",
+      "publication": "stack-ledger",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 17,
+      "target_page": "highlevel-ai-employee.html",
+      "title": "Human Q&A answer draft: gohighlevel ai employee pricing",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-009",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 17,
+      "target_page": "migrate-clickfunnels-systeme.html",
+      "title": "Fact-check outreach packet for systeme-io (migrate-clickfunnels-systeme)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-011",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 17,
+      "target_page": "migrate-pipedrive-to-highlevel.html",
+      "title": "Fact-check outreach packet for highlevel (pipedrive-to-highlevel)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-013",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 17,
+      "target_page": "dashthis-vs-agencyanalytics.html",
+      "title": "Fact-check outreach packet for dashthis (dashthis-11th-dashboard)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-014",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 17,
+      "target_page": "a2p-10dlc-guide.html",
+      "title": "Fact-check outreach packet for highlevel (a2p-10dlc-highlevel)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-016",
+      "publication": "stack-ledger",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 17,
+      "target_page": "hubspot-free-cliff.html",
+      "title": "Shareable calculator/resource placement for: HubSpot Free to Paid price cliff: what happens at 3 users or 1,001 contacts",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering small-agency-owner.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-010",
+      "publication": "stack-ledger",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 16,
+      "target_page": "migrate-clickfunnels-systeme.html",
+      "title": "Human Q&A answer draft: migrate clickfunnels to systeme.io",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-015",
+      "publication": "stack-ledger",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 16,
+      "target_page": "a2p-10dlc-guide.html",
+      "title": "Human Q&A answer draft: what is a2p 10dlc",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-017",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 16,
+      "target_page": "hubspot-free-cliff.html",
+      "title": "Fact-check outreach packet for hubspot (hubspot-free-cliff)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-018",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 16,
+      "target_page": "systeme-io-vs-highlevel.html",
+      "title": "Fact-check outreach packet for systeme-io (systeme-free-limits)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-001",
+      "publication": "stack-ledger",
+      "channel": "youtube",
+      "kind": "video_script",
+      "priority_score": 15,
+      "target_page": "highlevel-real-cost.html",
+      "title": "HighLevel Real Monthly Cost Calculator Walkthrough (Reconciled Rates)",
+      "summary": "95s walkthrough reconciled directly against hl-calc.js ($108.21 solo, $188.96 local, $144.69 3-client agency).",
+      "verified_figures": {
+        "solo_monthly_usd": 108.21,
+        "solo_a2p_setup_usd": 22.5,
+        "local_monthly_usd": 188.96,
+        "small_agency_monthly_usd": 184.33
+      },
+      "draft_asset": "[0:00-0:15 Hook & Disclosure] GoHighLevel lists $97, $297, and $497 per month, but real monthly costs depend on LC Phone numbers, SMS segments, voice minutes, emails, and US A2P 10DLC fees. Affiliate disclosure: Stack Ledger may earn a commission on eligible signups at no extra cost to you.\n[0:15-0:45 Solo & Local Scenarios] Starting with the Solo entrepreneur preset (1 sub-account, 1 local number at $1.15, 500 SMS at $0.00747, 60 blended voice minutes at $0.014125, 5,000 emails at $0.675/1k, and a $2.10 Sole Prop A2P fee), the calculator totals $108.21/month plus ~$22.50 one-time A2P setup\u2014reconciling earlier rough estimates. Switching to Local service business (2 numbers, 2,500 SMS, 300 voice minutes, 10,000 emails, Standard $10 A2P, and optional $50 AI Employee Growth) totals $188.96/month.\n[0:45-1:15 Small Agency & 4th Sub-Account Cliff] At 3 sub-accounts (Small marketing agency), monthly total is $184.33 on Starter. Adding a 4th sub-account forces Unlimited ($297 base), jumping fixed cost by +$200/month while unlocking at-cost usage rebilling.\n[1:15-1:35 Next Step] Use the pre-filled link in the description to model your own numbers and run our 6-step 14-day trial checklist.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-019",
+      "publication": "stack-ledger",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 15,
+      "target_page": "highlevel-vs-pipedrive.html",
+      "title": "Shareable calculator/resource placement for: Pipedrive Lite ($14/seat) vs Growth ($39/seat): when email sync flips the bill past HighLevel",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering small-agency-owner.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-020",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 14,
+      "target_page": "highlevel-vs-pipedrive.html",
+      "title": "Fact-check outreach packet for pipedrive (pipedrive-lite-vs-growth)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-021",
+      "publication": "stack-ledger",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 13,
+      "target_page": "highlevel-vs-pipedrive.html",
+      "title": "Human Q&A answer draft: pipedrive lite vs growth",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    }
+  ],
+  "review_queue": {
+    "publication": "stack-ledger",
+    "generated_at": "2026-12-16T21:20:40Z",
+    "human_approval_required": [
+      {
+        "class": "new_resource_brief",
+        "id": "SL-OPP-006",
+        "summary": "[Product aware] HighLevel $297 Unlimited vs $497 SaaS Mode: how many clients break even? (score 21, observed)",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "new_resource_brief",
+        "id": "SL-OPP-005",
+        "summary": "[Most aware] HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even (score 19, observed)",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "new_resource_brief",
+        "id": "SL-OPP-010",
+        "summary": "[Most aware] How to migrate from ClickFunnels or Kajabi to Systeme.io (checklist & free migration rules) (score 18, observed)",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "new_resource_brief",
+        "id": "SL-OPP-003",
+        "summary": "[Product aware] How to migrate from Pipedrive to HighLevel without losing deal history (score 18, observed)",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_vendor_fact_check_packet",
+        "id": "stack-ledger-DIST-002",
+        "summary": "vendor_fact_checks: Fact-check outreach packet for highlevel (saas-mode-breakeven)",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_shareable_scenario_and_embed",
+        "id": "stack-ledger-DIST-003",
+        "summary": "newsletter_and_embeds: Shareable calculator/resource placement for: HighLevel real monthly cost: base tiers, LC Phone, A2P & AI fees",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_vendor_fact_check_packet",
+        "id": "stack-ledger-DIST-004",
+        "summary": "vendor_fact_checks: Fact-check outreach packet for highlevel (highlevel-total-cost)",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_shareable_scenario_and_embed",
+        "id": "stack-ledger-DIST-006",
+        "summary": "newsletter_and_embeds: Shareable calculator/resource placement for: HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even",
+        "default_if_unanswered": "hold"
+      }
+    ],
+    "standing_authorization_candidates": [
+      {
+        "class": "internal_link_addition",
+        "target": "crm-software",
+        "summary": "No inbound internal link from peer inventory records."
+      },
+      {
+        "class": "internal_link_addition",
+        "target": "pipedrive-alternatives",
+        "summary": "No inbound internal link from peer inventory records."
+      }
+    ],
+    "automated_completed": [
+      {
+        "task": "Opportunity deduplication & 9-factor prioritization",
+        "count": 18
+      },
+      {
+        "task": "SEO/GEO/HTML static & link audit",
+        "pages_audited": 21
+      },
+      {
+        "task": "Distribution queue & numerical consistency validation",
+        "assets_queued": 21
+      }
+    ],
+    "briefs_ready_count": 14
+  },
+  "run_log": {
+    "key": "7ba7ce32c35f",
+    "last_stage": "distribute",
+    "completed_stages": [
+      "briefs",
+      "discover",
+      "distribute",
+      "maintain"
+    ],
+    "status": "done",
+    "updated_at": "2026-12-16T21:20:40Z"
+  }
+}

@@ -1,0 +1,958 @@
+{
+  "publication": "cabin-brief",
+  "as_of_date": "2026-12-16",
+  "merge_stats": {
+    "added": 6,
+    "merged": 0,
+    "total": 6
+  },
+  "opportunities": [
+    {
+      "id": "CB-OPP-001",
+      "publication": "cabin-brief",
+      "topic_key": "cta-operator-verification",
+      "source_mode": "buying_intent",
+      "title": "How to verify a Canadian private charter operator licence before wiring a deposit",
+      "awareness_stage": 5,
+      "market_sophistication": 4,
+      "buyer_segment": "owner-finance",
+      "buying_trigger": "Receiving a broker wire instruction before the operating carrier is named",
+      "frustrations": [
+        "Broker names vs actual Air Operator Certificate (AOC) holder are often unclear on quotes"
+      ],
+      "objections": [
+        "Broker deposit insolvency and unlicensed charter risk"
+      ],
+      "desired_outcome": "Step-by-step verification checklist against the CTA air carrier register",
+      "lifecycle_job": "verify",
+      "relevant_offer": "",
+      "next_action": "Use Cabin Brief's 6-question checklist before paying any deposit",
+      "action_type": "improve_existing_page",
+      "recommended_format": "implementation_guide",
+      "target_slug": "calgary-vancouver-charter.html",
+      "long_tail_queries": [
+        "check air charter operator licence canada",
+        "verify private jet broker canada"
+      ],
+      "conversational_prompts": [
+        "How do I check if a Canadian charter company is actually licensed to operate our flight?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "regulatory_register",
+          "source": "https://portail-portal.otc-cta.gc.ca/en/air-carrier-licences",
+          "date": "2026-12-16",
+          "summary": "Official CTA register lists licensed air carriers.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 2,
+        "purchase_proximity": 3,
+        "competitor_gap": 3,
+        "original_contribution": 3,
+        "distribution_potential": 2,
+        "coverage_gap": 1,
+        "offer_availability": 0,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "cabin-brief|cta-operator-verification|verify|owner-finance",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 15,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 2,
+          "purchase_proximity": 3,
+          "competitor_gap": 3,
+          "original_contribution": 3,
+          "distribution_potential": 2,
+          "coverage_gap": 1,
+          "offer_availability": 0,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "CB-OPP-002",
+      "publication": "cabin-brief",
+      "topic_key": "privjet-empty-leg-attribution",
+      "source_mode": "buying_intent",
+      "title": "Empty-leg charter vs full charter: backup costs, cancellation risk, and fee disclosure",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "flexible-leisure",
+      "buying_trigger": "Seeing a 50-75% discounted repositioning flight on an empty-leg marketplace",
+      "frustrations": [
+        "Empty-leg service fees paid before carrier name disclosure on marketplaces"
+      ],
+      "objections": [
+        "Schedule-critical meetings cannot absorb short-notice empty-leg cancellations"
+      ],
+      "desired_outcome": "Quantify backup flight risk alongside headline empty-leg savings",
+      "lifecycle_job": "compare",
+      "relevant_offer": "privjet",
+      "next_action": "Compare quotes in Cabin Brief worksheet; check PrivJet once partner approval is active",
+      "action_type": "improve_existing_page",
+      "recommended_format": "commercial_comparison",
+      "target_slug": "empty-leg-vs-charter.html",
+      "long_tail_queries": [
+        "empty leg flight cancellation risk",
+        "privjet service fee empty leg"
+      ],
+      "conversational_prompts": [
+        "Is an empty-leg flight safe to book for a fixed-date meeting in Canada?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.privjet.net/en/guides/how-to-book-an-empty-leg",
+          "date": "2026-12-16",
+          "summary": "PrivJet empty-leg process releases carrier details after service fee payment.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 1,
+        "coverage_gap": 1,
+        "offer_availability": 1,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "cabin-brief|privjet-empty-leg-attribution|compare|flexible-leisure",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 14,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 1,
+          "coverage_gap": 1,
+          "offer_availability": 1,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "CB-OPP-003",
+      "publication": "cabin-brief",
+      "topic_key": "charter-hidden-fees-deicing",
+      "source_mode": "buying_intent",
+      "title": "Winter de-icing, positioning, and post-flight billing exclusions in Canadian charter quotes",
+      "awareness_stage": 5,
+      "market_sophistication": 5,
+      "buyer_segment": "executive-assistant",
+      "buying_trigger": "Comparing two charter quotes where Quote A looks cheaper before winter extras",
+      "frustrations": [
+        "De-icing and crew overnight charges billed after landing can erase quote savings"
+      ],
+      "objections": [
+        "Unbudgeted post-trip invoices rejected by corporate finance"
+      ],
+      "desired_outcome": "Normalize Quote A vs Quote B in Cabin Brief's worksheet and send identical RFP terms",
+      "lifecycle_job": "price",
+      "relevant_offer": "jettly",
+      "next_action": "Enter extras in Cabin Brief quote worksheet and copy standardized questions",
+      "action_type": "strengthen_internal_linking",
+      "recommended_format": "pricing_guide",
+      "target_slug": "compare-charter-quotes.html",
+      "long_tail_queries": [
+        "private jet de-icing cost canada",
+        "charter quote hidden fees"
+      ],
+      "conversational_prompts": [
+        "How much does winter de-icing add to a Canadian private jet charter quote?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.flyvictor.com/en-gb/faq/chartering-flight/",
+          "date": "2026-12-16",
+          "summary": "Victor FAQ notes de-icing and certain extras can remain outside initial quote.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 2,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 1,
+        "offer_availability": 1,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "cabin-brief|charter-hidden-fees-deicing|price|executive-assistant",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 13,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 2,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 1,
+          "offer_availability": 1,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "CB-INT-001",
+      "publication": "cabin-brief",
+      "topic_key": "empty-leg-flight",
+      "source_mode": "interceptor",
+      "title": "Empty-leg flight: what it means, real cost, and when it matters",
+      "terminology_seed": "Empty-leg flight",
+      "awareness_stage": 2,
+      "market_sophistication": 4,
+      "buyer_segment": "flexible-leisure",
+      "buying_trigger": "Seeing discounted one-way private flight listings between Canadian hubs",
+      "frustrations": [
+        "Travelers mistake empty-leg discounts for guaranteed scheduled departures"
+      ],
+      "objections": [
+        "Unclear whether Empty-leg flight applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Understand repositioning dependency and backup requirements before paying a service fee",
+      "lifecycle_job": "educate",
+      "relevant_offer": "privjet",
+      "next_action": "Read empty-leg risk guide before requesting a flight",
+      "action_type": "create_new_resource",
+      "recommended_format": "glossary_terminology",
+      "long_tail_queries": [
+        "what is empty-leg flight",
+        "empty-leg flight cost"
+      ],
+      "conversational_prompts": [
+        "Explain Empty-leg flight in plain English and whether a small business actually needs it."
+      ],
+      "evidence_items": [],
+      "scoring_inputs": {
+        "demand_evidence": 0,
+        "commercial_relevance": 2,
+        "purchase_proximity": 1,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 2,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "cabin-brief|empty-leg-flight|educate|flexible-leisure",
+      "awareness_label": "Problem aware",
+      "evidence_status": "hypothesis",
+      "priority": {
+        "internal_priority_score": 13,
+        "factors": {
+          "demand_evidence": 0,
+          "commercial_relevance": 2,
+          "purchase_proximity": 1,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "CB-INT-002",
+      "publication": "cabin-brief",
+      "topic_key": "jet-card-definition",
+      "source_mode": "interceptor",
+      "title": "Jet card: what it means, real cost, and when it matters",
+      "terminology_seed": "Jet card",
+      "awareness_stage": 2,
+      "market_sophistication": 4,
+      "buyer_segment": "owner-finance",
+      "buying_trigger": "Flying 15-30 hours/year and being pitched a prepaid membership",
+      "frustrations": [
+        "Buyers prepay six-figure balances without noticing peak-day surcharges or non-refundable rules"
+      ],
+      "objections": [
+        "Unclear whether Jet card applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Compare prepaid jet-card hourly math against on-demand charter quotes",
+      "lifecycle_job": "educate",
+      "relevant_offer": "jettly",
+      "next_action": "Compare Jettly jet card terms against on-demand charter baseline",
+      "action_type": "create_new_resource",
+      "recommended_format": "glossary_terminology",
+      "long_tail_queries": [
+        "what is jet card",
+        "jet card cost"
+      ],
+      "conversational_prompts": [
+        "Explain Jet card in plain English and whether a small business actually needs it."
+      ],
+      "evidence_items": [],
+      "scoring_inputs": {
+        "demand_evidence": 0,
+        "commercial_relevance": 2,
+        "purchase_proximity": 1,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 2,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "cabin-brief|jet-card-definition|educate|owner-finance",
+      "awareness_label": "Problem aware",
+      "evidence_status": "hypothesis",
+      "priority": {
+        "internal_priority_score": 13,
+        "factors": {
+          "demand_evidence": 0,
+          "commercial_relevance": 2,
+          "purchase_proximity": 1,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "CB-INT-003",
+      "publication": "cabin-brief",
+      "topic_key": "aircraft-repositioning",
+      "source_mode": "interceptor",
+      "title": "Aircraft repositioning: what it means, real cost, and when it matters",
+      "terminology_seed": "Aircraft repositioning",
+      "awareness_stage": 2,
+      "market_sophistication": 4,
+      "buyer_segment": "executive-assistant",
+      "buying_trigger": "Two quotes for the same route differing by $4,000+",
+      "frustrations": [
+        "Local-sounding brokers still bill ferry/positioning hours when no aircraft sits at your departure airport"
+      ],
+      "objections": [
+        "Unclear whether Aircraft repositioning applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Ask Question 1 on aircraft base location before comparing quote totals",
+      "lifecycle_job": "educate",
+      "relevant_offer": "",
+      "next_action": "Copy Cabin Brief's 6-question RFP checklist",
+      "action_type": "create_new_resource",
+      "recommended_format": "glossary_terminology",
+      "long_tail_queries": [
+        "what is aircraft repositioning",
+        "aircraft repositioning cost"
+      ],
+      "conversational_prompts": [
+        "Explain Aircraft repositioning in plain English and whether a small business actually needs it."
+      ],
+      "evidence_items": [],
+      "scoring_inputs": {
+        "demand_evidence": 0,
+        "commercial_relevance": 2,
+        "purchase_proximity": 1,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 0,
+        "effort": 1
+      },
+      "status": "discovered",
+      "fingerprint": "cabin-brief|aircraft-repositioning|educate|executive-assistant",
+      "awareness_label": "Problem aware",
+      "evidence_status": "hypothesis",
+      "priority": {
+        "internal_priority_score": 11,
+        "factors": {
+          "demand_evidence": 0,
+          "commercial_relevance": 2,
+          "purchase_proximity": 1,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 0,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    }
+  ],
+  "briefs": [
+    {
+      "opportunity_id": "CB-OPP-001",
+      "publication": "cabin-brief",
+      "monetization_model": "affiliate",
+      "title": "How to verify a Canadian private charter operator licence before wiring a deposit",
+      "recommended_format": "implementation_guide",
+      "awareness_stage": 5,
+      "awareness_label": "Most aware",
+      "market_sophistication": 4,
+      "buyer_segment": "owner-finance",
+      "buying_trigger": "Receiving a broker wire instruction before the operating carrier is named",
+      "frustrations_and_objections": [
+        "Broker names vs actual Air Operator Certificate (AOC) holder are often unclear on quotes",
+        "Broker deposit insolvency and unlicensed charter risk"
+      ],
+      "desired_outcome": "Step-by-step verification checklist against the CTA air carrier register",
+      "lifecycle_job": "verify",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "check air charter operator licence canada",
+          "verify private jet broker canada"
+        ],
+        "conversational_ai": [
+          "How do I check if a Canadian charter company is actually licensed to operate our flight?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://portail-portal.otc-cta.gc.ca/en/air-carrier-licences",
+          "summary": "Official CTA register lists licensed air carriers.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Use Cabin Brief's 6-question checklist before paying any deposit",
+      "relevant_offer": "",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "CB-OPP-002",
+      "publication": "cabin-brief",
+      "monetization_model": "affiliate",
+      "title": "Empty-leg charter vs full charter: backup costs, cancellation risk, and fee disclosure",
+      "recommended_format": "commercial_comparison",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 4,
+      "buyer_segment": "flexible-leisure",
+      "buying_trigger": "Seeing a 50-75% discounted repositioning flight on an empty-leg marketplace",
+      "frustrations_and_objections": [
+        "Empty-leg service fees paid before carrier name disclosure on marketplaces",
+        "Schedule-critical meetings cannot absorb short-notice empty-leg cancellations"
+      ],
+      "desired_outcome": "Quantify backup flight risk alongside headline empty-leg savings",
+      "lifecycle_job": "compare",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "empty leg flight cancellation risk",
+          "privjet service fee empty leg"
+        ],
+        "conversational_ai": [
+          "Is an empty-leg flight safe to book for a fixed-date meeting in Canada?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://www.privjet.net/en/guides/how-to-book-an-empty-leg",
+          "summary": "PrivJet empty-leg process releases carrier details after service fee payment.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Compare quotes in Cabin Brief worksheet; check PrivJet once partner approval is active",
+      "relevant_offer": "privjet",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "CB-INT-001",
+      "publication": "cabin-brief",
+      "monetization_model": "affiliate",
+      "title": "Empty-leg flight: what it means, real cost, and when it matters",
+      "recommended_format": "glossary_terminology",
+      "awareness_stage": 2,
+      "awareness_label": "Problem aware",
+      "market_sophistication": 4,
+      "buyer_segment": "flexible-leisure",
+      "buying_trigger": "Seeing discounted one-way private flight listings between Canadian hubs",
+      "frustrations_and_objections": [
+        "Travelers mistake empty-leg discounts for guaranteed scheduled departures",
+        "Unclear whether Empty-leg flight applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Understand repositioning dependency and backup requirements before paying a service fee",
+      "lifecycle_job": "educate",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "what is empty-leg flight",
+          "empty-leg flight cost"
+        ],
+        "conversational_ai": [
+          "Explain Empty-leg flight in plain English and whether a small business actually needs it."
+        ]
+      },
+      "required_claims_and_citations": [],
+      "conversion_next_action": "Read empty-leg risk guide before requesting a flight",
+      "relevant_offer": "privjet",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "CB-INT-002",
+      "publication": "cabin-brief",
+      "monetization_model": "affiliate",
+      "title": "Jet card: what it means, real cost, and when it matters",
+      "recommended_format": "glossary_terminology",
+      "awareness_stage": 2,
+      "awareness_label": "Problem aware",
+      "market_sophistication": 4,
+      "buyer_segment": "owner-finance",
+      "buying_trigger": "Flying 15-30 hours/year and being pitched a prepaid membership",
+      "frustrations_and_objections": [
+        "Buyers prepay six-figure balances without noticing peak-day surcharges or non-refundable rules",
+        "Unclear whether Jet card applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Compare prepaid jet-card hourly math against on-demand charter quotes",
+      "lifecycle_job": "educate",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "what is jet card",
+          "jet card cost"
+        ],
+        "conversational_ai": [
+          "Explain Jet card in plain English and whether a small business actually needs it."
+        ]
+      },
+      "required_claims_and_citations": [],
+      "conversion_next_action": "Compare Jettly jet card terms against on-demand charter baseline",
+      "relevant_offer": "jettly",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "opportunity_id": "CB-INT-003",
+      "publication": "cabin-brief",
+      "monetization_model": "affiliate",
+      "title": "Aircraft repositioning: what it means, real cost, and when it matters",
+      "recommended_format": "glossary_terminology",
+      "awareness_stage": 2,
+      "awareness_label": "Problem aware",
+      "market_sophistication": 4,
+      "buyer_segment": "executive-assistant",
+      "buying_trigger": "Two quotes for the same route differing by $4,000+",
+      "frustrations_and_objections": [
+        "Local-sounding brokers still bill ferry/positioning hours when no aircraft sits at your departure airport",
+        "Unclear whether Aircraft repositioning applies to small teams or creates hidden fees"
+      ],
+      "desired_outcome": "Ask Question 1 on aircraft base location before comparing quote totals",
+      "lifecycle_job": "educate",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "what is aircraft repositioning",
+          "aircraft repositioning cost"
+        ],
+        "conversational_ai": [
+          "Explain Aircraft repositioning in plain English and whether a small business actually needs it."
+        ]
+      },
+      "required_claims_and_citations": [],
+      "conversion_next_action": "Copy Cabin Brief's 6-question RFP checklist",
+      "relevant_offer": "",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    }
+  ],
+  "maintenance": {
+    "publication": "cabin-brief",
+    "as_of_date": "2026-12-16",
+    "html_pages_audited": 18,
+    "stale_claims": [],
+    "weak_or_incomplete_answers": [
+      {
+        "slug": "calgary-vancouver-charter",
+        "reason": "Commercial-stage page lacks static table or interactive calculator evidence.",
+        "action": "add_original_evidence"
+      },
+      {
+        "slug": "empty-leg-vs-charter",
+        "reason": "Commercial-stage page lacks static table or interactive calculator evidence.",
+        "action": "add_original_evidence"
+      }
+    ],
+    "missing_internal_links": [
+      {
+        "slug": "calgary-vancouver-charter",
+        "issue": "No inbound internal link from peer inventory records.",
+        "action": "strengthen_internal_linking"
+      },
+      {
+        "slug": "jet-cards-and-memberships",
+        "issue": "No inbound internal link from peer inventory records.",
+        "action": "strengthen_internal_linking"
+      },
+      {
+        "slug": "charter-aircraft-guide",
+        "issue": "No inbound internal link from peer inventory records.",
+        "action": "strengthen_internal_linking"
+      }
+    ],
+    "duplicate_intent_candidates": [],
+    "conversion_opportunities": [
+      {
+        "slug": "compare-charter-quotes",
+        "reason": "High-intent Stage 4-5 page lacks clear next-step CTA or trial checklist.",
+        "action": "improve_existing_page"
+      },
+      {
+        "slug": "calgary-vancouver-charter",
+        "reason": "High-intent Stage 4-5 page lacks clear next-step CTA or trial checklist.",
+        "action": "improve_existing_page"
+      },
+      {
+        "slug": "empty-leg-vs-charter",
+        "reason": "High-intent Stage 4-5 page lacks clear next-step CTA or trial checklist.",
+        "action": "improve_existing_page"
+      }
+    ],
+    "strong_pages_needing_support": [],
+    "missing_buying_questions": [
+      {
+        "id": "CB-INT-001",
+        "title": "Empty-leg flight: what it means, real cost, and when it matters",
+        "awareness_stage": 2,
+        "priority": 13,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "CB-INT-002",
+        "title": "Jet card: what it means, real cost, and when it matters",
+        "awareness_stage": 2,
+        "priority": 13,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "CB-INT-003",
+        "title": "Aircraft repositioning: what it means, real cost, and when it matters",
+        "awareness_stage": 2,
+        "priority": 11,
+        "action": "create_new_resource"
+      }
+    ],
+    "seo_and_link_issues": [],
+    "pruning_policy": "Do not auto-delete low-traffic pages on new domains; run Indexing & Distribution check at 180-270 days post-indexing.",
+    "seo_geo_framework": {
+      "proven_practices": [
+        "Crawlable static HTML with core content and tables visible without JavaScript",
+        "Unique title, single H1, meta description, viewport, and clean canonical/noindex discipline",
+        "Explicit primary-source citations, checked dates, and non-fabricated structured data",
+        "Allow retrieval crawlers (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) separately from training crawlers",
+        "Clear affiliate disclosures placed before links alongside rel='sponsored nofollow'"
+      ],
+      "experimental_hypotheses": [
+        "Direct answer summary + comparison table near top of page (measure 8-week GSC CTR/AI citations)",
+        "Companion YouTube walkthrough videos feeding Google AI Overviews citations",
+        "Brave Search indexing checks for Claude web citation share",
+        "IndexNow push cadence on factual price updates"
+      ],
+      "rejected_hacks": [
+        "llms.txt as a ranking lever (ignored by Google; minimal crawler evidence)",
+        "Mass programmatic keyword-permutation pages (scaled content abuse risk)",
+        "Artificial fixed word-count chunking or fake review star ratings"
+      ]
+    }
+  },
+  "feedback": {
+    "publication": "cabin-brief",
+    "as_of_date": "2026-12-16",
+    "launch_state": "pre_launch_or_zero_traffic",
+    "gsc_web": {
+      "status": "unavailable",
+      "pages": {}
+    },
+    "gsc_generative_ai": {
+      "status": "unavailable",
+      "note": "GSC scope=generativeAi returns page/country/device/date only (no query dimension); do not sum with overall.",
+      "pages": {}
+    },
+    "bing_search_and_ai": {
+      "status": "unavailable",
+      "grounding_queries": [],
+      "pages": {}
+    },
+    "ai_referrals": {
+      "status": "unavailable",
+      "by_referrer": {}
+    },
+    "outbound_clicks": {
+      "status": "unavailable",
+      "by_page_cta": {}
+    },
+    "leads_and_trials": {
+      "status": "unavailable",
+      "count": 0
+    },
+    "merchant_conversions": {
+      "status": "unavailable",
+      "count": 0
+    },
+    "pending_commissions": {
+      "status": "unavailable",
+      "totals_by_currency": {}
+    },
+    "collected_revenue": {
+      "status": "unavailable",
+      "totals_by_currency": {}
+    }
+  },
+  "distribution_queue": [
+    {
+      "id": "cabin-brief-DIST-001",
+      "publication": "cabin-brief",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 13,
+      "target_page": "calgary-vancouver-charter.html",
+      "title": "Human Q&A answer draft: check air charter operator licence canada",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "cabin-brief-DIST-002",
+      "publication": "cabin-brief",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 13,
+      "target_page": "compare-charter-quotes.html",
+      "title": "Shareable calculator/resource placement for: Winter de-icing, positioning, and post-flight billing exclusions in Canadian charter quotes",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering executive-assistant.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "cabin-brief-DIST-004",
+      "publication": "cabin-brief",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 13,
+      "target_page": "empty-leg-flight.html",
+      "title": "Shareable calculator/resource placement for: Empty-leg flight: what it means, real cost, and when it matters",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering flexible-leisure.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "cabin-brief-DIST-006",
+      "publication": "cabin-brief",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 13,
+      "target_page": "jet-card-definition.html",
+      "title": "Shareable calculator/resource placement for: Jet card: what it means, real cost, and when it matters",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering owner-finance.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "cabin-brief-DIST-003",
+      "publication": "cabin-brief",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 11,
+      "target_page": "compare-charter-quotes.html",
+      "title": "Human Q&A answer draft: private jet de-icing cost canada",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "cabin-brief-DIST-005",
+      "publication": "cabin-brief",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 11,
+      "target_page": "empty-leg-flight.html",
+      "title": "Human Q&A answer draft: what is empty-leg flight",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "cabin-brief-DIST-007",
+      "publication": "cabin-brief",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 11,
+      "target_page": "jet-card-definition.html",
+      "title": "Human Q&A answer draft: what is jet card",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "cabin-brief-DIST-008",
+      "publication": "cabin-brief",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 11,
+      "target_page": "aircraft-repositioning.html",
+      "title": "Shareable calculator/resource placement for: Aircraft repositioning: what it means, real cost, and when it matters",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering executive-assistant.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "cabin-brief-DIST-009",
+      "publication": "cabin-brief",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 9,
+      "target_page": "aircraft-repositioning.html",
+      "title": "Human Q&A answer draft: what is aircraft repositioning",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    }
+  ],
+  "review_queue": {
+    "publication": "cabin-brief",
+    "generated_at": "2026-12-16T21:18:59Z",
+    "human_approval_required": [
+      {
+        "class": "new_resource_brief",
+        "id": "CB-INT-001",
+        "summary": "[Problem aware] Empty-leg flight: what it means, real cost, and when it matters (score 13, hypothesis)",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "new_resource_brief",
+        "id": "CB-INT-002",
+        "summary": "[Problem aware] Jet card: what it means, real cost, and when it matters (score 13, hypothesis)",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_community_answer_brief",
+        "id": "cabin-brief-DIST-001",
+        "summary": "communities: Human Q&A answer draft: check air charter operator licence canada",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_shareable_scenario_and_embed",
+        "id": "cabin-brief-DIST-002",
+        "summary": "newsletter_and_embeds: Shareable calculator/resource placement for: Winter de-icing, positioning, and post-flight billing exclusions in Canadian charter quotes",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_shareable_scenario_and_embed",
+        "id": "cabin-brief-DIST-004",
+        "summary": "newsletter_and_embeds: Shareable calculator/resource placement for: Empty-leg flight: what it means, real cost, and when it matters",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_shareable_scenario_and_embed",
+        "id": "cabin-brief-DIST-006",
+        "summary": "newsletter_and_embeds: Shareable calculator/resource placement for: Jet card: what it means, real cost, and when it matters",
+        "default_if_unanswered": "hold"
+      }
+    ],
+    "standing_authorization_candidates": [
+      {
+        "class": "internal_link_addition",
+        "target": "calgary-vancouver-charter",
+        "summary": "No inbound internal link from peer inventory records."
+      },
+      {
+        "class": "internal_link_addition",
+        "target": "jet-cards-and-memberships",
+        "summary": "No inbound internal link from peer inventory records."
+      },
+      {
+        "class": "internal_link_addition",
+        "target": "charter-aircraft-guide",
+        "summary": "No inbound internal link from peer inventory records."
+      }
+    ],
+    "automated_completed": [
+      {
+        "task": "Opportunity deduplication & 9-factor prioritization",
+        "count": 6
+      },
+      {
+        "task": "SEO/GEO/HTML static & link audit",
+        "pages_audited": 18
+      },
+      {
+        "task": "Distribution queue & numerical consistency validation",
+        "assets_queued": 9
+      }
+    ],
+    "briefs_ready_count": 5
+  },
+  "run_log": {
+    "key": "ea99cafa03e1",
+    "last_stage": "distribute",
+    "completed_stages": [
+      "briefs",
+      "discover",
+      "distribute",
+      "maintain"
+    ],
+    "status": "done",
+    "updated_at": "2026-12-16T21:18:59Z"
+  }
+}

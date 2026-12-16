@@ -1,0 +1,63 @@
+{
+  "id": "cabin-brief",
+  "name": "Cabin Brief",
+  "monetization_model": "affiliate",
+  "is_fixture": false,
+  "local_dist_relpath": "sites/cabin-brief/dist",
+  "business_objectives": [
+    "Help Canadian corporate travel coordinators and owners compare private charter quotes and operator disclosure safely",
+    "Secure and validate approved aviation referral partners (PrivJet, Jettly) before expanding aviation page count"
+  ],
+  "products_and_offers": [
+    {"id": "privjet", "name": "PrivJet", "category": "Charter marketplace & empty legs", "link_mode": "redirect"},
+    {"id": "jettly", "name": "Jettly", "category": "Charter brokerage & jet card", "link_mode": "redirect"},
+    {"id": "chartright", "name": "Chartright", "category": "Canadian charter operator (non-affiliate reference)", "link_mode": "none"},
+    {"id": "victor", "name": "Victor", "category": "Named-aircraft charter broker (non-affiliate reference)", "link_mode": "none"},
+    {"id": "airsprint", "name": "AirSprint", "category": "Canadian fractional access (non-affiliate reference)", "link_mode": "none"}
+  ],
+  "target_audiences": [
+    {"segment": "executive-assistant", "description": "Canadian EA or travel coordinator comparing 2-3 written charter quotes for an executive team"},
+    {"segment": "owner-finance", "description": "Business owner or CFO verifying operator licensing, wire safety, and cancellation risk before payment"},
+    {"segment": "flexible-leisure", "description": "Flexible traveler evaluating empty-leg repositioning flights vs scheduled seats"}
+  ],
+  "awareness_stages_enabled": [2, 3, 4, 5],
+  "market_sophistication": 4,
+  "conversion_objectives": {
+    "stage_2_3": "Compare buying models (charter vs jet card vs scheduled) and normalize quotes in the worksheet",
+    "stage_4": "Inspect provider carrier disclosure and fee structure",
+    "stage_5": "Copy standardized RFP checklist and request verified quote via approved partner link or code"
+  },
+  "content_inventory": [
+    {"slug": "index", "topic_key": "charter-quote-worksheet-hub", "lifecycle_job": "price", "awareness_stage": 5, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "is_anchor_pillar": true, "links_to": ["best-private-jet-charter", "compare-charter-providers", "compare-charter-quotes", "empty-leg-vs-charter"]},
+    {"slug": "best-private-jet-charter", "topic_key": "charter-shortlist", "lifecycle_job": "compare", "awareness_stage": 3, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["compare-charter-providers", "review-chartright", "review-victor", "review-privjet", "review-jettly", "review-airsprint"]},
+    {"slug": "compare-charter-providers", "topic_key": "provider-matrix", "lifecycle_job": "compare", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["best-private-jet-charter", "review-privjet", "review-jettly"]},
+    {"slug": "compare-charter-quotes", "topic_key": "quote-comparison", "lifecycle_job": "price", "awareness_stage": 5, "has_static_comparison_or_tool": true, "has_contextual_cta": false, "claims_checked_date": "2026-12-16", "links_to": ["index"]},
+    {"slug": "calgary-vancouver-charter", "topic_key": "yyc-yvr-route", "lifecycle_job": "price", "awareness_stage": 4, "has_static_comparison_or_tool": false, "has_contextual_cta": false, "claims_checked_date": "2026-12-16", "links_to": ["index"]},
+    {"slug": "empty-leg-vs-charter", "topic_key": "empty-leg-risk", "lifecycle_job": "compare", "awareness_stage": 4, "has_static_comparison_or_tool": false, "has_contextual_cta": false, "claims_checked_date": "2026-12-16", "links_to": ["index"]},
+    {"slug": "jet-cards-and-memberships", "topic_key": "jet-card-vs-charter", "lifecycle_job": "compare", "awareness_stage": 3, "has_static_comparison_or_tool": true, "has_contextual_cta": false, "claims_checked_date": "2026-12-16", "links_to": ["review-jettly", "review-airsprint"]},
+    {"slug": "charter-aircraft-guide", "topic_key": "aircraft-fit", "lifecycle_job": "educate", "awareness_stage": 3, "has_static_comparison_or_tool": true, "has_contextual_cta": false, "claims_checked_date": "2026-12-16", "links_to": ["index"]},
+    {"slug": "review-privjet", "topic_key": "privjet-review", "lifecycle_job": "verify", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["index"]},
+    {"slug": "review-jettly", "topic_key": "jettly-review", "lifecycle_job": "verify", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["index"]}
+  ],
+  "evidence_sources": [
+    "Official provider terms and FAQs (privjet.net, jettly.com, flyvictor.com, chartright.com, airsprint.com)",
+    "Canadian Transportation Agency (CTA) air carrier licence register and reseller/price-advertising determinations",
+    "NBAA charter RFP best-practice checklists"
+  ],
+  "editorial_requirements": [
+    "Never invent flight prices, safety ratings, or unverified availability",
+    "Preserve warning that PrivJet empty-leg service fees are paid before carrier details arrive",
+    "Keep non-affiliate providers neutrally presented"
+  ],
+  "publishing_restrictions": [
+    "Limit aviation page expansion until PrivJet/Jettly commercial partner approval is confirmed",
+    "Exclude medical air-ambulance monetization",
+    "Defer PrivJet JS empty-leg widget until CTA all-inclusive air-price compliance is verified",
+    "Preserve preview noindex,nofollow defaults"
+  ],
+  "distribution_channels": [
+    "calculator_embeds",
+    "newsletters",
+    "communities"
+  ]
+}

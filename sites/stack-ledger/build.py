@@ -10,7 +10,7 @@ if str(engine_dir) not in sys.path:
  sys.path.insert(0,str(engine_dir))
 
 import crm
-from highlevel_page import build_highlevel_calculator_widget, build_highlevel_page_content
+from highlevel_page import build_a2p_guide_content, build_highlevel_calculator_widget, build_highlevel_page_content
 from offers import load_offers, resolve_action
 from trust import build_trust_pages, trust_nav_links
 
@@ -150,7 +150,7 @@ def render(slug,title,desc,body,standalone=False,embed=False):
  m_section=method.replace('href="method.html"','href="#trust-method"').replace('href="privacy.html"','href="#trust-privacy"').replace('href="disclosure.html"','href="#trust-disclosure"') if standalone else method
  body_out=body.replace('href="disclosure.html"','#trust-disclosure' if standalone else 'disclosure.html').replace('href="method.html"','#trust-method' if standalone else 'method.html')
  if standalone:
-  body_out=body_out.replace('href="highlevel-real-cost.html"','href="#highlevel-real-cost"')
+  body_out=body_out.replace('href="highlevel-real-cost.html"','href="#highlevel-real-cost"').replace('href="a2p-10dlc-guide.html"','href="#a2p-10dlc-guide"')
  return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stack Ledger</title><meta name="description" content="{escape(desc)}">{canonical}<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta name="theme-color" content="#090b09"><script type="application/ld+json">{json.dumps(schema)}</script><style>{css}</style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap" id="top"><header><a class="brand" href="{home}#top" aria-label="Stack Ledger home"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path d="M1 27L20 18L39 27L20 37Z" fill="#13283b"/><path d="M1 20L20 11L39 20L20 30Z" fill="#d5ff48" stroke="#13283b"/><path d="M1 13L20 4L39 13L20 23Z" fill="#83b590"/></svg>Stack Ledger</a>
 <nav aria-label="Main"><a href="{home_crm}#crm-shortlist">CRM picks</a><a href="{home}#directory">All tools</a><a href="{home}#guides">Guides</a><a href="{home}#calc">Calculator</a><a href="{demo_link}#demo">Walkthrough</a><a href="{home}#method">Method</a></nav></header>
 <div class="meta"><span>Business software field guide &nbsp; / &nbsp; 01</span><span>Pricing checked · 16 Dec 2026</span></div><main id="main" tabindex="-1">{body_out}{m_section}</main>
@@ -180,10 +180,14 @@ trust_single=build_trust_pages(
 hl_title,hl_desc,hl_body=build_highlevel_page_content(offers=active_offers,production=production,disclosure=disclosure,base=base,single=False)
 hl_single_title,hl_single_desc,hl_single_body=build_highlevel_page_content(offers=active_offers,production=production,disclosure=disclosure,base=base,single=True)
 hl_single_body=hl_single_body.replace('<h1>','<h2>').replace('</h1>','</h2>')
+a2p_title,a2p_desc,a2p_body=build_a2p_guide_content(offers=active_offers,production=production,disclosure=disclosure,single=False)
+a2p_single_title,a2p_single_desc,a2p_single_body=build_a2p_guide_content(offers=active_offers,production=production,disclosure=disclosure,single=True)
+a2p_single_body=a2p_single_body.replace('<h1>','<h2>').replace('</h1>','</h2>')
 (out/'index.html').write_text(render('',title,desc,crm.homepage()+disclosure+crm.shortlist(False,True,active_offers,production)+directory+calc+roundup()+demo),encoding='utf-8')
 for slug,(t,d,b) in crm_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,b),encoding='utf-8')
 for i,(slug,t,d,*_) in enumerate(chapters): (out/(slug+'.html')).write_text(render(slug,t,d,article(i)+(calc if not i else '')+roundup()),encoding='utf-8')
 (out/'highlevel-real-cost.html').write_text(render('highlevel-real-cost',hl_title,hl_desc,hl_body),encoding='utf-8')
+(out/'a2p-10dlc-guide.html').write_text(render('a2p-10dlc-guide',a2p_title,a2p_desc,a2p_body),encoding='utf-8')
 for slug,(t,d,b) in trust_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,f'<article class="crm-page text">{b}</article>'),encoding='utf-8')
 embed_calc_body=calc.replace('<h2>','<h1>').replace('</h2>','</h1>').replace('<details class="share-embed">', '<details class="share-embed" hidden>')
 (out/'embed-calculator.html').write_text(render('embed-calculator','Reporting Cost Calculator','Model DashThis vs AgencyAnalytics costs by clients, dashboards, and sources.',embed_calc_body,embed=True),encoding='utf-8')
@@ -194,10 +198,10 @@ if base:
  (here/'Stack-Ledger.html').unlink(missing_ok=True)
 else:
  trust_inline='<section id="trust-pages"><div class="eyebrow">Trust &amp; transparency</div>'+''.join(f'<details id="trust-{s}"><summary>{escape(t)}</summary><div class="text">{b.replace("<h1>","<h3>").replace("</h1>","</h3>").replace("<h2>","<h4>").replace("</h2>","</h4>")}</div></details>' for s,(t,d,b) in trust_single.items())+'</section>'
- (here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True,True,active_offers,production)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+hl_single_body+''.join(b for t,d,b in crm.topics(disclosure,True,active_offers,production).values())+trust_inline,standalone=True),encoding='utf-8')
+ (here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True,True,active_offers,production)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+hl_single_body+a2p_single_body+''.join(b for t,d,b in crm.topics(disclosure,True,active_offers,production).values())+trust_inline,standalone=True),encoding='utf-8')
 if base:
  (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n',encoding='utf-8')
- sitemap_slugs=['']+[v[0]+'.html' for v in chapters]+['highlevel-real-cost.html']+[slug+'.html' for slug in crm_pages]+[slug+'.html' for slug in trust_pages]
+ sitemap_slugs=['']+[v[0]+'.html' for v in chapters]+['highlevel-real-cost.html','a2p-10dlc-guide.html']+[slug+'.html' for slug in crm_pages]+[slug+'.html' for slug in trust_pages]
  (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in sitemap_slugs)+'</urlset>',encoding='utf-8')
 else:
  (out/'robots.txt').write_text('User-agent: *\nDisallow: /\n',encoding='utf-8')

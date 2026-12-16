@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, "integration/**", "feature/**"]
   pull_request:
-    branches: [main, "integration/**"]
+    branches: [main, "integration/**", "feature/**"]
 
 jobs:
   verify:
@@ -28,6 +28,10 @@ jobs:
       - name: Run monetization and attribution unit tests
         shell: bash
         run: python engine/test_monetization.py -v
+
+      - name: Run distribution intelligence engine unit tests
+        shell: bash
+        run: python engine/test_intelligence.py -v
 
       - name: Build and test Stack Ledger (preview)
         working-directory: sites/stack-ledger
@@ -76,6 +80,7 @@ jobs:
               assert 'about.html' in sm and 'disclosure.html' in sm, site
               assert 'Allow: /' in (d / 'robots.txt').read_text(encoding='utf-8'), site
           assert 'highlevel-real-cost.html' in Path('sites/stack-ledger/dist/sitemap.xml').read_text(encoding='utf-8')
+          assert 'a2p-10dlc-guide.html' in Path('sites/stack-ledger/dist/sitemap.xml').read_text(encoding='utf-8')
           sl_hl = Path('sites/stack-ledger/dist/review-highlevel.html').read_text(encoding='utf-8')
           assert 'fp_sid=review-highlevel__review-cta' in sl_hl
           assert 'rel=\"sponsored nofollow' in sl_hl
