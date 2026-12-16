@@ -24,7 +24,7 @@ def art(i):
  else:
   s+='<path d="M60 20H240L209 47H91Z M100 55H200L171 79H129Z" fill="#83b590"/><path d="M132 87H168L150 103Z" fill="#9fae9d"/><circle cx="152" cy="34" r="10" fill="#d5ff48"/>'
  return '<div class="figureRail">'+s+'</svg></div>'
-hero="""<div class="hero"><div><div class="eyebrow">Business software for agencies</div><h1>Find your fit.<br><i>Know the cost.</i></h1><p class="lead">Compare the software behind your sales, follow-up and reporting. See what changes when you add a client, a seat or one extra dashboard.</p><div class="tools"><a class="cta" href="#directory">Compare software ↗</a><a class="cta ghost" href="#calc">Run a cost scenario ↓</a></div></div>
+hero="""<div class="hero"><div><div class="eyebrow">Business software for agencies</div><h1>Find your fit.<br><i>Know the cost.</i></h1><p class="lead">Compare the software behind your sales, follow-up and reporting. See what changes when you add a client, a seat or one extra dashboard.</p><div class="tools"><a class="cta" href="#directory">Compare software</a><a class="cta ghost" href="#calc">Run a cost scenario</a></div></div>
 <div class="figure"><div class="figure-head"><strong>Cost case 01</strong> The 11th dashboard</div><svg viewBox="0 0 500 250" role="img" aria-label="With ten clients and twenty sources, ten DashThis dashboards cost $139 monthly and eleven cost $279. AgencyAnalytics stays at $200. Annual billing.">
 <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#aabd9c" opacity=".24"/></pattern></defs>
 <rect width="500" height="250" fill="url(#dots)"/>
