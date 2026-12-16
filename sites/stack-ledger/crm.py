@@ -50,7 +50,7 @@ def crm_page(kind,title,desc,content,single=False,url=''):
  return f'<article class="crm-page" id="{url or kind}"><div class="eyebrow">{e(kind)}</div><{tag}>{e(title)}</{tag}><p class="lead">{e(desc)}</p>{content}</article>'
 def references(v):
  primary=f'<a href="{v["url"]}">Official {e(v["name"])} plan details</a>'
- if v['id']=='pipedrive': primary+='<a href="https://www.pipedrive.com/en/demo">Pipedrive vendor demo (form required)</a>'
+ if v['id']=='pipedrive': primary+='<a href="https://learn.pipedrive.com/app/courses/f6246955-f620-4afe-b7fa-b9256624d4af">Pipedrive Academy walkthrough (sign-in may be required)</a>'
  if 'alt' in v: primary+=f'<a href="{v["alt"]}">Standard edition features and pricing</a>'
  return '<div class="sources">'+primary+'</div>'
 def topics(disclosure,single=False):
