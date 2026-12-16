@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/#schema",
+  "name": "stack-ledger",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}

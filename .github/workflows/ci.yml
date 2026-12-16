@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, "integration/**", "feature/**"]
+    branches: [main, "integration/**", "feature/**", "release/**"]
   pull_request:
-    branches: [main, "integration/**", "feature/**"]
+    branches: [main, "integration/**", "feature/**", "release/**"]
 
 jobs:
   verify:
@@ -55,12 +55,22 @@ jobs:
         shell: bash
         run: python engine/test_intelligence.py -v
 
-      - name: Verify production build with test fixtures and standalone exclusion
+      - name: Verify pre-authorization indexing guard and authorized production builds
         shell: bash
         run: |
           OFFERS_CONFIG="$PWD/engine/fixtures/offers_test.json" ALLOW_TEST_HOSTS=1 bash -c '
-            (cd sites/stack-ledger && python build.py https://example.com)
-            (cd sites/cabin-brief && python build.py https://example.com)
+            python engine/release.py --site all --origin https://example.com
+          '
+          python -c "
+          from pathlib import Path
+          for site in ('stack-ledger', 'cabin-brief'):
+              d = Path('sites', site, 'dist')
+              assert 'Disallow: /' in (d / 'robots.txt').read_text(encoding='utf-8'), site
+              assert 'noindex,nofollow' in (d / 'index.html').read_text(encoding='utf-8'), site
+              assert not (d / 'sitemap.xml').exists(), site
+          "
+          OFFERS_CONFIG="$PWD/engine/fixtures/offers_test.json" ALLOW_TEST_HOSTS=1 bash -c '
+            python engine/release.py --site all --origin https://example.com --allow-indexing --export-portable "$PWD/out"
           '
           python -c "
           from pathlib import Path
@@ -78,7 +88,10 @@ jobs:
                   assert 'noindex,nofollow' in (d / embed).read_text(encoding='utf-8'), embed
                   assert embed not in sm, embed
               assert 'about.html' in sm and 'disclosure.html' in sm, site
-              assert 'Allow: /' in (d / 'robots.txt').read_text(encoding='utf-8'), site
+              rob = (d / 'robots.txt').read_text(encoding='utf-8')
+              assert 'Allow: /' in rob and 'User-agent: GPTBot' in rob, site
+              assert (Path('out') / site / 'cpanel' / 'go' / 'index.php').exists(), site
+              assert (Path('deploy') / site / 'public' / 'index.html').exists(), site
           assert 'highlevel-real-cost.html' in Path('sites/stack-ledger/dist/sitemap.xml').read_text(encoding='utf-8')
           assert 'a2p-10dlc-guide.html' in Path('sites/stack-ledger/dist/sitemap.xml').read_text(encoding='utf-8')
           sl_hl = Path('sites/stack-ledger/dist/review-highlevel.html').read_text(encoding='utf-8')

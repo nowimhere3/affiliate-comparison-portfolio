@@ -24,7 +24,8 @@ class Page(HTMLParser):
         for k in ('href','src'):
             if (v:=a.get(k)): self.links.append((t,k,v))
 robots_txt = (root/'robots.txt').read_text(encoding='utf-8') if (root/'robots.txt').exists() else ''
-is_preview = 'Disallow: /' in robots_txt
+robots_lines = {ln.strip() for ln in robots_txt.splitlines()}
+is_preview = ('Allow: /' not in robots_lines) and ('# Pre-authorization production build' not in robots_txt)
 pages = {}
 for f in sorted(root.rglob('*.html')):
     raw_html=f.read_text(encoding='utf-8')

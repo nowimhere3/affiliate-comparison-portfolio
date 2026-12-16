@@ -118,60 +118,96 @@ def resolve_go_request(
     }
 
 
-def render_cloudflare_function() -> str:
-    """Return a portable Cloudflare Pages Function for /go/[offer]."""
-    return """// Portable Cloudflare Pages Function: functions/go/[offer].js
-// Configure GO_ROUTES_JSON in Cloudflare Pages environment variables (never commit secrets).
-const SAFE_TOKEN = /[^A-Za-z0-9_-]+/g;
+def _cloudflare_resolve_helper_js(default_routes: dict[str, dict] | None = None) -> str:
+    default_json = json.dumps(default_routes or {}, indent=2)
+    return f"""const SAFE_TOKEN = /[^A-Za-z0-9_-]+/g;
 const clean = (v, max = 48) => String(v || "").trim().replace(SAFE_TOKEN, "-").replace(/^-+|-+$/g, "").slice(0, max) || "unknown";
+const DEFAULT_ROUTES = {default_json};
 
-export async function onRequestGet({ params, request, env }) {
-  const offer = clean(params.offer, 64);
+function handleGoRedirect(offerRaw, request, env) {{
+  const offer = clean(offerRaw, 64);
   const url = new URL(request.url);
   const page = clean(url.searchParams.get("p"), 48);
   const cta = clean(url.searchParams.get("c"), 32);
 
-  let routes = {};
-  try {
-    routes = JSON.parse(env.GO_ROUTES_JSON || "{}");
-  } catch {
-    return new Response("Route configuration error", { status: 500, headers: { "Cache-Control": "no-store" } });
-  }
+  let routes = DEFAULT_ROUTES;
+  if (env && env.GO_ROUTES_JSON) {{
+    try {{
+      routes = JSON.parse(env.GO_ROUTES_JSON);
+    }} catch {{
+      return new Response("Route configuration error", {{ status: 500, headers: {{ "Cache-Control": "no-store" }} }});
+    }}
+  }}
 
   const route = routes[offer];
-  if (!route) {
-    return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store, private", "X-Robots-Tag": "noindex, nofollow" } });
-  }
+  if (!route) {{
+    return new Response("Not found", {{ status: 404, headers: {{ "Cache-Control": "no-store, private", "X-Robots-Tag": "noindex, nofollow" }} }});
+  }}
 
   let target = route.fallback_url;
   let outcome = "fallback_inactive";
-  if (route.active && route.destination_url) {
-    try {
+  if (route.active && route.destination_url) {{
+    try {{
       const dest = new URL(route.destination_url);
       const allowed = (route.allowlisted_hosts || []).map((h) => h.toLowerCase());
-      if (dest.protocol === "https:" && allowed.includes(dest.hostname.toLowerCase())) {
-        if (route.sub_id_param) {
-          dest.searchParams.set(route.sub_id_param, clean(`${page}__${cta}`, Number(route.sub_id_max_len || 64)));
-        }
+      if (dest.protocol === "https:" && allowed.includes(dest.hostname.toLowerCase())) {{
+        if (route.sub_id_param) {{
+          dest.searchParams.set(route.sub_id_param, clean(`${{page}}__${{cta}}`, Number(route.sub_id_max_len || 64)));
+        }}
         target = dest.toString();
         outcome = "redirect";
-      }
-    } catch {
+      }}
+    }} catch {{
       outcome = "fallback_invalid";
-    }
-  }
+    }}
+  }}
 
   // Minimal privacy-conscious log (no IP, no cookies, no user identifiers).
-  console.log(JSON.stringify({ ts: new Date().toISOString(), offer, page, cta, outcome }));
-  return new Response(null, {
+  console.log(JSON.stringify({{ ts: new Date().toISOString(), offer, page, cta, outcome }}));
+  return new Response(null, {{
     status: 302,
-    headers: {
+    headers: {{
       Location: target,
       "Cache-Control": "no-store, private",
       "X-Robots-Tag": "noindex, nofollow",
-    },
-  });
-}
+    }},
+  }});
+}}"""
+
+
+def render_cloudflare_function(default_routes: dict[str, dict] | None = None) -> str:
+    """Return a portable Cloudflare Pages Function for /go/[offer]."""
+    helper = _cloudflare_resolve_helper_js(default_routes)
+    return f"""// Portable Cloudflare Pages Function: functions/go/[offer].js
+// Configure GO_ROUTES_JSON in Cloudflare Pages environment variables (never commit secrets).
+{helper}
+
+export async function onRequestGet({{ params, request, env }}) {{
+  return handleGoRedirect(params.offer, request, env);
+}}
+"""
+
+
+def render_cloudflare_worker(default_routes: dict[str, dict] | None = None) -> str:
+    """Return a Cloudflare Workers Static Assets entrypoint handling /go/<offer> + ASSETS."""
+    helper = _cloudflare_resolve_helper_js(default_routes)
+    return f"""// Portable Cloudflare Worker with Static Assets entrypoint: src/worker.js
+// Configure GO_ROUTES_JSON via Wrangler secret/env var (never commit affiliate credentials).
+{helper}
+
+export default {{
+  async fetch(request, env) {{
+    const url = new URL(request.url);
+    const match = url.pathname.match(/^\\/go\\/([^\\/]+)\\/?$/);
+    if (match) {{
+      if (request.method !== "GET" && request.method !== "HEAD") {{
+        return new Response("Method Not Allowed", {{ status: 405, headers: {{ "Cache-Control": "no-store" }} }});
+      }}
+      return handleGoRedirect(decodeURIComponent(match[1]), request, env);
+    }}
+    return env.ASSETS.fetch(request);
+  }},
+}};
 """
 
 
@@ -265,16 +301,26 @@ def render_nginx_map(routes: dict[str, dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def export_adapters(offers_path: Path, output_root: Path, site: str) -> Path:
+def export_adapters(
+    offers_path: Path,
+    output_root: Path,
+    site: str,
+    *,
+    allow_test_hosts: bool = False,
+) -> Path:
     """Write portable /go/ route tables and host adapters into output_root/<site>/."""
-    offers = load_offers(offers_path)
+    offers = load_offers(offers_path, allow_test_hosts=allow_test_hosts)
     routes = build_route_table(offers, site)
     out = Path(output_root) / site
+    (out / "cloudflare" / "src").mkdir(parents=True, exist_ok=True)
     (out / "cloudflare" / "functions" / "go").mkdir(parents=True, exist_ok=True)
     (out / "cpanel" / "go").mkdir(parents=True, exist_ok=True)
     (out / "nginx").mkdir(parents=True, exist_ok=True)
 
     (out / "go_routes.json").write_text(json.dumps(routes, indent=2) + "\n", encoding="utf-8")
+    (out / "cloudflare" / "src" / "worker.js").write_text(
+        render_cloudflare_worker(), encoding="utf-8"
+    )
     (out / "cloudflare" / "functions" / "go" / "[offer].js").write_text(
         render_cloudflare_function(), encoding="utf-8"
     )
