@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "integration/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build and test Stack Ledger (preview)
+        working-directory: sites/stack-ledger
+        shell: bash
+        run: |
+          python build.py
+          python check.py
+          node test.cjs
+
+      - name: Build and test Cabin Brief (preview)
+        working-directory: sites/cabin-brief
+        shell: bash
+        run: |
+          python build.py
+          python check_catalogue.py
+          node test.cjs
+
+      - name: Validate HTML output (preview)
+        shell: bash
+        run: |
+          python engine/check_html.py sites/stack-ledger/dist
+          python engine/check_html.py sites/cabin-brief/dist
+
+      - name: Verify production build excludes standalone files
+        shell: bash
+        run: |
+          (cd sites/stack-ledger && python build.py https://example.com)
+          (cd sites/cabin-brief && python build.py https://example.com)
+          python -c "
+          from pathlib import Path
+          for site, standalone in [('stack-ledger', 'Stack-Ledger.html'), ('cabin-brief', 'Cabin_Brief.html')]:
+              d = Path('sites', site, 'dist')
+              assert not (d / standalone).exists(), site
+              assert not Path('sites', site, standalone).exists(), site
+              assert (d / 'sitemap.xml').exists(), site
+              assert standalone not in (d / 'sitemap.xml').read_text(encoding='utf-8'), site
+              assert 'Allow: /' in (d / 'robots.txt').read_text(encoding='utf-8'), site
+          "
+          python engine/check_html.py sites/stack-ledger/dist
+          python engine/check_html.py sites/cabin-brief/dist

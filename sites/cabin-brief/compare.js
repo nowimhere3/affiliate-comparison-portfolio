@@ -1,4 +1,5 @@
-const $=id=>document.getElementById(id), fields=Array.from(document.querySelectorAll('input')), fmt=c=>new Intl.NumberFormat('en-CA',{style:'currency',currency:$('currency').value,currencyDisplay:'code',maximumFractionDigits:2,minimumFractionDigits:0}).format(c/100);
+if(document.getElementById("compare")){
+const $=id=>document.getElementById(id), fields=Array.from(document.querySelectorAll('#compare input')), fmt=c=>new Intl.NumberFormat('en-CA',{style:'currency',currency:$('currency').value,currencyDisplay:'code',maximumFractionDigits:2,minimumFractionDigits:0}).format(c/100);
 function recalc(){
 const data=fields.map((f,i)=>{const s=f.value.trim();const v=Number(s);const valid=/^\d{1,7}(\.\d{1,2})?$/.test(s)&&(i>1||v>0)&&(i!==2&&i!==3||v<=100);f.setAttribute("aria-invalid",valid?"false":"true");return valid?Math.round(v*100):NaN});
 const [a,b]=[0,1].map(i=>data[i]+Math.round(data[i]*data[i+2]/10000)+data[i+4]+data[i+6]);
@@ -15,3 +16,5 @@ $('clear').onclick=()=>{fields.forEach((f,i)=>f.value=i<2?'':'0');$('mode').text
 $('print').onclick=()=>window.print();
 $('copy').onclick=async()=>{const msg=Array.from(document.querySelectorAll('#asks li')).map((li,i)=>(i+1)+'. '+li.innerText).join('\n');try{await navigator.clipboard.writeText(msg);$('copyStatus').textContent='Questions copied.'}catch{const r=document.createRange();r.selectNodeContents($('asks'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);$('copyStatus').textContent='Questions selected. Choose Copy on your device.'}};
 recalc();
+
+}
