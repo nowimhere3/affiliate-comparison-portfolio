@@ -12,13 +12,16 @@ if str(engine_dir) not in sys.path:
 import crm
 from highlevel_page import build_a2p_guide_content, build_highlevel_calculator_widget, build_highlevel_page_content
 from offers import load_offers, resolve_action
-from trust import build_trust_pages, trust_nav_links
+from trust import build_trust_pages, render_robots_txt, trust_nav_links
 
 out=here/'dist'
 out.mkdir(exist_ok=True)
-base=sys.argv[1].rstrip('/') if len(sys.argv)>1 else ''
+cli_args=[a for a in sys.argv[1:] if a!='--allow-indexing']
+if len(cli_args)>1: raise SystemExit('Usage: build.py [https://origin] [--allow-indexing]')
+base=cli_args[0].rstrip('/') if cli_args else ''
 if base and (not base.startswith('https://') or not urlparse(base).hostname or urlparse(base).path or any(c in base for c in ['?', '#', '"','<','@',' '])): raise SystemExit('Use a bare approved HTTPS origin')
 production=bool(base)
+allow_indexing=bool(base) and (('--allow-indexing' in sys.argv[1:]) or (os.environ.get('ALLOW_INDEXING')=='1'))
 offers_path=Path(os.environ['OFFERS_CONFIG']) if os.environ.get('OFFERS_CONFIG') else (repo_root/'.private'/'offers.json')
 active_offers=load_offers(offers_path,allow_test_hosts=(os.environ.get('ALLOW_TEST_HOSTS')=='1')) if offers_path.exists() else {}
 css=(here/'theme.css').read_text(encoding='utf-8')
@@ -140,9 +143,9 @@ def render(slug,title,desc,body,standalone=False,embed=False):
   schema['about']={'@type':'SoftwareApplication','name':vendor['name'],'url':vendor['url']}
  if base and not standalone: schema['url']=link
  if embed:
-  canonical=(f'<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="{link}">' if base else '<meta name="robots" content="noindex,nofollow">')
+  canonical=(f'<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="{link}">' if allow_indexing else '<meta name="robots" content="noindex,nofollow">')
  else:
-  canonical=f'<link rel="canonical" href="{link}">' if (base and not standalone) else '<meta name="robots" content="noindex,nofollow">'
+  canonical=f'<link rel="canonical" href="{link}">' if (allow_indexing and not standalone) else '<meta name="robots" content="noindex,nofollow">'
  if embed:
   foot_target=('highlevel-real-cost.html#hl-calc' if slug=='embed-highlevel-calculator' else 'index.html#calc')
   return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stack Ledger</title><meta name="description" content="{escape(desc)}">{canonical}<meta name="theme-color" content="#090b09"><style>{css}</style></head><body class="embed-view"><main id="main" class="wrap embed-wrap">{body}<p class="mini embed-foot"><a href="{base+'/' if base else ''}{foot_target}" target="_top" rel="noopener noreferrer">Open full Stack Ledger guide ↗</a> · <a href="{base+'/' if base else ''}method.html" target="_top" rel="noopener noreferrer">Methodology</a></p></main><script type="application/json" id="compareData">{payload}</script><script>{js}</script></body></html>"""
@@ -199,10 +202,9 @@ if base:
 else:
  trust_inline='<section id="trust-pages"><div class="eyebrow">Trust &amp; transparency</div>'+''.join(f'<details id="trust-{s}"><summary>{escape(t)}</summary><div class="text">{b.replace("<h1>","<h3>").replace("</h1>","</h3>").replace("<h2>","<h4>").replace("</h2>","</h4>")}</div></details>' for s,(t,d,b) in trust_single.items())+'</section>'
  (here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True,True,active_offers,production)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+hl_single_body+a2p_single_body+''.join(b for t,d,b in crm.topics(disclosure,True,active_offers,production).values())+trust_inline,standalone=True),encoding='utf-8')
-if base:
- (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n',encoding='utf-8')
+(out/'robots.txt').write_text(render_robots_txt(base,allow_indexing=allow_indexing),encoding='utf-8')
+if allow_indexing:
  sitemap_slugs=['']+[v[0]+'.html' for v in chapters]+['highlevel-real-cost.html','a2p-10dlc-guide.html']+[slug+'.html' for slug in crm_pages]+[slug+'.html' for slug in trust_pages]
  (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in sitemap_slugs)+'</urlset>',encoding='utf-8')
 else:
- (out/'robots.txt').write_text('User-agent: *\nDisallow: /\n',encoding='utf-8')
  (out/'sitemap.xml').unlink(missing_ok=True)

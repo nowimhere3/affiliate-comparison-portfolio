@@ -15,6 +15,7 @@ if str(ENGINE_DIR) not in sys.path:
 from go_redirect import (  # noqa: E402
     build_route_table,
     render_cloudflare_function,
+    render_cloudflare_worker,
     render_htaccess_adapter,
     render_nginx_map,
     render_php_adapter,
@@ -27,6 +28,8 @@ from offers import (  # noqa: E402
     resolve_action,
     validate_offer,
 )
+from trust import render_robots_txt  # noqa: E402
+from release import build_site_release  # noqa: E402
 
 
 class OfferRegistryTests(unittest.TestCase):
@@ -203,16 +206,147 @@ class GoRedirectTests(unittest.TestCase):
 
     def test_portable_adapters_contain_required_headers_and_routes(self) -> None:
         cf = render_cloudflare_function()
+        cw = render_cloudflare_worker(build_route_table(load_offers(ENGINE_DIR / "templates" / "offers.example.json"), "stack-ledger"))
         php = render_php_adapter()
         hta = render_htaccess_adapter()
         ngx = render_nginx_map(self.routes)
         self.assertIn("no-store, private", cf)
         self.assertIn("GO_ROUTES_JSON", cf)
+        self.assertIn("env.ASSETS.fetch", cw)
+        self.assertIn("DEFAULT_ROUTES", cw)
         self.assertIn("no-store, private", php)
         self.assertIn("allowlisted_hosts", php)
         self.assertIn("RewriteRule ^go/([a-z0-9-]+)/?$", hta)
         self.assertIn("hubspot", ngx)
         self.assertNotIn("highlevel", ngx)
+
+    def test_cloudflare_worker_runtime_and_robots_indexing_guard(self) -> None:
+        import subprocess
+
+        # 1. Verify robots.txt keeps indexing off until explicitly authorized.
+        self.assertEqual(render_robots_txt("", allow_indexing=False), "User-agent: *\nDisallow: /\n")
+        pre_prod = render_robots_txt("https://example.com", allow_indexing=False)
+        self.assertIn("Disallow: /", pre_prod)
+        self.assertNotIn("Sitemap:", pre_prod)
+
+        auth_prod = render_robots_txt("https://example.com", allow_indexing=True)
+        self.assertIn("Sitemap: https://example.com/sitemap.xml", auth_prod)
+        self.assertIn("User-agent: GPTBot\nDisallow: /", auth_prod)
+        self.assertIn("User-agent: OAI-SearchBot\nAllow: /\nDisallow: /go/", auth_prod)
+
+        # 2. Verify generated Cloudflare Worker ESM executes accurately in Node.
+        default_routes = build_route_table(
+            load_offers(ENGINE_DIR / "templates" / "offers.example.json"),
+            "stack-ledger",
+        )
+        worker_src = render_cloudflare_worker(default_routes)
+        with tempfile.TemporaryDirectory() as tmp:
+            w_path = Path(tmp) / "worker.mjs"
+            runner = Path(tmp) / "run.mjs"
+            w_path.write_text(worker_src, encoding="utf-8")
+            runner.write_text(
+                f"""import worker from './worker.mjs';
+import assert from 'node:assert/strict';
+
+const envWithRoutes = {{
+  GO_ROUTES_JSON: {json.dumps(json.dumps(self.routes))},
+  ASSETS: {{ fetch: async (req) => new Response('static:' + new URL(req.url).pathname, {{ status: 200 }}) }},
+}};
+const envFallbackOnly = {{
+  ASSETS: envWithRoutes.ASSETS,
+}};
+
+// Live approved redirect preserves params + subId1 + no-store headers.
+const r1 = await worker.fetch(new Request('https://example.com/go/hubspot?p=review-hubspot&c=hero'), envWithRoutes);
+assert.equal(r1.status, 302);
+assert.ok(r1.headers.get('Location').includes('subId1=review-hubspot__hero'));
+assert.equal(r1.headers.get('Cache-Control'), 'no-store, private');
+assert.equal(r1.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+
+// Without GO_ROUTES_JSON secret configured, defaults to safe untracked fallback instead of 500.
+const r2 = await worker.fetch(new Request('https://example.com/go/hubspot?p=index&c=dir'), envFallbackOnly);
+assert.equal(r2.status, 302);
+assert.ok(r2.headers.get('Location').startsWith('https://www.hubspot.com/'));
+
+// Unknown or direct-only slug returns 404.
+const r3 = await worker.fetch(new Request('https://example.com/go/highlevel'), envWithRoutes);
+assert.equal(r3.status, 404);
+
+// Non-GET/HEAD on /go/* returns 405.
+const r4 = await worker.fetch(new Request('https://example.com/go/hubspot', {{ method: 'POST' }}), envWithRoutes);
+assert.equal(r4.status, 405);
+
+// Normal pages pass through directly to ASSETS.
+const r5 = await worker.fetch(new Request('https://example.com/highlevel-real-cost.html'), envFallbackOnly);
+assert.equal(r5.status, 200);
+assert.equal(await r5.text(), 'static:/highlevel-real-cost.html');
+console.log('Cloudflare Worker runtime tests PASSED');
+""",
+                encoding="utf-8",
+            )
+            proc = subprocess.run(
+                ["node", str(runner)],
+                cwd=tmp,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("Cloudflare Worker runtime tests PASSED", proc.stdout)
+
+    def test_release_packager_preserves_index_guard_until_authorized(self) -> None:
+        import os
+
+        try:
+            # 1. Production origin WITHOUT --allow-indexing must keep indexing disabled cleanly.
+            pre_cb = build_site_release("cabin-brief", origin="https://example.com", allow_indexing=False)
+            self.assertFalse(pre_cb["allow_indexing"])
+            self.assertFalse(pre_cb["has_sitemap"])
+            cb_dist = ENGINE_DIR.parent / "sites" / "cabin-brief" / "dist"
+            self.assertIn("Disallow: /", (cb_dist / "robots.txt").read_text(encoding="utf-8"))
+            self.assertIn("noindex,nofollow", (cb_dist / "index.html").read_text(encoding="utf-8"))
+
+            # 2. Authorized indexing with OFFERS_JSON env injection produces canonical, AI crawler policy, & adapters.
+            fixture_json = (ENGINE_DIR / "fixtures" / "offers_test.json").read_text(encoding="utf-8")
+            with tempfile.TemporaryDirectory() as tmp:
+                old_offers_json = os.environ.get("OFFERS_JSON")
+                old_allow_test = os.environ.get("ALLOW_TEST_HOSTS")
+                os.environ["OFFERS_JSON"] = fixture_json
+                os.environ["ALLOW_TEST_HOSTS"] = "1"
+                try:
+                    auth_sl = build_site_release(
+                        "stack-ledger",
+                        origin="https://example.com",
+                        allow_indexing=True,
+                        export_portable=Path(tmp),
+                    )
+                finally:
+                    if old_offers_json is None:
+                        os.environ.pop("OFFERS_JSON", None)
+                    else:
+                        os.environ["OFFERS_JSON"] = old_offers_json
+                    if old_allow_test is None:
+                        os.environ.pop("ALLOW_TEST_HOSTS", None)
+                    else:
+                        os.environ["ALLOW_TEST_HOSTS"] = old_allow_test
+
+                self.assertTrue(auth_sl["allow_indexing"])
+                self.assertTrue(auth_sl["has_sitemap"])
+                sl_dist = ENGINE_DIR.parent / "sites" / "stack-ledger" / "dist"
+                sm = (sl_dist / "sitemap.xml").read_text(encoding="utf-8")
+                self.assertIn("highlevel-real-cost.html", sm)
+                self.assertIn("a2p-10dlc-guide.html", sm)
+                self.assertIn("disclosure.html", sm)
+                idx_head = (sl_dist / "index.html").read_text(encoding="utf-8").split("</head>", 1)[0]
+                self.assertIn('<link rel="canonical" href="https://example.com/">', idx_head)
+                self.assertNotIn("noindex,nofollow", idx_head)
+                self.assertTrue((Path(tmp) / "stack-ledger" / "cloudflare" / "src" / "worker.js").exists())
+                self.assertTrue((Path(tmp) / "stack-ledger" / "cpanel" / "go" / "index.php").exists())
+                self.assertTrue((Path(tmp) / "stack-ledger" / "nginx" / "go_map.conf").exists())
+        finally:
+            # Always restore local preview editions after testing release builds.
+            build_site_release("stack-ledger", origin="", allow_indexing=False)
+            build_site_release("cabin-brief", origin="", allow_indexing=False)
 
 
 if __name__ == "__main__":

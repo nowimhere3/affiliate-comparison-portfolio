@@ -11,13 +11,16 @@ if str(engine_dir) not in sys.path:
 
 from catalog import catalogue, matrix, picks, provider_card, review
 from offers import load_offers, resolve_action
-from trust import build_trust_pages, trust_nav_links
+from trust import build_trust_pages, render_robots_txt, trust_nav_links
 
-orig=sys.argv[1].rstrip("/") if len(sys.argv)==2 else None
+cli_args=[a for a in sys.argv[1:] if a!="--allow-indexing"]
+if len(cli_args)>1: raise SystemExit("Usage: build.py [https://origin] [--allow-indexing]")
+orig=cli_args[0].rstrip("/") if cli_args else None
 if orig:
     p=urlparse(orig)
     assert p.scheme=="https" and p.hostname and not (p.username or p.password or p.query or p.fragment or p.path), "Production requires a clean HTTPS root, no path"
 production=bool(orig)
+allow_indexing=bool(orig) and (("--allow-indexing" in sys.argv[1:]) or (os.environ.get("ALLOW_INDEXING")=="1"))
 offers_path=Path(os.environ["OFFERS_CONFIG"]) if os.environ.get("OFFERS_CONFIG") else (repo_root/".private"/"offers.json")
 active_offers=load_offers(offers_path, allow_test_hosts=(os.environ.get("ALLOW_TEST_HOSTS")=="1")) if offers_path.exists() else {}
 dist=Path("dist")
@@ -52,9 +55,9 @@ def wrap(title,summary,body,slug="",standalone=False,embed=False):
     if slug:ld.update({"headline":title,"dateModified":"2026-12-16"})
     canonical='<meta name="robots" content="noindex,nofollow">'
     if embed:
-        if orig:
+        if allow_indexing:
             canonical=f'<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="{orig}/index.html#compare">'
-    elif orig and not standalone:
+    elif allow_indexing and not standalone:
         addr=orig+"/"+(slug+".html" if slug else "")
         ld["url"]=addr
         canonical=f'<link rel="canonical" href="{addr}"><meta property="og:url" content="{addr}">'
@@ -153,11 +156,10 @@ embed_compare_end=home.index('</section>',embed_compare_start)+len('</section>')
 embed_worksheet_body=home[embed_compare_start:embed_compare_end].replace('<h2>','<h1>').replace('</h2>','</h1>').replace('<details class="share-embed">','<details class="share-embed" hidden>')
 (dist/"embed-worksheet.html").write_text(wrap("Charter quote comparison worksheet","Compare two private jet charter quotes line by line in your browser.",embed_worksheet_body,embed=True), encoding="utf-8")
 
-if orig:
-    (dist/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {orig}/sitemap.xml\n", encoding="utf-8")
+(dist/"robots.txt").write_text(render_robots_txt(orig or "", allow_indexing=allow_indexing), encoding="utf-8")
+if allow_indexing:
     slugs=[slug for slug,*_ in guides]+["review-"+p["slug"] for p in providers]+[best_slug,matrix_slug]+list(trust_pages.keys())
     urls=[orig+"/"]+[orig+"/"+slug+".html" for slug in slugs]
     (dist/"sitemap.xml").write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+url+'</loc></url>' for url in urls)+'</urlset>', encoding="utf-8")
 else:
     (dist/"sitemap.xml").unlink(missing_ok=True)
-    (dist/"robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")

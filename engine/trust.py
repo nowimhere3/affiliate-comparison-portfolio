@@ -122,3 +122,31 @@ def build_trust_pages(
     )
 
     return pages
+
+
+def render_robots_txt(origin: str = "", *, allow_indexing: bool = False) -> str:
+    """Return conservative robots.txt keeping indexing off until explicitly authorized.
+
+    When authorized (origin set and allow_indexing=True), permits traditional search
+    engines and search-retrieval bots while disallowing /go/ redirect endpoints and
+    uncompensated model-training scrapers.
+    """
+    if not origin:
+        return "User-agent: *\nDisallow: /\n"
+    if not allow_indexing:
+        return (
+            "# Pre-authorization production build (indexing disabled)\n"
+            "User-agent: *\nDisallow: /\n"
+        )
+
+    return (
+        "User-agent: GPTBot\nDisallow: /\n\n"
+        "User-agent: ClaudeBot\nDisallow: /\n\n"
+        "User-agent: Google-Extended\nDisallow: /\n\n"
+        "User-agent: CCBot\nDisallow: /\n\n"
+        "User-agent: OAI-SearchBot\nAllow: /\nDisallow: /go/\n\n"
+        "User-agent: Claude-SearchBot\nAllow: /\nDisallow: /go/\n\n"
+        "User-agent: PerplexityBot\nAllow: /\nDisallow: /go/\n\n"
+        "User-agent: *\nAllow: /\nDisallow: /go/\n"
+        f"Sitemap: {origin.rstrip('/')}/sitemap.xml\n"
+    )

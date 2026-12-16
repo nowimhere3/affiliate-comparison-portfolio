@@ -7,3 +7,5 @@ Stack-Ledger.html
 Cabin_Brief.html
 .private/
 out/
+deploy/*/public/
+deploy/*/.wrangler/
