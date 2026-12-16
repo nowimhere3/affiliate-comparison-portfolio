@@ -7,6 +7,7 @@ Two independent comparison sites and a common place for publishing tooling. Thes
 | `sites/stack-ledger/` | Software buying guides and reporting-cost calculator |
 | `sites/cabin-brief/` | Private charter buying guides and quote worksheet |
 | `engine/` | Shared HTML preflight today; proposed catalog and approval flow |
+| [Hosting reference](docs/hosting-reference.md) | Paid hosting shortlist, renewal math, and launch boundaries |
 
 ## Build and check
 
