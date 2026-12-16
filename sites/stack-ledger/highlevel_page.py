@@ -282,7 +282,7 @@ def build_highlevel_page_content(
 <h2>Three hidden cost cliffs buyers miss</h2>
 <ol>
 <li><strong>The 4th sub-account cliff ($97 → $297):</strong> Starter includes unlimited users and contacts, which makes solo and single-location buyers assume they will stay at $97. The moment you onboard a fourth client or separate business brand, you must upgrade to Unlimited ($297/mo)—a +$200/mo fixed jump.</li>
-<li><strong>Multi-segment SMS &amp; A2P compliance delays:</strong> Long appointment reminders or texts containing emojis split into 2–3 billed segments on both outbound and inbound replies. For US numbers, each distinct client brand requires A2P 10DLC approval (~$22.50+ setup and ~$2.10–$10.50/mo) before reliable delivery begins.</li>
+<li><strong>Multi-segment SMS &amp; A2P compliance delays:</strong> Long appointment reminders or texts containing emojis split into 2–3 billed segments on both outbound and inbound replies. For US numbers, each distinct client brand requires A2P 10DLC approval (~$22.50+ setup and ~$2.10–$10.50/mo) before reliable delivery begins. See our <a href="{lnk('a2p-10dlc-guide')}">A2P 10DLC fees and setup guide</a>.</li>
 <li><strong>Agency Wallet rebilling vs. SaaS Mode ($297 vs. $497):</strong> Unlimited lets you rebill clients for LC Phone/Email <em>at cost</em>, offsetting variable wallet spend. Only Agency Pro ($497/mo) unlocks automated Stripe SaaS provisioning and custom usage markups. Do not pay an extra $200/mo for SaaS Mode until active client sub-accounts generate at least $200/mo in net software margin.</li>
 </ol>
 
@@ -307,6 +307,99 @@ def build_highlevel_page_content(
 
 {trial_cta}
 {_hl_sources_html()}
-<p><a href="{lnk('crm-pricing')}">Compare 2- and 3-rep CRM pricing</a> · <a href="{lnk('crm-for-service-businesses')}">CRM for local service businesses</a> · <a href="{lnk('dashthis-vs-agencyanalytics')}">Model client reporting costs (DashThis vs AgencyAnalytics)</a></p>
+<p><a href="{lnk('a2p-10dlc-guide')}">What is A2P 10DLC? Registration fees &amp; timeline</a> · <a href="{lnk('crm-pricing')}">Compare 2- and 3-rep CRM pricing</a> · <a href="{lnk('crm-for-service-businesses')}">CRM for local service businesses</a> · <a href="{lnk('dashthis-vs-agencyanalytics')}">Model client reporting costs (DashThis vs AgencyAnalytics)</a></p>
+</article>"""
+    return title, desc, body
+
+
+def build_a2p_guide_content(
+    *,
+    offers: dict | None,
+    production: bool,
+    disclosure: str,
+    single: bool = False,
+) -> tuple[str, str, str]:
+    """Build the Interceptor + Stage 2/5 guide produced from SL-OPP-001."""
+    slug = "a2p-10dlc-guide"
+    title = "What is A2P 10DLC? HighLevel SMS registration fees, timelines, and when you can skip it"
+    desc = "Understand A2P 10DLC business texting rules, TCR setup and recurring monthly fees inside HighLevel, approval timelines, and email-first alternatives that avoid carrier vetting."
+
+    def lnk(target: str) -> str:
+        return ("#" + target) if single else (target + ".html")
+
+    hl_action = resolve_action(
+        offers,
+        "highlevel",
+        fallback_url="https://www.gohighlevel.com/pricing",
+        fallback_label="Visit HighLevel pricing",
+        page_id=slug,
+        cta_id="a2p-hl-cta",
+        production=production,
+    )
+    pd_action = resolve_action(
+        offers,
+        "pipedrive",
+        fallback_url="https://www.pipedrive.com/en/pricing",
+        fallback_label="Visit Pipedrive pricing",
+        page_id=slug,
+        cta_id="a2p-alt-pipedrive",
+        production=production,
+    )
+
+    hl_calc_href = "#hl-calc" if single else "highlevel-real-cost.html#hl-calc"
+    actions = crm.action_panel(
+        hl_action,
+        f'<a class="cta ghost" href="{hl_calc_href}">Model A2P in HighLevel cost calculator</a>'
+        f'<a class="cta ghost" href="{lnk("crm-for-service-businesses")}">CRM for local service firms</a>',
+    )
+
+    body = f"""<article class="crm-page" id="{slug}">
+<div class="eyebrow">SMS compliance / A2P 10DLC guide</div>
+<h1>{e(title)}</h1>
+<p class="lead"><strong>A2P 10DLC</strong> stands for Application-to-Person 10-Digit Long Code—the US mobile carrier system requiring businesses to register their brand identity and texting campaigns before sending automated CRM text messages over standard local numbers.</p>
+{disclosure}
+<p class="mini">Research-based compliance &amp; pricing summary (checked 2026-12-16). Carrier registration fees are direct pass-throughs from The Campaign Registry (TCR) and are subject to third-party carrier updates.</p>
+
+<p class="note"><strong>Short answer:</strong> If a local service firm or agency uses US 10-digit numbers inside HighLevel (LC Phone) for automated appointment reminders or lead follow-up, budget <strong>~$22.50–$64.00 one-time</strong> in TCR registration/vetting fees plus <strong>~$2.10–$10.50/mo</strong> per distinct brand/campaign on top of your base subscription and per-segment SMS rates. If your sales team closes deals by phone and email without automated texting, a traditional pipeline CRM avoids A2P registration altogether.</p>
+
+<h2>Published A2P 10DLC fee structure (LC Phone pass-through rates)</h2>
+<div class="table-frame" role="region" tabindex="0" aria-label="A2P 10DLC registration and monthly campaign fees">
+<table class="feature-table">
+<caption>HighLevel LC Phone US A2P 10DLC TCR registration schedule (checked 2026-12-16)</caption>
+<thead><tr><th scope="col">Registration path</th><th scope="col">Who qualifies</th><th scope="col">Estimated setup fees</th><th scope="col">Recurring monthly campaign fee</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sole Proprietor Brand</th><td>US/CA sole proprietors without an EIN, capped at low daily volume and 1 local number</td><td>~$4.50 brand + ~$15.00 campaign vetting (~$22.50 with standard pass-through buffer)</td><td>~$2.10/mo per campaign</td></tr>
+<tr><th scope="row">Low-Volume Standard</th><td>Registered businesses with an EIN/Tax ID sending under 6,000 SMS segments/day</td><td>~$4.50 brand + ~$15.00 campaign vetting (+ ~$44.00 optional secondary vetting)</td><td>~$1.50–$2.00/mo (~$2.00–$10.00/mo depending on mixed/marketing use case)</td></tr>
+<tr><th scope="row">Standard Campaign</th><td>Registered businesses with an EIN running multi-purpose marketing, booking &amp; two-way workflows</td><td>~$4.50–$44.00 brand + ~$15.00 vetting (~$64.00 typical vetted setup)</td><td>~$10.00–$10.50/mo per approved campaign</td></tr>
+</tbody>
+</table></div>
+
+<h2>Why agencies misprice A2P across client sub-accounts</h2>
+<ol>
+<li><strong>Each separate legal business needs its own Brand &amp; EIN:</strong> An agency on HighLevel Unlimited ($297/mo) managing 10 distinct plumbing or dental clinics cannot legally share one brand campaign across all 10 businesses. Plan roughly <strong>$10/mo × 10 = $100/mo</strong> in carrier campaign fees plus separate setup charges unless billed directly to clients via SaaS Mode or wallet rebilling.</li>
+<li><strong>Approval waits delay live texting campaigns:</strong> Submitting mismatched legal entity names, missing privacy/opt-in disclosures on web forms, or broken STOP/HELP keyword language triggers carrier rejections that add days or weeks—and repeat campaign vetting fees—to client launches.</li>
+<li><strong>Per-segment rates still bill separately:</strong> Paying TCR monthly campaign fees only authorizes delivery; every inbound and outbound SMS segment still draws $0.00747 (plus carrier surcharges) from your prepaid Agency Wallet.</li>
+</ol>
+
+<h2>Five A2P checklist items before running a CRM trial</h2>
+<ul>
+<li>Confirm the exact legal business name, entity type (LLC/Corp/Sole Prop), and 9-digit EIN matching IRS CP-575 / tax records.</li>
+<li>Publish visible SMS opt-in consent text next to any phone field on lead forms (unchecked consent checkbox recommended; state message frequency and STOP/HELP instructions).</li>
+<li>Include a dedicated privacy policy statement noting mobile opt-in data will not be sold or shared with third parties for marketing.</li>
+<li>Prepare two real-world sample messages mirroring actual appointment confirmations or conversational replies with your brand name included.</li>
+<li>Run your full subscriber and SMS volume inside our <a href="{hl_calc_href}">HighLevel real monthly cost calculator</a> before choosing between Starter ($97) and Unlimited ($297).</li>
+</ul>
+
+<h2>When to skip A2P 10DLC entirely</h2>
+<p>Do not pay for carrier compliance or SMS wallet top-ups if your prospects respond via email quotes, scheduled calls, or web forms:</p>
+<ul>
+<li><strong>Pure B2B sales pipeline:</strong> <a href="{lnk('highlevel-vs-pipedrive')}">Pipedrive</a> focuses on stage movement, call logging, and email sync without requiring automated SMS registration ({crm.render_action_link(pd_action, 'inline-ref')}).</li>
+<li><strong>Early-stage email funnel &amp; lead magnets:</strong> <a href="{lnk('systeme-io-vs-highlevel')}">Systeme.io Free</a> covers landing pages and email automation with zero telephony carrier fees.</li>
+<li><strong>Comparing all four entry CRMs:</strong> Check <a href="{lnk('compare-crm-software')}">the full CRM feature matrix</a> and <a href="{lnk('crm-pricing')}">2- and 3-rep CRM pricing breakdown</a> before committing to a texting workflow.</li>
+</ul>
+
+{actions}
+{_hl_sources_html()}
+<p><a href="{lnk('highlevel-real-cost')}">Open HighLevel real cost calculator</a> · <a href="{lnk('review-highlevel')}">Read full HighLevel review</a> · <a href="{lnk('crm-for-service-businesses')}">CRM for local service businesses</a></p>
 </article>"""
     return title, desc, body

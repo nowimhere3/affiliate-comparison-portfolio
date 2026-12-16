@@ -1,0 +1,110 @@
+[
+  {
+    "id": "cabin-brief-DIST-001",
+    "publication": "cabin-brief",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 13,
+    "target_page": "calgary-vancouver-charter.html",
+    "title": "Human Q&A answer draft: check air charter operator licence canada",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "cabin-brief-DIST-002",
+    "publication": "cabin-brief",
+    "channel": "newsletter_and_embeds",
+    "kind": "shareable_scenario_and_embed",
+    "priority_score": 13,
+    "target_page": "compare-charter-quotes.html",
+    "title": "Shareable calculator/resource placement for: Winter de-icing, positioning, and post-flight billing exclusions in Canadian charter quotes",
+    "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering executive-assistant.",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "cabin-brief-DIST-004",
+    "publication": "cabin-brief",
+    "channel": "newsletter_and_embeds",
+    "kind": "shareable_scenario_and_embed",
+    "priority_score": 13,
+    "target_page": "empty-leg-flight.html",
+    "title": "Shareable calculator/resource placement for: Empty-leg flight: what it means, real cost, and when it matters",
+    "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering flexible-leisure.",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "cabin-brief-DIST-006",
+    "publication": "cabin-brief",
+    "channel": "newsletter_and_embeds",
+    "kind": "shareable_scenario_and_embed",
+    "priority_score": 13,
+    "target_page": "jet-card-definition.html",
+    "title": "Shareable calculator/resource placement for: Jet card: what it means, real cost, and when it matters",
+    "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering owner-finance.",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "cabin-brief-DIST-003",
+    "publication": "cabin-brief",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 11,
+    "target_page": "compare-charter-quotes.html",
+    "title": "Human Q&A answer draft: private jet de-icing cost canada",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "cabin-brief-DIST-005",
+    "publication": "cabin-brief",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 11,
+    "target_page": "empty-leg-flight.html",
+    "title": "Human Q&A answer draft: what is empty-leg flight",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "cabin-brief-DIST-007",
+    "publication": "cabin-brief",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 11,
+    "target_page": "jet-card-definition.html",
+    "title": "Human Q&A answer draft: what is jet card",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "cabin-brief-DIST-008",
+    "publication": "cabin-brief",
+    "channel": "newsletter_and_embeds",
+    "kind": "shareable_scenario_and_embed",
+    "priority_score": 11,
+    "target_page": "aircraft-repositioning.html",
+    "title": "Shareable calculator/resource placement for: Aircraft repositioning: what it means, real cost, and when it matters",
+    "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering executive-assistant.",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "cabin-brief-DIST-009",
+    "publication": "cabin-brief",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 9,
+    "target_page": "aircraft-repositioning.html",
+    "title": "Human Q&A answer draft: what is aircraft repositioning",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  }
+]

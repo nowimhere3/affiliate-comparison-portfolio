@@ -1,0 +1,76 @@
+{
+  "id": "stack-ledger",
+  "name": "Stack Ledger",
+  "monetization_model": "affiliate",
+  "is_fixture": false,
+  "local_dist_relpath": "sites/stack-ledger/dist",
+  "business_objectives": [
+    "Generate recurring B2B software affiliate commissions through honest cost-crossover calculators and buying decision guides",
+    "Grow organic search, AI citation visibility, and off-site YouTube/newsletter distribution with minimal weekly founder effort"
+  ],
+  "products_and_offers": [
+    {"id": "highlevel", "name": "HighLevel", "category": "CRM & SMS automation", "link_mode": "direct"},
+    {"id": "systeme-io", "name": "Systeme.io", "category": "Funnels & email", "link_mode": "redirect"},
+    {"id": "hubspot", "name": "HubSpot CRM", "category": "Free & SMB CRM", "link_mode": "redirect"},
+    {"id": "pipedrive", "name": "Pipedrive", "category": "Sales pipeline CRM", "link_mode": "redirect"},
+    {"id": "zoho-crm", "name": "Zoho CRM", "category": "Small-team CRM", "link_mode": "redirect"},
+    {"id": "dashthis", "name": "DashThis", "category": "Client reporting", "link_mode": "redirect"},
+    {"id": "agencyanalytics", "name": "AgencyAnalytics", "category": "Client reporting (ON HOLD pending branded-term clarification)", "link_mode": "direct"}
+  ],
+  "target_audiences": [
+    {"segment": "small-agency-owner", "description": "Owner of a 2-10 person marketing agency managing client CRMs and reporting dashboards"},
+    {"segment": "local-service-business", "description": "Service contractor or clinic automating missed-call text-back and appointment reminders"},
+    {"segment": "solo-consultant", "description": "Independent consultant or coach launching a first funnel or tracking leads"}
+  ],
+  "awareness_stages_enabled": [1, 2, 3, 4, 5],
+  "market_sophistication": 4,
+  "conversion_objectives": {
+    "stage_1_2": "Open relevant interactive cost calculator or educational checklist",
+    "stage_3": "Compare shortlisted tools by job and cost unit",
+    "stage_4": "Read source-backed plan review or versus breakdown",
+    "stage_5": "Run scenario in calculator and click disclosed vendor trial/plan CTA"
+  },
+  "content_inventory": [
+    {"slug": "index", "topic_key": "crm-and-reporting-hub", "lifecycle_job": "compare", "awareness_stage": 3, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "is_anchor_pillar": true, "links_to": ["best-crm-software", "compare-crm-software", "highlevel-real-cost", "dashthis-vs-agencyanalytics"]},
+    {"slug": "highlevel-real-cost", "topic_key": "highlevel-total-cost", "lifecycle_job": "price", "awareness_stage": 5, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "is_anchor_pillar": true, "supporting_gaps": ["Pipedrive to HighLevel migration checklist"], "links_to": ["a2p-10dlc-guide", "review-highlevel", "highlevel-vs-pipedrive", "systeme-io-vs-highlevel", "crm-pricing", "dashthis-vs-agencyanalytics"]},
+    {"slug": "a2p-10dlc-guide", "topic_key": "a2p-10dlc-highlevel", "lifecycle_job": "implement", "awareness_stage": 2, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["highlevel-real-cost", "review-highlevel", "crm-for-service-businesses", "highlevel-vs-pipedrive", "systeme-io-vs-highlevel"]},
+    {"slug": "dashthis-vs-agencyanalytics", "topic_key": "agency-reporting-cost", "lifecycle_job": "compare", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["index"]},
+    {"slug": "highlevel-vs-pipedrive", "topic_key": "highlevel-vs-pipedrive", "lifecycle_job": "compare", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["highlevel-real-cost", "review-highlevel", "review-pipedrive"]},
+    {"slug": "systeme-io-vs-highlevel", "topic_key": "systeme-vs-highlevel", "lifecycle_job": "compare", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["highlevel-real-cost"]},
+    {"slug": "best-crm-software", "topic_key": "crm-shortlist", "lifecycle_job": "compare", "awareness_stage": 3, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["compare-crm-software", "review-pipedrive", "review-highlevel", "review-hubspot", "review-zoho-crm"]},
+    {"slug": "compare-crm-software", "topic_key": "crm-matrix", "lifecycle_job": "compare", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["review-pipedrive", "review-highlevel", "review-hubspot", "review-zoho-crm"]},
+    {"slug": "crm-software", "topic_key": "crm-buying-guide", "lifecycle_job": "educate", "awareness_stage": 3, "has_static_comparison_or_tool": false, "has_contextual_cta": false, "claims_checked_date": "2026-12-16", "links_to": ["review-pipedrive", "review-highlevel", "review-hubspot", "review-zoho-crm"]},
+    {"slug": "crm-pricing", "topic_key": "crm-seat-pricing", "lifecycle_job": "price", "awareness_stage": 5, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["highlevel-real-cost"]},
+    {"slug": "pipedrive-alternatives", "topic_key": "pipedrive-alternatives", "lifecycle_job": "compare", "awareness_stage": 4, "has_static_comparison_or_tool": false, "has_contextual_cta": false, "claims_checked_date": "2026-12-16", "links_to": ["review-zoho-crm", "review-hubspot", "review-highlevel"]},
+    {"slug": "crm-for-service-businesses", "topic_key": "service-business-crm", "lifecycle_job": "diagnose", "awareness_stage": 3, "has_static_comparison_or_tool": false, "has_contextual_cta": false, "claims_checked_date": "2026-12-16", "links_to": ["highlevel-real-cost", "review-pipedrive", "review-highlevel", "review-hubspot", "review-zoho-crm"]},
+    {"slug": "review-highlevel", "topic_key": "highlevel-review", "lifecycle_job": "verify", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["highlevel-real-cost", "compare-crm-software", "crm-pricing"]},
+    {"slug": "review-pipedrive", "topic_key": "pipedrive-review", "lifecycle_job": "verify", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["compare-crm-software", "crm-pricing"]},
+    {"slug": "review-hubspot", "topic_key": "hubspot-review", "lifecycle_job": "verify", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["compare-crm-software", "crm-pricing"]},
+    {"slug": "review-zoho-crm", "topic_key": "zoho-crm-review", "lifecycle_job": "verify", "awareness_stage": 4, "has_static_comparison_or_tool": true, "has_contextual_cta": true, "claims_checked_date": "2026-12-16", "links_to": ["compare-crm-software", "crm-pricing"]}
+  ],
+  "evidence_sources": [
+    "Official vendor pricing and help documentation (gohighlevel.com, help.gohighlevel.com, pipedrive.com, hubspot.com, zoho.com, systeme.io, dashthis.com)",
+    "Google Search Console (web + generativeAi page scope) and Bing Webmaster Tools",
+    "First-party /go/ redirect click logs and AI referrer logs",
+    "Permitted public discussions and YouTube question threads"
+  ],
+  "editorial_requirements": [
+    "Distinguish documentation-based plan analysis from hands-on trials",
+    "Never allow affiliate commissions to influence editorial picks or calculator verdicts",
+    "Include clear 'when NOT to buy' / 'stay with current tool' guidance",
+    "Verify every calculator numerical claim against live JS math"
+  ],
+  "publishing_restrictions": [
+    "Keep AgencyAnalytics on hold pending written clarification of branded-content restrictions",
+    "Preserve preview noindex,nofollow safeguards until explicit production release approval",
+    "Never commit affiliate credentials or raw tokens to public repository",
+    "Zero paid advertising spend; zero automated posting or mass outreach"
+  ],
+  "distribution_channels": [
+    "youtube",
+    "calculator_embeds",
+    "vendor_fact_checks",
+    "newsletters",
+    "communities"
+  ]
+}

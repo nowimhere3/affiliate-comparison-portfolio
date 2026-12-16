@@ -1,0 +1,187 @@
+[
+  {
+    "opportunity_id": "FIX-OPP-002",
+    "publication": "sample-leadgen-saas-fixture",
+    "monetization_model": "direct_lead",
+    "title": "5-minute direct product trial setup & sandbox verification checklist",
+    "recommended_format": "implementation_guide",
+    "awareness_stage": 5,
+    "awareness_label": "Most aware",
+    "market_sophistication": 3,
+    "buyer_segment": "solo-builder",
+    "buying_trigger": "Evaluating direct product trial against manual scripting",
+    "frustrations_and_objections": [
+      "Unclear setup requirements before committing team time",
+      "Lock-in or hidden seat minimums"
+    ],
+    "desired_outcome": "Validate product fit in one isolated branch before rollout",
+    "lifecycle_job": "implement",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "agent harness quickstart",
+        "sandboxed ai workflow setup"
+      ],
+      "conversational_ai": [
+        "What should I test in the first 15 minutes of trying an AI agent orchestrator?"
+      ]
+    },
+    "required_claims_and_citations": [],
+    "conversion_next_action": "Start direct workspace trial (fixture CTA)",
+    "relevant_offer": "sample-harness",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "opportunity_id": "FIX-OPP-001",
+    "publication": "sample-leadgen-saas-fixture",
+    "monetization_model": "direct_lead",
+    "title": "Why AI coding loops silently break builds (and how harness gates prevent regressions)",
+    "recommended_format": "commercial_comparison",
+    "awareness_stage": 3,
+    "awareness_label": "Solution aware",
+    "market_sophistication": 3,
+    "buyer_segment": "engineering-lead",
+    "buying_trigger": "AI coding PRs passing syntax checks while breaking downstream tests or encoding",
+    "frustrations_and_objections": [
+      "Manual babysitting of multi-agent edits",
+      "Concern that workflow orchestration adds latency or complexity"
+    ],
+    "desired_outcome": "Repeatable pre-merge verification before human review",
+    "lifecycle_job": "compare",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "ai coding agent verification workflow",
+        "prevent ai regressions ci"
+      ],
+      "conversational_ai": [
+        "How do engineering teams stop AI agents from breaking unrelated files?"
+      ]
+    },
+    "required_claims_and_citations": [],
+    "conversion_next_action": "Book 15-minute architecture walkthrough (fixture CTA)",
+    "relevant_offer": "sample-harness",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "opportunity_id": "FIX-INT-001",
+    "publication": "sample-leadgen-saas-fixture",
+    "monetization_model": "direct_lead",
+    "title": "Vibe coding: what it means, real cost, and when it matters",
+    "recommended_format": "glossary_terminology",
+    "awareness_stage": 2,
+    "awareness_label": "Problem aware",
+    "market_sophistication": 4,
+    "buyer_segment": "solo-builder",
+    "buying_trigger": "First painful production regression or lost context across long sessions",
+    "frustrations_and_objections": [
+      "Prompt-only coding works for toy prototypes but collapses on multi-file production changes",
+      "Unclear whether Vibe coding applies to small teams or creates hidden fees"
+    ],
+    "desired_outcome": "Transition from fragile prompt loops to structured, testable agent plays",
+    "lifecycle_job": "educate",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "what is vibe coding",
+        "vibe coding cost"
+      ],
+      "conversational_ai": [
+        "Explain Vibe coding in plain English and whether a small business actually needs it."
+      ]
+    },
+    "required_claims_and_citations": [],
+    "conversion_next_action": "Read structured workflow comparison",
+    "relevant_offer": "sample-harness",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "opportunity_id": "FIX-INT-002",
+    "publication": "sample-leadgen-saas-fixture",
+    "monetization_model": "direct_lead",
+    "title": "AI agent harness: what it means, real cost, and when it matters",
+    "recommended_format": "glossary_terminology",
+    "awareness_stage": 2,
+    "awareness_label": "Problem aware",
+    "market_sophistication": 4,
+    "buyer_segment": "engineering-lead",
+    "buying_trigger": "Managing multiple coding agents across overlapping PRs",
+    "frustrations_and_objections": [
+      "Raw LLM chat sessions lack durable state, permission boundaries, and verification hooks",
+      "Unclear whether AI agent harness applies to small teams or creates hidden fees"
+    ],
+    "desired_outcome": "Understand harness architecture and when dedicated orchestration pays off",
+    "lifecycle_job": "educate",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "what is ai agent harness",
+        "ai agent harness cost"
+      ],
+      "conversational_ai": [
+        "Explain AI agent harness in plain English and whether a small business actually needs it."
+      ]
+    },
+    "required_claims_and_citations": [],
+    "conversion_next_action": "Inspect orchestration harness trial guide",
+    "relevant_offer": "sample-harness",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "opportunity_id": "FIX-INT-003",
+    "publication": "sample-leadgen-saas-fixture",
+    "monetization_model": "direct_lead",
+    "title": "MCP server: what it means, real cost, and when it matters",
+    "recommended_format": "glossary_terminology",
+    "awareness_stage": 2,
+    "awareness_label": "Problem aware",
+    "market_sophistication": 4,
+    "buyer_segment": "engineering-lead",
+    "buying_trigger": "Connecting internal repos, docs, or trackers to AI coding assistants",
+    "frustrations_and_objections": [
+      "Custom brittle API glue code breaks whenever agent tool integrations change",
+      "Unclear whether MCP server applies to small teams or creates hidden fees"
+    ],
+    "desired_outcome": "Standardize read/write tool access with clear permission limits",
+    "lifecycle_job": "educate",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "what is mcp server",
+        "mcp server cost"
+      ],
+      "conversational_ai": [
+        "Explain MCP server in plain English and whether a small business actually needs it."
+      ]
+    },
+    "required_claims_and_citations": [],
+    "conversion_next_action": "Review MCP security & permission checklist",
+    "relevant_offer": "sample-harness",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  }
+]

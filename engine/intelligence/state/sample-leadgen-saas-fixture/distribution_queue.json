@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sample-leadgen-saas-fixture-DIST-001",
+    "publication": "sample-leadgen-saas-fixture",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 16,
+    "target_page": "workspace-trial-setup.html",
+    "title": "Human Q&A answer draft: agent harness quickstart",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "sample-leadgen-saas-fixture-DIST-002",
+    "publication": "sample-leadgen-saas-fixture",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 15,
+    "target_page": "deterministic-agent-verification.html",
+    "title": "Human Q&A answer draft: ai coding agent verification workflow",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "sample-leadgen-saas-fixture-DIST-003",
+    "publication": "sample-leadgen-saas-fixture",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 11,
+    "target_page": "vibe-coding.html",
+    "title": "Human Q&A answer draft: what is vibe coding",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "sample-leadgen-saas-fixture-DIST-004",
+    "publication": "sample-leadgen-saas-fixture",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 11,
+    "target_page": "ai-agent-harness.html",
+    "title": "Human Q&A answer draft: what is ai agent harness",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  },
+  {
+    "id": "sample-leadgen-saas-fixture-DIST-005",
+    "publication": "sample-leadgen-saas-fixture",
+    "channel": "communities",
+    "kind": "community_answer_brief",
+    "priority_score": 11,
+    "target_page": "mcp-server.html",
+    "title": "Human Q&A answer draft: what is mcp server",
+    "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+    "requires_human_approval": true,
+    "action_allowed_automatically": false
+  }
+]

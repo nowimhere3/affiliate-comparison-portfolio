@@ -7,6 +7,7 @@ for trust_slug in ['about','method','disclosure','privacy','contact']:
  assert Path('dist',trust_slug+'.html').exists(), trust_slug
 assert Path('dist/embed-calculator.html').exists()
 assert Path('dist/highlevel-real-cost.html').exists()
+assert Path('dist/a2p-10dlc-guide.html').exists()
 assert Path('dist/embed-highlevel-calculator.html').exists()
 for path in [Path('Stack-Ledger.html'), *Path('dist').glob('*.html')]:
  s=path.read_text(encoding='utf-8')
@@ -50,5 +51,7 @@ no_js('dist/review-pipedrive.html',['Who should shortlist it?','Where does the f
 for slug in ['dashthis-vs-agencyanalytics','highlevel-vs-pipedrive','systeme-io-vs-highlevel']:
     html=Path('dist',slug+'.html').read_text(encoding='utf-8')
     assert 'How we’re funded:' in html.split('<h2 class="question">',1)[0], slug
-no_js('dist/highlevel-real-cost.html',['Starter ($97)','Unlimited ($297)','Agency Pro ($497)','A2P 10DLC','When HighLevel is NOT the best choice','HighLevel 14-day trial evaluation checklist'],['review-highlevel.html','highlevel-vs-pipedrive.html','systeme-io-vs-highlevel.html'])
+no_js('dist/highlevel-real-cost.html',['Starter ($97)','Unlimited ($297)','Agency Pro ($497)','A2P 10DLC','When HighLevel is NOT the best choice','HighLevel 14-day trial evaluation checklist'],['review-highlevel.html','highlevel-vs-pipedrive.html','systeme-io-vs-highlevel.html','a2p-10dlc-guide.html'])
+no_js('dist/a2p-10dlc-guide.html',['A2P 10DLC','Sole Proprietor Brand','Standard Campaign','When to skip A2P 10DLC entirely'],['highlevel-real-cost.html','review-highlevel.html','crm-for-service-businesses.html'])
+assert 'How we’re funded:' in Path('dist/a2p-10dlc-guide.html').read_text(encoding='utf-8')
 print('Core comparison and review evidence present as HTML without JavaScript')

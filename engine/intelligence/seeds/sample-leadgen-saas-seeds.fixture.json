@@ -1,0 +1,87 @@
+{
+  "opportunities": [
+    {
+      "id": "FIX-OPP-001",
+      "publication": "sample-leadgen-saas-fixture",
+      "topic_key": "deterministic-agent-verification",
+      "source_mode": "buying_intent",
+      "title": "Why AI coding loops silently break builds (and how harness gates prevent regressions)",
+      "awareness_stage": 3,
+      "market_sophistication": 3,
+      "buyer_segment": "engineering-lead",
+      "buying_trigger": "AI coding PRs passing syntax checks while breaking downstream tests or encoding",
+      "frustrations": ["Manual babysitting of multi-agent edits"],
+      "objections": ["Concern that workflow orchestration adds latency or complexity"],
+      "desired_outcome": "Repeatable pre-merge verification before human review",
+      "lifecycle_job": "compare",
+      "relevant_offer": "sample-harness",
+      "next_action": "Book 15-minute architecture walkthrough (fixture CTA)",
+      "action_type": "create_new_resource",
+      "recommended_format": "commercial_comparison",
+      "long_tail_queries": ["ai coding agent verification workflow", "prevent ai regressions ci"],
+      "conversational_prompts": ["How do engineering teams stop AI agents from breaking unrelated files?"],
+      "evidence_items": [],
+      "scoring_inputs": {"demand_evidence": 1, "commercial_relevance": 3, "purchase_proximity": 2, "competitor_gap": 2, "original_contribution": 2, "distribution_potential": 2, "coverage_gap": 3, "offer_availability": 3, "effort": 1},
+      "status": "discovered"
+    },
+    {
+      "id": "FIX-OPP-002",
+      "publication": "sample-leadgen-saas-fixture",
+      "topic_key": "workspace-trial-setup",
+      "source_mode": "buying_intent",
+      "title": "5-minute direct product trial setup & sandbox verification checklist",
+      "awareness_stage": 5,
+      "market_sophistication": 3,
+      "buyer_segment": "solo-builder",
+      "buying_trigger": "Evaluating direct product trial against manual scripting",
+      "frustrations": ["Unclear setup requirements before committing team time"],
+      "objections": ["Lock-in or hidden seat minimums"],
+      "desired_outcome": "Validate product fit in one isolated branch before rollout",
+      "lifecycle_job": "implement",
+      "relevant_offer": "sample-harness",
+      "next_action": "Start direct workspace trial (fixture CTA)",
+      "action_type": "create_new_resource",
+      "recommended_format": "implementation_guide",
+      "long_tail_queries": ["agent harness quickstart", "sandboxed ai workflow setup"],
+      "conversational_prompts": ["What should I test in the first 15 minutes of trying an AI agent orchestrator?"],
+      "evidence_items": [],
+      "scoring_inputs": {"demand_evidence": 1, "commercial_relevance": 3, "purchase_proximity": 3, "competitor_gap": 2, "original_contribution": 2, "distribution_potential": 2, "coverage_gap": 3, "offer_availability": 3, "effort": 1},
+      "status": "discovered"
+    }
+  ],
+  "interceptor_seeds": [
+    {
+      "opp_id": "FIX-INT-001",
+      "term": "Vibe coding",
+      "topic_key": "vibe-coding",
+      "buyer_segment": "solo-builder",
+      "business_problem": "Prompt-only coding works for toy prototypes but collapses on multi-file production changes",
+      "desired_outcome": "Transition from fragile prompt loops to structured, testable agent plays",
+      "buying_trigger": "First painful production regression or lost context across long sessions",
+      "relevant_offer": "sample-harness",
+      "next_action": "Read structured workflow comparison"
+    },
+    {
+      "opp_id": "FIX-INT-002",
+      "term": "AI agent harness",
+      "topic_key": "ai-agent-harness",
+      "buyer_segment": "engineering-lead",
+      "business_problem": "Raw LLM chat sessions lack durable state, permission boundaries, and verification hooks",
+      "desired_outcome": "Understand harness architecture and when dedicated orchestration pays off",
+      "buying_trigger": "Managing multiple coding agents across overlapping PRs",
+      "relevant_offer": "sample-harness",
+      "next_action": "Inspect orchestration harness trial guide"
+    },
+    {
+      "opp_id": "FIX-INT-003",
+      "term": "MCP server",
+      "topic_key": "mcp-server",
+      "buyer_segment": "engineering-lead",
+      "business_problem": "Custom brittle API glue code breaks whenever agent tool integrations change",
+      "desired_outcome": "Standardize read/write tool access with clear permission limits",
+      "buying_trigger": "Connecting internal repos, docs, or trackers to AI coding assistants",
+      "relevant_offer": "sample-harness",
+      "next_action": "Review MCP security & permission checklist"
+    }
+  ]
+}
