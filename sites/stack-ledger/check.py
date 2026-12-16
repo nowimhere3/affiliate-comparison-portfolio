@@ -3,12 +3,18 @@ import re,json
 assert Path('dist/robots.txt').read_text(encoding='utf-8') == 'User-agent: *\nDisallow: /\n'
 assert not Path('dist/sitemap.xml').exists()
 assert not Path('dist/Stack-Ledger.html').exists()
+for trust_slug in ['about','method','disclosure','privacy','contact']:
+ assert Path('dist',trust_slug+'.html').exists(), trust_slug
+assert Path('dist/embed-calculator.html').exists()
 for path in [Path('Stack-Ledger.html'), *Path('dist').glob('*.html')]:
  s=path.read_text(encoding='utf-8')
  assert s.count('<h1>')==1
  assert '<meta name="robots" content="noindex,nofollow">' in s
  assert 'rel="canonical"' not in s
- json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',s).group(1))
+ assert 'href="/go/' not in s, f'unexpected /go/ link in preview {path}'
+ assert not re.search(r'<a\b[^>]*\brel="[^"]*sponsored',s), f'unexpected sponsored link in preview {path}'
+ if path.name != 'embed-calculator.html':
+  json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',s).group(1))
  ids=re.findall(r' id="([^"]+)"',s); assert len(set(ids))==len(ids)
  for href in re.findall(r' href="([^"]+)"',s):
   if href.startswith('https://'):continue

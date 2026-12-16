@@ -1,7 +1,7 @@
 # Shared Search Intelligence Engine
 
-Implemented: shared static HTML preflight and separate tested static generators. Not implemented: shared catalog, affiliate link registry, automated publishing, analytics or scheduled monitoring.
+Implemented: shared static HTML preflight (`check_html.py`), Trust page generator (`trust.py`), private affiliate offer registry and allowlist validator (`offers.py`), portable `/go/` redirect resolver and Cloudflare Pages / cPanel PHP / Nginx exporters (`go_redirect.py`), fixture tests (`test_monetization.py`), and templates (`templates/offers.example.json`, `templates/revenue_ledger.csv`).
 
-First integration: give a sourced claim a stable ID, value, unit, source URL and check date. Each page declares which claims it consumes. An approved record change should regenerate only its dependent pages and flag any affected editorial conclusion for review. Start with one verified software price and one charter comparison field; expand after those changes are demonstrably traceable.
+Not implemented: live external affiliate links, automated publishing, analytics dashboards, or scheduled price scrapers.
 
-Public files may contain public facts and sources. Keep private agreements, approval credentials, referral tokens, and any personally identifiable information outside version control. Site releases require owner approval and should use the relevant host under its terms.
+Private setup: copy `engine/templates/offers.example.json` to `.private/offers.json` (gitignored) and `engine/templates/revenue_ledger.csv` to `.private/revenue_ledger.csv` before activating approved offers in an authorized production build. Keep private agreements, approval credentials, referral tokens, and personally identifiable information outside version control. Site releases require owner approval and should use the relevant host under its terms.

@@ -1,4 +1,4 @@
-const fs=require('fs'),assert=require('assert/strict'),vm=require('vm');const ctx={document:{getElementById:()=>null,querySelectorAll:()=>[]}};vm.runInNewContext(fs.readFileSync('lab.js','utf8'),ctx);
+const fs=require('fs'),assert=require('assert/strict'),vm=require('vm');const ctx={document:{getElementById:()=>null,querySelectorAll:()=>[]},URLSearchParams};vm.runInNewContext(fs.readFileSync('lab.js','utf8'),ctx);
 for(const c of [1,3,10,30]) for(const d of [1,3,4,10,11,25,26,40]) for(const s of [1,15,16,40,41,100,101,120]){
  const [a,b]=vm.runInContext('model',ctx)(c,d,s);const target=(d>25||s>100)?null:(d>10||s>40)?279:(d>3||s>15)?139:44;
  assert.equal(a,target);assert.equal(b,c*20);
@@ -23,3 +23,12 @@ const crmMatch=vm.runInContext('matchCrm',ctx);
 assert(crmMatch('automation','SMS','automation','Two-way SMS'));
 assert(!crmMatch('free','SMS','automation','Not verified for SMS'));
 console.log('CRM filtering and selected column parsing passed');
+const parseCalcScenario=vm.runInContext('parseCalcScenario',ctx);
+const buildScenarioUrl=vm.runInContext('buildScenarioUrl',ctx);
+assert.equal(parseCalcScenario('?c=10&d=11&s=20','').join(','),'10,11,20');
+assert.equal(parseCalcScenario('','#calc?c=3&d=3&s=9').join(','),'3,3,9');
+assert.equal(parseCalcScenario('?c=99&d=10&s=20',''),null);
+assert.equal(parseCalcScenario('?c=abc&d=10&s=20',''),null);
+assert.equal(parseCalcScenario('?c=0&d=10&s=20',''),null);
+assert.equal(buildScenarioUrl('https://stackledger.invalid/index.html?c=1&d=1&s=1#top',10,11,20),'https://stackledger.invalid/index.html?c=10&d=11&s=20#calc');
+console.log('Calculator scenario URL serialization and invalid input rejection passed');

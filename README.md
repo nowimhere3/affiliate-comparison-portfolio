@@ -13,8 +13,9 @@ Two independent comparison sites and a common place for publishing tooling. Thes
 From the repository root, with Python 3 and Node.js:
 
 ```sh
+python3 engine/test_monetization.py -v
 (cd sites/stack-ledger && python3 build.py && python3 check.py && node test.cjs)
-(cd sites/cabin-brief && python3 build.py && node test.cjs)
+(cd sites/cabin-brief && python3 build.py && python3 check_catalogue.py && node test.cjs)
 python3 engine/check_html.py sites/stack-ledger/dist
 python3 engine/check_html.py sites/cabin-brief/dist
 ```

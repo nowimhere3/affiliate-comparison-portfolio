@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, "integration/**"]
+    branches: [main, "integration/**", "feature/**"]
   pull_request:
-    branches: [main]
+    branches: [main, "integration/**"]
 
 jobs:
   verify:
@@ -24,6 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Run monetization and attribution unit tests
+        shell: bash
+        run: python engine/test_monetization.py -v
 
       - name: Build and test Stack Ledger (preview)
         working-directory: sites/stack-ledger
@@ -47,20 +51,34 @@ jobs:
           python engine/check_html.py sites/stack-ledger/dist
           python engine/check_html.py sites/cabin-brief/dist
 
-      - name: Verify production build excludes standalone files
+      - name: Verify production build with test fixtures and standalone exclusion
         shell: bash
         run: |
-          (cd sites/stack-ledger && python build.py https://example.com)
-          (cd sites/cabin-brief && python build.py https://example.com)
+          OFFERS_CONFIG="$PWD/engine/fixtures/offers_test.json" ALLOW_TEST_HOSTS=1 bash -c '
+            (cd sites/stack-ledger && python build.py https://example.com)
+            (cd sites/cabin-brief && python build.py https://example.com)
+          '
           python -c "
           from pathlib import Path
-          for site, standalone in [('stack-ledger', 'Stack-Ledger.html'), ('cabin-brief', 'Cabin_Brief.html')]:
+          for site, standalone, embed in [('stack-ledger', 'Stack-Ledger.html', 'embed-calculator.html'), ('cabin-brief', 'Cabin_Brief.html', 'embed-worksheet.html')]:
               d = Path('sites', site, 'dist')
               assert not (d / standalone).exists(), site
               assert not Path('sites', site, standalone).exists(), site
-              assert (d / 'sitemap.xml').exists(), site
-              assert standalone not in (d / 'sitemap.xml').read_text(encoding='utf-8'), site
+              assert (d / embed).exists(), site
+              assert 'noindex,nofollow' in (d / embed).read_text(encoding='utf-8'), embed
+              sm = (d / 'sitemap.xml').read_text(encoding='utf-8')
+              assert standalone not in sm and embed not in sm, site
+              assert 'about.html' in sm and 'disclosure.html' in sm, site
               assert 'Allow: /' in (d / 'robots.txt').read_text(encoding='utf-8'), site
+          sl_hl = Path('sites/stack-ledger/dist/review-highlevel.html').read_text(encoding='utf-8')
+          assert 'fp_sid=review-highlevel__review-cta' in sl_hl
+          assert 'rel=\"sponsored nofollow' in sl_hl
+          sl_hs = Path('sites/stack-ledger/dist/review-hubspot.html').read_text(encoding='utf-8')
+          assert '/go/hubspot?p=review-hubspot' in sl_hs
+          cb_pj = Path('sites/cabin-brief/dist/review-privjet.html').read_text(encoding='utf-8')
+          assert '/go/privjet?p=review-privjet' in cb_pj
+          cb_idx = Path('sites/cabin-brief/dist/index.html').read_text(encoding='utf-8')
+          assert 'TESTCODE' in cb_idx
           "
           python engine/check_html.py sites/stack-ledger/dist
           python engine/check_html.py sites/cabin-brief/dist
