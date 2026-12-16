@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 import json, sys
+import crm
 from urllib.parse import urlparse
 here=Path(__file__).resolve().parent
 out=here/'dist'
@@ -17,23 +18,23 @@ def table(head,rows):
 def art(i):
  s='<svg viewBox="0 0 300 113" aria-hidden="true">'
  if i==1:
-  s+=''.join(f'<rect x="{46+n*42}" y="{89-h}" width="30" height="{h}" rx="3" fill="{c}"/>' for n,(h,c) in enumerate([(28,"#2447d3"),(43,"#122634"),(43,"#2447d3"),(70,"#122634"),(70,"#2447d3")]))
-  s+='<path d="M31 89H269M61 41L106 20H149" fill="none" stroke="#122634" stroke-width="2"/><circle cx="61" cy="41" r="6" fill="#d9fa73" stroke="#122634"/>'
+  s+=''.join(f'<rect x="{46+n*42}" y="{89-h}" width="30" height="{h}" rx="3" fill="{c}"/>' for n,(h,c) in enumerate([(28,"#83b590"),(43,"#9fae9d"),(43,"#83b590"),(70,"#9fae9d"),(70,"#83b590")]))
+  s+='<path d="M31 89H269M61 41L106 20H149" fill="none" stroke="#9fae9d" stroke-width="2"/><circle cx="61" cy="41" r="6" fill="#d5ff48" stroke="#9fae9d"/>'
  elif i==2:
-  s+='<path d="M30 57H140Q150 57 150 47V34Q150 25 159 25H269M150 48V79Q150 88 160 88H269" stroke="#122634" stroke-width="3" fill="none"/><circle cx="70" cy="57" r="21" fill="#2447d3"/><rect x="199" y="8" width="34" height="34" rx="4" fill="#122634"/><circle cx="215" cy="88" r="16" fill="#d9fa73" stroke="#122634" stroke-width="2"/>'
+  s+='<path d="M30 57H140Q150 57 150 47V34Q150 25 159 25H269M150 48V79Q150 88 160 88H269" stroke="#9fae9d" stroke-width="3" fill="none"/><circle cx="70" cy="57" r="21" fill="#83b590"/><rect x="199" y="8" width="34" height="34" rx="4" fill="#9fae9d"/><circle cx="215" cy="88" r="16" fill="#d5ff48" stroke="#9fae9d" stroke-width="2"/>'
  else:
-  s+='<path d="M60 20H240L209 47H91Z M100 55H200L171 79H129Z" fill="#234bda"/><path d="M132 87H168L150 103Z" fill="#122634"/><circle cx="152" cy="34" r="10" fill="#d9fa73"/>'
+  s+='<path d="M60 20H240L209 47H91Z M100 55H200L171 79H129Z" fill="#83b590"/><path d="M132 87H168L150 103Z" fill="#9fae9d"/><circle cx="152" cy="34" r="10" fill="#d5ff48"/>'
  return '<div class="figureRail">'+s+'</svg></div>'
-hero="""<div class="hero"><div><div class="eyebrow">Software for small agencies</div><h1>What will your <i>next client</i> cost?</h1><p class="lead">One extra report can change which tool is cheaper. Compare the software behind your sales, follow-up and reporting before you add another subscription.</p><a class="cta" href="#calc">Run the numbers &nbsp; ↓</a></div>
-<div class="figure"><svg viewBox="0 0 500 322" role="img" aria-label="With ten clients and twenty sources, ten dashboards cost $139 a month on DashThis and eleven cost $279. AgencyAnalytics stays at $200. Annual billing.">
-<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="white" opacity=".25"/></pattern></defs>
-<rect width="500" height="322" fill="url(#dots)"/>
-<g fill="white"><text x="30" y="38" font-size="14" letter-spacing="2" font-weight="700">THE 11TH DASHBOARD</text><text x="468" y="38" text-anchor="end" font-size="14">USD / mo</text>
-<path d="M30 63H470M30 268H470" stroke="#fff" opacity=".6"/>
-<path d="M48 220H249V111H449" stroke="#d9fa73" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M48 167H452" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>
-<g fill="#d9fa73" font-size="22" font-weight="720"><text x="45" y="207">DashThis $139</text><text x="269" y="98">DashThis $279</text><circle cx="249" cy="111" r="7"/><circle cx="249" cy="220" r="7"/></g>
-<text x="46" y="152" font-size="18" font-weight="600">AgencyAnalytics $200</text><text x="453" y="152" text-anchor="end" font-size="18">$200</text>
-<text x="46" y="296" font-size="16">10 dashboards</text><text x="450" y="296" text-anchor="end" font-size="16">11 dashboards</text></g></svg><p>Same 10 clients. Same 20 sources. Annual billing. Only the number of dashboards changed.</p></div></div>"""
+hero="""<div class="hero"><div><div class="eyebrow">Business software for agencies</div><h1>Find your fit.<br><i>Know the cost.</i></h1><p class="lead">Compare the software behind your sales, follow-up and reporting. See what changes when you add a client, a seat or one extra dashboard.</p><div class="tools"><a class="cta" href="#directory">Compare software</a><a class="cta ghost" href="#calc">Run a cost scenario</a></div></div>
+<div class="figure"><div class="figure-head"><strong>Cost case 01</strong> The 11th dashboard</div><svg viewBox="0 0 500 250" role="img" aria-label="With ten clients and twenty sources, ten DashThis dashboards cost $139 monthly and eleven cost $279. AgencyAnalytics stays at $200. Annual billing.">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#aabd9c" opacity=".24"/></pattern></defs>
+<rect width="500" height="250" fill="url(#dots)"/>
+<g fill="#d9e4d3"><text x="23" y="30" font-size="13">MONTHLY USD · PAID ANNUALLY</text><path d="M23 47H477M23 210H477" stroke="#596856"/>
+<path d="M30 184H249V86H469" stroke="#d5ff48" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M30 140H469" stroke="#b0bbb0" opacity=".9" stroke-width="2" stroke-dasharray="6 6"/>
+<g fill="#d5ff48" font-size="18" font-weight="700"><text x="31" y="173">DashThis $139</text><text x="271" y="75">DashThis $279</text><circle cx="249" cy="86" r="5"/><circle cx="249" cy="184" r="5"/></g>
+<text x="31" y="130" font-size="15">AgencyAnalytics $200</text>
+<text x="31" y="232" font-size="15">10 dashboards</text><text x="469" y="232" text-anchor="end" font-size="15">11 dashboards</text></g></svg><div class="figure-foot"><p>Same 10 clients. Same 20 sources.</p><a href="#calc">Test it ↓</a></div></div></div>
+<dl class="metric"><div><dt>Software directory</dt><dd>7 tools</dd></div><div><dt>Head-to-head</dt><dd>3 buying guides</dd></div><div><dt>Evidence type</dt><dd>Vendor plans</dd></div></dl>"""
 calc="""<section id="calc"><div class="eyebrow">Interactive cost comparison</div><h2>Price your reporting setup.</h2><p>DashThis vs AgencyAnalytics · USD monthly equivalents, billed annually</p>
 <div class="tools"><button data-shape="3,3,9">3 clients</button><button data-shape="10,10,20">10 dashboards</button><button data-shape="10,11,20">Add an 11th</button><button data-shape="10,10,41">41 sources</button></div>
 <div class="inputs">"""+''.join(f'<div><label for="{id}">{name} <b id="{id}Value">{v}</b></label><input id="{id}" type="range" min="1" max="{m}" value="{v}"><small>{note}</small></div>' for id,name,v,m,note in [('clients','Billable clients',10,30,'Count client slots, not staff. A multi-site client may need more than one.'),('boards','Dashboards',10,40,'Count separate reports, not the number of charts inside each.'),('sources','Connected sources',20,120,'Count each distinct connected data account once, even if reused.')])+"""
@@ -52,7 +53,27 @@ offers=[
 ('sales','Systeme.io','First funnel','Free or $17/mo Startup','Check workflow limits before paying for more contacts.'),
 ('infra','Search Atlas','SEO execution','$99/mo Starter','One project, one seat. Check refresh and credit limits.'),
 ('infra','Kinsta','Managed WordPress','$35/mo after the introductory month','Single 20GB: one install, 20 GB server bandwidth, 10 GB storage.')]
-directory="""<section id="directory"><div class="eyebrow">Price directory</div><h2>Seven tools, seven different bills.</h2><p class="lead">Use the unit each vendor actually charges for. The prices below are starting points, not a ranking.</p>"""+disclosure+"""<div class="tools"><button data-topic="all" aria-pressed="true">All tools</button><button data-topic="reporting" aria-pressed="false">Reporting</button><button data-topic="sales" aria-pressed="false">Sales & funnels</button><button data-topic="infra" aria-pressed="false">SEO & hosting</button></div><table><thead><tr><th>Vendor / job</th><th>Plan snapshot</th><th>Check first</th></tr></thead><tbody>"""+''.join(f'<tr data-job="{j}"><td><a href="{p[v]}">{v} ↗</a><br><small>{job}</small></td><td>{amount}</td><td>{tip}</td></tr>' for j,v,job,amount,tip in offers)+'</tbody></table><small>USD reference market. “Annually” means a monthly equivalent for annual billing. No tax or optional usage fees included.</small></section>'
+tradeoffs={
+'DashThis':('Reusing a connected account across reports does not consume a new source each time.','A new report or source can push you into a higher subscription tier.','DT'),
+'AgencyAnalytics':('Core allows unlimited reports and data sources for each client slot.','A multi-site client can need additional slots; some integrations limit accounts per slot.','AA'),
+'HighLevel':('Starter includes unlimited users, workflows and two-way SMS.','Budget separately for usage and optional extras.','HL'),
+'Pipedrive':('The entry tier helps a team share a pipeline and keep track of the next step.','Automation sequences and full email sync need Growth. Price all seats.','PD'),
+'Systeme.io':('The free plan includes up to 2,000 contacts and three funnels.','The free plan includes just one automation rule and one email campaign.','SI'),
+'Search Atlas':('Starter includes site SEO and content tools for one brand.','Check whether your refreshes and other tasks fit the included credit allowance.','SA'),
+'Kinsta':('The Single 20GB option covers one managed WordPress install.','Check storage and monthly server bandwidth against your expected use.','KI'),
+}
+def toolrow(i, offer):
+ j,v,job,amount,tip=offer
+ strength,tradeoff,initials=tradeoffs[v]
+ return f'<tr data-job="{j}" data-offer="{i}"><td><div class="tool-name"><span class="tool-icon" aria-hidden="true">{initials}</span><a href="{p[v]}">{v} ↗</a></div><small>{job}</small><label class="compare-option" data-enhance hidden><input aria-label="Compare {v}" type="checkbox" data-pick="{i}">Compare</label></td><td><strong>{amount}</strong></td><td>{tip}<details><summary>Pros and cons</summary><ul><li><b>Pro:</b> {strength}</li><li><b>Trade-off:</b> {tradeoff}</li></ul></details></td></tr>'
+comparison_data=[(v,job,amount,*tradeoffs[v][:2]) for j,v,job,amount,tip in offers]
+directory="""<section id="directory"><div class="eyebrow">Software discovery</div><h2>Shop by the job.</h2><p class="lead">Find a tool by the work you need it to do. Then compare how each plan is priced and where you could outgrow it.</p>"""+disclosure+"""
+<div id="rack"><div class="filterbar" data-enhance hidden><div><label for="toolSearch">Find a tool or task</label><input id="toolSearch" type="search" placeholder="Try reports, funnels or SMS"></div><div class="tools" role="group" aria-label="Filter by job"><button data-topic="all" aria-pressed="true">All tools</button><button data-topic="reporting" aria-pressed="false">Reporting</button><button data-topic="sales" aria-pressed="false">Sales & funnels</button><button data-topic="infra" aria-pressed="false">SEO & hosting</button></div></div>
+<div class="row"><p id="resultCount" role="status" data-enhance hidden></p><a href="#compareHeading" id="jumpCompare" hidden>View selection ↓</a></div><table aria-label="Software plans and trade-offs"><thead><tr><th scope="col">Tool / job</th><th scope="col">Listed plan</th><th scope="col">Check first</th></tr></thead><tbody>"""+''.join(toolrow(i,o) for i,o in enumerate(offers))+"""
+</tbody></table><p id="noMatches" class="mini" hidden>No matching tools. Try changing the search or choose All tools.</p>
+<div class="compare-panel" data-enhance hidden><div class="row"><div><h3 tabindex="-1" id="compareHeading">Your comparison</h3><p id="compareStatus" class="mini" role="status">Choose up to three tools.</p></div><button type="button" id="resetPicks" class="ghost" hidden>Clear comparison</button></div><div id="comparePanel"></div></div>
+</div><small>USD reference market. “Annually” means a monthly equivalent for annual billing. No tax or optional usage fees included.</small></section>"""
+demo="""<section id="demo" class="demo"><div><div class="eyebrow">Workflow walkthrough</div><h2>Follow one lead.</h2><p class="lead">Can the next rep tell where an enquiry stands, and will a scheduled follow-up stop when the prospect replies?</p><span class="demo-rule">Illustrated test plan · no product video yet</span><p class="mini">This is a fictional scenario to recreate in a trial, not a live product test or an assertion of what either tool does.</p><a id="crmGuideLink" href="highlevel-vs-pipedrive.html">See the CRM comparison ↗</a></div><div class="runbook"><details open><summary>01 / Capture the enquiry</summary><p>Submit the same fictional request twice. Note whether you get one lead or two, and whether duplicate messages enter the queue.</p></details><details><summary>02 / Hand it to a colleague</summary><p>Assign a next action and hand the lead to a second rep. Ask them to find the owner and next action without help.</p></details><details><summary>03 / Reply before the follow-up</summary><p>Send a test reply before the next message is due. Check the queue and log what happens rather than assuming the follow-up stopped.</p></details></div></section>"""
 chapters=[
 ('dashthis-vs-agencyanalytics','DashThis vs AgencyAnalytics: the cost of one extra dashboard','With ten clients and twenty sources, DashThis wins on ten dashboards. AgencyAnalytics costs less on eleven.','Reporting',
 """<h3>Why does one extra dashboard matter?</h3><p>At ten dashboards, DashThis Professional costs $139 per month on annual billing, or $1,668 per year. AgencyAnalytics Core costs $20 per client per month on annual billing. Ten client slots cost $2,400 per year. That leaves a $732 gap.</p><p>Give one client a separate executive report as an eleventh dashboard. DashThis Business now costs $279 per month, or $3,348 per year. If the same ten client slots still work, AgencyAnalytics now costs <strong>$948 less per year</strong>. Adding a chart to an existing report would not trigger that same jump.</p>"""+table(['DashThis tier','Dashboards / sources','USD per month, annual'],[['Individual','3 / 15','$44'],['Professional','10 / 40','$139'],['Business','25 / 100','$279']])+"""<h3>Which number should I count first?</h3><p>Count the active data accounts in last month’s reports. Reusing one ad account on three dashboards still counts as one DashThis source. With ten dashboards and 41 distinct sources, the source limit alone pushes you beyond Professional.</p><p>For AgencyAnalytics, count billable client slots. Core includes unlimited reports and data sources, but some integrations limit multi-account connections. A customer with several properties can need more than one slot. Rebuild the most complicated account in a trial before moving every client.</p><p><strong>Skip both for now</strong> if your existing report already answers the client’s questions and takes little work to maintain. A tool is worth paying for when it removes more recurring work than it creates.</p>"""+refs('DashThis','AgencyAnalytics','Client definition')),
@@ -67,25 +88,34 @@ def roundup(single=False):
 def article(i,single=False):
  slug,title,intro,cat,body=chapters[i]
  h='h2' if single else 'h1'
- return f'<article id="{slug}"><div class="text"><div class="eyebrow">{cat} / Comparison 0{i+1}</div><{h}>{title}</{h}><p class="lead">{intro}</p>'+ (disclosure if i>0 else '<p class="mini">Plan research · Untracked vendor references · USD / annual billing</p>')+body+('<a class="cta" href="#calc">Check your own costs ↓</a>' if i==0 else '')+'</div></article>'
+ return f'<article id="{slug}"><div class="text"><div class="eyebrow">{cat} / Comparison 0{i+1}</div><{h}>{title}</{h}><p class="lead">{intro}</p>'+ (disclosure if i>0 else '<p class="mini">Plan research · Untracked vendor references · USD / annual billing</p>')+(body if single else body.replace('<h3>','<h2 class="question">').replace('</h3>','</h2>'))+('<a class="cta" href="#calc">Check your own costs ↓</a>' if i==0 else '')+'</div></article>'
 def render(slug,title,desc,body):
+ if slug and 'id="crm-shortlist"' not in body: home_crm='index.html'
+ else: home_crm=''
+ payload=json.dumps(comparison_data)
+ demo_link='index.html' if slug else ''
  home='' if not slug else 'index.html'
  link=base+'/'+(slug+'.html' if slug else '')
  schema={'@context':'https://schema.org','@type':'Article' if slug else 'WebPage','headline':title,'name':title,'description':desc,'inLanguage':'en','dateModified':date}
+ if slug.startswith('review-'):
+  vendor=next(v for v in crm.products if 'review-'+v['id']==slug)
+  schema['about']={'@type':'SoftwareApplication','name':vendor['name'],'url':vendor['url']}
  if base: schema['url']=link
  canonical=f'<link rel="canonical" href="{link}">' if base else '<meta name="robots" content="noindex,nofollow">'
- return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stack Ledger</title><meta name="description" content="{escape(desc)}">{canonical}<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta name="theme-color" content="#234bda"><script type="application/ld+json">{json.dumps(schema)}</script><style>{css}</style></head><body><div class="wrap" id="top"><header><a class="brand" href="{home}#top" aria-label="Stack Ledger home"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path d="M1 27L20 18L39 27L20 37Z" fill="#13283b"/><path d="M1 20L20 11L39 20L20 30Z" fill="#d9fa73" stroke="#13283b"/><path d="M1 13L20 4L39 13L20 23Z" fill="#234bda"/></svg>Stack Ledger</a>
-<nav aria-label="Main"><a href="{home}#calc">Calculator</a><a href="{home}#guides">Guides</a><a href="{home}#directory">Tools</a><a href="#method">Method</a></nav></header>
-<div class="meta"><span>Business software field guide &nbsp; / &nbsp; 01</span><span>Pricing checked · 16 Dec 2026</span></div><main>{body}{method}</main>
-<footer class="row foot"><small>Stack Ledger &nbsp; / &nbsp; December 2026 edition</small><a href="#top">Back to top ↑</a></footer></div><script>{js}</script></body></html>"""
+ return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stack Ledger</title><meta name="description" content="{escape(desc)}">{canonical}<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta name="theme-color" content="#090b09"><script type="application/ld+json">{json.dumps(schema)}</script><style>{css}</style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap" id="top"><header><a class="brand" href="{home}#top" aria-label="Stack Ledger home"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path d="M1 27L20 18L39 27L20 37Z" fill="#13283b"/><path d="M1 20L20 11L39 20L20 30Z" fill="#d5ff48" stroke="#13283b"/><path d="M1 13L20 4L39 13L20 23Z" fill="#83b590"/></svg>Stack Ledger</a>
+<nav aria-label="Main"><a href="{home_crm}#crm-shortlist">CRM picks</a><a href="{home}#directory">All tools</a><a href="{home}#guides">Guides</a><a href="{home}#calc">Calculator</a><a href="{demo_link}#demo">Walkthrough</a><a href="#method">Method</a></nav></header>
+<div class="meta"><span>Business software field guide &nbsp; / &nbsp; 01</span><span>Pricing checked · 16 Dec 2026</span></div><main id="main" tabindex="-1">{body}{method}</main>
+<footer class="row foot"><small>Stack Ledger &nbsp; / &nbsp; December 2026 edition</small><a href="#top">Back to top ↑</a></footer></div><script type="application/json" id="compareData">{payload}</script><script>{js}</script></body></html>"""
 title='Software costs for small agencies: CRM, funnels and reporting'
-desc='Compare seven business tools. Model DashThis vs AgencyAnalytics costs by dashboards, clients and sources, then compare sales follow-up and funnel plans.'
-(out/'index.html').write_text(render('',title,desc,hero+calc+roundup()+directory))
+desc='Compare four CRMs by sales job, starting price, billing basis and feature limits. Explore software buying guides and model client reporting costs.'
+crm_pages=crm.topics(disclosure)
+(out/'index.html').write_text(render('',title,desc,crm.homepage()+disclosure+crm.shortlist()+directory+calc+roundup()+demo))
+for slug,(t,d,b) in crm_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,b))
 for i,(slug,t,d,*_) in enumerate(chapters): (out/(slug+'.html')).write_text(render(slug,t,d,article(i)+(calc if not i else '')+roundup()))
-(here/'Stack-Ledger.html').write_text(render('',title,desc,hero+calc+roundup(True)+directory+''.join(article(i,True) for i in range(len(chapters)))))
+(here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+''.join(b for t,d,b in crm.topics(disclosure,True).values())))
 if base:
  (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
- (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in ['']+[v[0]+'.html' for v in chapters])+'</urlset>')
+ (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in ['']+[v[0]+'.html' for v in chapters]+[slug+'.html' for slug in crm_pages])+'</urlset>')
 else:
  (out/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
  (out/'sitemap.xml').unlink(missing_ok=True)
