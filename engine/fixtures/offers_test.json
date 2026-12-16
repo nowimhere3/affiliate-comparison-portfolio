@@ -1,0 +1,159 @@
+{
+  "offers": [
+    {
+      "id": "highlevel",
+      "site": "stack-ledger",
+      "name": "HighLevel",
+      "approval_status": "approved",
+      "active": true,
+      "link_mode": "direct",
+      "redirect_permitted": false,
+      "destination_url": "https://test-vendor.invalid/?fp_ref=TEST_HL_000",
+      "fallback_url": "https://test-vendor.invalid/pricing",
+      "allowlisted_hosts": ["test-vendor.invalid"],
+      "tracking": {
+        "network": "FirstPromoter",
+        "param_name": "fp_ref",
+        "sub_id_param": "fp_sid",
+        "sub_id_max_len": 64
+      },
+      "terms_url": "https://test-vendor.invalid/affiliate-policy",
+      "verified_date": "2026-12-16",
+      "restrictions": ["Direct link only"],
+      "cta_label": "Explore HighLevel plans"
+    },
+    {
+      "id": "hubspot",
+      "site": "stack-ledger",
+      "name": "HubSpot CRM",
+      "approval_status": "approved",
+      "active": true,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": "https://test-impact.invalid/c/111/222/333?u=crm",
+      "fallback_url": "https://test-hubspot.invalid/crm",
+      "allowlisted_hosts": ["test-impact.invalid", "test-hubspot.invalid"],
+      "tracking": {
+        "network": "Impact",
+        "param_name": null,
+        "sub_id_param": "subId1",
+        "sub_id_max_len": 255
+      },
+      "terms_url": "https://test-hubspot.invalid/affiliates",
+      "verified_date": "2026-12-16",
+      "restrictions": [],
+      "cta_label": "Explore HubSpot Free CRM"
+    },
+    {
+      "id": "pipedrive",
+      "site": "stack-ledger",
+      "name": "Pipedrive",
+      "approval_status": "approved",
+      "active": true,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": "https://test-ps.invalid/PartnerTest",
+      "fallback_url": "https://test-pipedrive.invalid/pricing",
+      "allowlisted_hosts": ["test-ps.invalid", "test-pipedrive.invalid"],
+      "tracking": {
+        "network": "PartnerStack",
+        "param_name": null,
+        "sub_id_param": "sid",
+        "sub_id_max_len": 64
+      },
+      "terms_url": "https://test-pipedrive.invalid/affiliate-terms",
+      "verified_date": "2026-12-16",
+      "restrictions": [],
+      "cta_label": "Explore Pipedrive plans"
+    },
+    {
+      "id": "systeme-io",
+      "site": "stack-ledger",
+      "name": "Systeme.io",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://test-systeme.invalid/pricing",
+      "allowlisted_hosts": ["test-systeme.invalid"],
+      "tracking": {
+        "network": "In-house",
+        "param_name": "sa",
+        "sub_id_param": "tk",
+        "sub_id_max_len": 64
+      },
+      "terms_url": "https://test-systeme.invalid/affiliate-agreement",
+      "verified_date": "2026-12-16",
+      "restrictions": [],
+      "cta_label": "Check Systeme.io free plan"
+    },
+    {
+      "id": "agencyanalytics",
+      "site": "stack-ledger",
+      "name": "AgencyAnalytics",
+      "approval_status": "on_hold",
+      "active": false,
+      "link_mode": "direct",
+      "redirect_permitted": false,
+      "destination_url": null,
+      "fallback_url": "https://test-aa.invalid/pricing",
+      "allowlisted_hosts": ["test-aa.invalid"],
+      "tracking": {
+        "network": "In-house",
+        "param_name": null,
+        "sub_id_param": null,
+        "sub_id_max_len": 64
+      },
+      "terms_url": "https://test-aa.invalid/affiliate-terms",
+      "verified_date": "2026-12-16",
+      "restrictions": ["Branded-term restriction on hold"],
+      "cta_label": "Visit AgencyAnalytics pricing"
+    },
+    {
+      "id": "privjet",
+      "site": "cabin-brief",
+      "name": "PrivJet",
+      "approval_status": "approved",
+      "active": true,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": "https://test-privjet.invalid/en?ref=TESTCODE",
+      "fallback_url": "https://test-privjet.invalid/en",
+      "allowlisted_hosts": ["test-privjet.invalid"],
+      "tracking": {
+        "network": "In-house",
+        "param_name": "ref",
+        "sub_id_param": null,
+        "sub_id_max_len": 64
+      },
+      "terms_url": "https://test-privjet.invalid/partner-program/terms",
+      "verified_date": "2026-12-16",
+      "restrictions": ["No sub-IDs"],
+      "cta_label": "Check PrivJet charter & empty-leg availability",
+      "partner_code": "TESTCODE"
+    },
+    {
+      "id": "jettly",
+      "site": "cabin-brief",
+      "name": "Jettly",
+      "approval_status": "approved",
+      "active": true,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": "https://test-flex.invalid/a.ashx?foid=1234&foc=1",
+      "fallback_url": "https://test-jettly.invalid/",
+      "allowlisted_hosts": ["test-flex.invalid", "test-jettly.invalid"],
+      "tracking": {
+        "network": "FlexOffers",
+        "param_name": null,
+        "sub_id_param": "fobs",
+        "sub_id_max_len": 64
+      },
+      "terms_url": "https://test-jettly.invalid/terms",
+      "verified_date": "2026-12-16",
+      "restrictions": [],
+      "cta_label": "Explore Jettly charter & jet card options"
+    }
+  ]
+}

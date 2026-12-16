@@ -1,17 +1,30 @@
 from pathlib import Path
 from html import escape
-import json, sys
-import crm
+import json, os, sys
 from urllib.parse import urlparse
+
 here=Path(__file__).resolve().parent
+repo_root=here.parent.parent
+engine_dir=repo_root/'engine'
+if str(engine_dir) not in sys.path:
+ sys.path.insert(0,str(engine_dir))
+
+import crm
+from offers import load_offers, resolve_action
+from trust import build_trust_pages, trust_nav_links
+
 out=here/'dist'
 out.mkdir(exist_ok=True)
 base=sys.argv[1].rstrip('/') if len(sys.argv)>1 else ''
 if base and (not base.startswith('https://') or not urlparse(base).hostname or urlparse(base).path or any(c in base for c in ['?', '#', '"','<','@',' '])): raise SystemExit('Use a bare approved HTTPS origin')
+production=bool(base)
+offers_path=Path(os.environ['OFFERS_CONFIG']) if os.environ.get('OFFERS_CONFIG') else (repo_root/'.private'/'offers.json')
+active_offers=load_offers(offers_path,allow_test_hosts=(os.environ.get('ALLOW_TEST_HOSTS')=='1')) if offers_path.exists() else {}
 css=(here/'theme.css').read_text(encoding='utf-8')
 js=(here/'lab.js').read_text(encoding='utf-8')
 date='2026-12-16'
 p={'HighLevel':'https://www.gohighlevel.com/pricing','Pipedrive':'https://www.pipedrive.com/en/pricing','Systeme.io':'https://systeme.io/pricing','DashThis':'https://dashthis.com/pricing/','AgencyAnalytics':'https://agencyanalytics.com/pricing','Client definition':'https://help.agencyanalytics.com/en/articles/10344666-create-and-manage-clients','Search Atlas':'https://searchatlas.com/pricing/','Kinsta':'https://kinsta.com/pricing/'}
+offer_ids={'HighLevel':'highlevel','Pipedrive':'pipedrive','Systeme.io':'systeme-io','DashThis':'dashthis','AgencyAnalytics':'agencyanalytics','Search Atlas':'search-atlas','Kinsta':'kinsta'}
 def refs(*names): return '<div class="sources">' + ''.join(f'<a href="{p[n]}">{n} ↗</a>' for n in names)+'</div>'
 def table(head,rows):
  return '<table><thead><tr>'+''.join(f'<th scope="col">{x}</th>' for x in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{x}</td>' for x in row)+'</tr>' for row in rows)+'</tbody></table>'
@@ -35,16 +48,24 @@ hero="""<div class="hero"><div><div class="eyebrow">Business software for agenci
 <text x="31" y="130" font-size="15">AgencyAnalytics $200</text>
 <text x="31" y="232" font-size="15">10 dashboards</text><text x="469" y="232" text-anchor="end" font-size="15">11 dashboards</text></g></svg><div class="figure-foot"><p>Same 10 clients. Same 20 sources.</p><a href="#calc">Test it ↓</a></div></div></div>
 <dl class="metric"><div><dt>Software directory</dt><dd>7 tools</dd></div><div><dt>Head-to-head</dt><dd>3 buying guides</dd></div><div><dt>Evidence type</dt><dd>Vendor plans</dd></div></dl>"""
-calc="""<section id="calc"><div class="eyebrow">Interactive cost comparison</div><h2>Price your reporting setup.</h2><p>DashThis vs AgencyAnalytics · USD monthly equivalents, billed annually</p>
+disclosure_live=any(resolve_action(active_offers,oid,fallback_url=p_url,fallback_label=oid,page_id='check',cta_id='check',production=production).is_commercial for oid,p_url in [('highlevel',p['HighLevel']),('pipedrive',p['Pipedrive']),('systeme-io',p['Systeme.io']),('dashthis',p['DashThis'])])
+disclosure_note='Active affiliate links on approved programs are marked with <code>rel="sponsored nofollow"</code> and disclosed before each link.' if (production and disclosure_live) else 'The links in this edition go directly to vendor information without referral tracking.'
+disclosure=f"""<p class="note"><strong>How we’re funded:</strong> We have affiliate relationships or active applications with software vendors reviewed on this site and may earn a commission on eligible referrals at no extra cost to you. {disclosure_note} <a href="disclosure.html">Read full disclosure</a>.</p>"""
+dash_calc_action=resolve_action(active_offers,'dashthis',fallback_url=p['DashThis'],fallback_label='Visit DashThis pricing',page_id='reporting-calc',cta_id='calc-box-a',production=production)
+aa_calc_action=resolve_action(active_offers,'agencyanalytics',fallback_url=p['AgencyAnalytics'],fallback_label='Visit AgencyAnalytics pricing',page_id='reporting-calc',cta_id='calc-box-b',production=production)
+embed_src=f'{base}/embed-calculator.html' if base else 'embed-calculator.html'
+embed_snippet=escape(f'<iframe src="{embed_src}" title="DashThis vs AgencyAnalytics Cost Calculator — Stack Ledger" width="100%" height="560" style="border:1px solid #313b30;border-radius:10px" loading="lazy"></iframe>')
+calc=f"""<section id="calc"><div class="eyebrow">Interactive cost comparison</div><h2>Price your reporting setup.</h2><p>DashThis vs AgencyAnalytics · USD monthly equivalents, billed annually</p>{disclosure}
 <div class="tools"><button data-shape="3,3,9">3 clients</button><button data-shape="10,10,20">10 dashboards</button><button data-shape="10,11,20">Add an 11th</button><button data-shape="10,10,41">41 sources</button></div>
-<div class="inputs">"""+''.join(f'<div><label for="{id}">{name} <b id="{id}Value">{v}</b></label><input id="{id}" type="range" min="1" max="{m}" value="{v}"><small>{note}</small></div>' for id,name,v,m,note in [('clients','Billable clients',10,30,'Count client slots, not staff. A multi-site client may need more than one.'),('boards','Dashboards',10,40,'Count separate reports, not the number of charts inside each.'),('sources','Connected sources',20,120,'Count each distinct connected data account once, even if reused.')])+"""
+<div class="inputs">"""+''.join(f'<div><label for="{id}">{name} <b id="{id}Value">{v}</b></label><input id="{id}" type="range" min="1" max="{m}" value="{v}"><small>{note}</small></div>' for id,name,v,m,note in [('clients','Billable clients',10,30,'Count client slots, not staff. A multi-site client may need more than one.'),('boards','Dashboards',10,40,'Count separate reports, not the number of charts inside each.'),('sources','Connected sources',20,120,'Count each distinct connected data account once, even if reused.')])+f"""
 </div><div aria-live="polite"><div class="results">
-<div class="result win" id="boxA">DashThis<strong id="dash">$139/mo</strong><small id="dashDetail">Professional · $1,668/yr</small></div>
-<div class="result" id="boxB">AgencyAnalytics<strong id="aa">$200/mo</strong><small id="aaDetail">Core · $2,400/yr</small></div></div>
+<div class="result win" id="boxA">DashThis<strong id="dash">$139/mo</strong><small id="dashDetail">Professional · $1,668/yr</small><div class="result-cta">{crm.render_action_link(dash_calc_action,'calc-link')}</div></div>
+<div class="result" id="boxB">AgencyAnalytics<strong id="aa">$200/mo</strong><small id="aaDetail">Core · $2,400/yr</small><div class="result-cta">{crm.render_action_link(aa_calc_action,'calc-link')}</div></div></div>
 <p id="verdict">DashThis costs $732 less per year on these inputs.</p><p id="why">10 dashboards, 20 sources and 10 client slots.</p></div>
-<noscript>The example above is fixed. Enable JavaScript to change it.</noscript><p class="mini">Base subscriptions only. US pricing, before tax, optional extras, special quotes or implementation. Confirm connector support and billable client slots before buying.</p>"""+refs('DashThis','AgencyAnalytics','Client definition')+'</section>'
-disclosure="""<p class="note"><strong>How we’re funded:</strong> We have a HighLevel affiliate relationship and can earn a commission on eligible referrals. The links in this edition go directly to vendor information without referral tracking.</p>"""
-method="""<section id="method"><div class="text"><div class="eyebrow">Editorial method</div><h2>How we compare.</h2><p>We start with one job and one practical constraint, then check the vendor’s plan limits and calculate the base bill. Our picks are editorial judgments. These are documentation comparisons, not hands-on reviews or performance tests. Commission rates do not enter the calculator.</p><p>Last price review: 16 December 2026. Published prices can vary by region, promotion and billing cycle. Check the linked plan details before committing. Our calculator runs here in your browser and sends no inputs to us.</p>"""+disclosure+'</div></section>'
+<div class="tools share-bar"><button type="button" class="ghost" id="copyScenario">Copy scenario link</button><button type="button" class="ghost" id="printScenario">Print results</button><span id="scenarioStatus" class="mini" role="status" aria-live="polite"></span></div>
+<details class="share-embed"><summary>Share or embed this calculator</summary><p class="mini">Newsletters and ops teams can share a pre-filled scenario link using <code>?c=&amp;d=&amp;s=</code> (for example <code>?c=10&amp;d=11&amp;s=20#calc</code>), or embed the compact view below:</p><pre class="embed-code"><code>{embed_snippet}</code></pre></details>
+<noscript>The example above is fixed. Enable JavaScript to change it.</noscript><p class="mini">Base subscriptions only. US pricing, before tax, optional extras, special quotes or implementation. Confirm connector support and billable client slots before buying. <a href="method.html">Sources &amp; methodology</a>.</p>"""+refs('DashThis','AgencyAnalytics','Client definition')+'</section>'
+method="""<section id="method"><div class="text"><div class="eyebrow">Editorial method</div><h2>How we compare.</h2><p>We start with one job and one practical constraint, then check the vendor’s plan limits and calculate the base bill. Our picks are editorial judgments. These are documentation comparisons, not hands-on reviews or performance tests. Commission rates do not enter the calculator.</p><p>Last price review: 16 December 2026. Published prices can vary by region, promotion and billing cycle. Check the linked plan details before committing. Our calculator runs here in your browser and sends no inputs to us. <a href="method.html">Read full methodology</a> · <a href="privacy.html">Privacy policy</a>.</p>"""+disclosure+'</div></section>'
 offers=[
 ('reporting','DashThis','Client reports','From $44/mo annually','Count unique data accounts as well as dashboards.'),
 ('reporting','AgencyAnalytics','Client portals','$20/client/mo annually','Check whether several sites need separate client slots.'),
@@ -65,7 +86,9 @@ tradeoffs={
 def toolrow(i, offer):
  j,v,job,amount,tip=offer
  strength,tradeoff,initials=tradeoffs[v]
- return f'<tr data-job="{j}" data-offer="{i}"><td><div class="tool-name"><span class="tool-icon" aria-hidden="true">{initials}</span><a href="{p[v]}">{v} ↗</a></div><small>{job}</small><label class="compare-option" data-enhance hidden><input aria-label="Compare {v}" type="checkbox" data-pick="{i}">Compare</label></td><td><strong>{amount}</strong></td><td>{tip}<details><summary>Pros and cons</summary><ul><li><b>Pro:</b> {strength}</li><li><b>Trade-off:</b> {tradeoff}</li></ul></details></td></tr>'
+ act=resolve_action(active_offers,offer_ids[v],fallback_url=p[v],fallback_label=v,page_id='index',cta_id=f'dir-{offer_ids[v]}',production=production)
+ rel_attr=f' rel="{escape(act.rel)}"' if act.is_commercial else ' rel="noopener noreferrer"'
+ return f'<tr data-job="{j}" data-offer="{i}"><td><div class="tool-name"><span class="tool-icon" aria-hidden="true">{initials}</span><a href="{escape(act.href)}"{rel_attr}>{v} ↗</a></div><small>{job}</small><label class="compare-option" data-enhance hidden><input aria-label="Compare {v}" type="checkbox" data-pick="{i}">Compare</label></td><td><strong>{amount}</strong></td><td>{tip}<details><summary>Pros and cons</summary><ul><li><b>Pro:</b> {strength}</li><li><b>Trade-off:</b> {tradeoff}</li></ul></details></td></tr>'
 comparison_data=[(v,job,amount,*tradeoffs[v][:2]) for j,v,job,amount,tip in offers]
 directory="""<section id="directory"><div class="eyebrow">Software discovery</div><h2>Shop by the job.</h2><p class="lead">Find a tool by the work you need it to do. Then compare how each plan is priced and where you could outgrow it.</p>"""+disclosure+"""
 <div id="rack"><div class="filterbar" data-enhance hidden><div><label for="toolSearch">Find a tool or task</label><input id="toolSearch" type="search" placeholder="Try reports, funnels or SMS"></div><div class="tools" role="group" aria-label="Filter by job"><button data-topic="all" aria-pressed="true">All tools</button><button data-topic="reporting" aria-pressed="false">Reporting</button><button data-topic="sales" aria-pressed="false">Sales & funnels</button><button data-topic="infra" aria-pressed="false">SEO & hosting</button></div></div>
@@ -88,39 +111,84 @@ def roundup(single=False):
 def article(i,single=False):
  slug,title,intro,cat,body=chapters[i]
  h='h2' if single else 'h1'
- extra_note='<p class="mini">Plan research · Untracked vendor references · USD / annual billing</p>' if i==0 else ''
- return f'<article id="{slug}"><div class="text"><div class="eyebrow">{cat} / Comparison 0{i+1}</div><{h}>{title}</{h}><p class="lead">{intro}</p>{disclosure}{extra_note}'+(body if single else body.replace('<h3>','<h2 class="question">').replace('</h3>','</h2>'))+('<a class="cta" href="#calc">Check your own costs ↓</a>' if i==0 else '')+'</div></article>'
-def render(slug,title,desc,body,standalone=False):
+ extra_note='<p class="mini">Plan research · Untracked vendor references · USD / annual billing</p>' if (i==0 and not (production and disclosure_live)) else ''
+ guide_action=''
+ if i==0:
+  act=resolve_action(active_offers,'dashthis',fallback_url=p['DashThis'],fallback_label='Visit DashThis pricing',page_id=slug,cta_id='guide-cta',production=production)
+  guide_action=crm.action_panel(act,'<a class="cta ghost" href="#calc">Model your dashboards ↓</a>')
+ elif i==1:
+  act_hl=resolve_action(active_offers,'highlevel',fallback_url=p['HighLevel'],fallback_label='Visit HighLevel pricing',page_id=slug,cta_id='guide-cta',production=production)
+  act_pd=resolve_action(active_offers,'pipedrive',fallback_url=p['Pipedrive'],fallback_label='Visit Pipedrive pricing',page_id=slug,cta_id='guide-cta',production=production)
+  guide_action=f'<div class="action-panel"><div class="action-buttons">{crm.render_action_link(act_hl)}{crm.render_action_link(act_pd)}</div><small class="action-note">{escape(act_hl.note)}</small></div>'
+ else:
+  act_si=resolve_action(active_offers,'systeme-io',fallback_url=p['Systeme.io'],fallback_label='Visit Systeme.io pricing',page_id=slug,cta_id='guide-cta',production=production)
+  act_hl=resolve_action(active_offers,'highlevel',fallback_url=p['HighLevel'],fallback_label='Visit HighLevel pricing',page_id=slug,cta_id='guide-cta',production=production)
+  guide_action=f'<div class="action-panel"><div class="action-buttons">{crm.render_action_link(act_si)}{crm.render_action_link(act_hl)}</div><small class="action-note">{escape(act_si.note)}</small></div>'
+ return f'<article id="{slug}"><div class="text"><div class="eyebrow">{cat} / Comparison 0{i+1}</div><{h}>{title}</{h}><p class="lead">{intro}</p>{disclosure}{extra_note}'+(body if single else body.replace('<h3>','<h2 class="question">').replace('</h3>','</h2>'))+guide_action+'</div></article>'
+
+def render(slug,title,desc,body,standalone=False,embed=False):
  if slug and 'id="crm-shortlist"' not in body: home_crm='index.html'
  else: home_crm=''
  payload=json.dumps(comparison_data)
  demo_link='index.html' if slug else ''
  home='' if not slug else 'index.html'
- link=base+'/'+(slug+'.html' if slug else '')
+ link=(base+'/'+'index.html#calc') if (base and embed) else (base+'/'+(slug+'.html' if slug else ''))
  schema={'@context':'https://schema.org','@type':'Article' if slug else 'WebPage','headline':title,'name':title,'description':desc,'inLanguage':'en','dateModified':date}
  if slug.startswith('review-'):
   vendor=next(v for v in crm.products if 'review-'+v['id']==slug)
   schema['about']={'@type':'SoftwareApplication','name':vendor['name'],'url':vendor['url']}
  if base and not standalone: schema['url']=link
- canonical=f'<link rel="canonical" href="{link}">' if (base and not standalone) else '<meta name="robots" content="noindex,nofollow">'
+ if embed:
+  canonical=(f'<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="{link}">' if base else '<meta name="robots" content="noindex,nofollow">')
+ else:
+  canonical=f'<link rel="canonical" href="{link}">' if (base and not standalone) else '<meta name="robots" content="noindex,nofollow">'
+ if embed:
+  return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stack Ledger</title><meta name="description" content="{escape(desc)}">{canonical}<meta name="theme-color" content="#090b09"><style>{css}</style></head><body class="embed-view"><main id="main" class="wrap embed-wrap">{body}<p class="mini embed-foot"><a href="{base+'/' if base else 'index.html'}#calc" target="_top" rel="noopener noreferrer">Open full Stack Ledger guide ↗</a> · <a href="{base+'/' if base else ''}method.html" target="_top" rel="noopener noreferrer">Methodology</a></p></main><script type="application/json" id="compareData">{payload}</script><script>{js}</script></body></html>"""
+ trust_links=''.join(f'<a href="{href}">{label}</a>' for href,label in trust_nav_links(standalone))
+ m_section=method.replace('href="method.html"','href="#trust-method"').replace('href="privacy.html"','href="#trust-privacy"').replace('href="disclosure.html"','href="#trust-disclosure"') if standalone else method
+ body_out=body.replace('href="disclosure.html"','#trust-disclosure' if standalone else 'disclosure.html').replace('href="method.html"','#trust-method' if standalone else 'method.html')
  return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stack Ledger</title><meta name="description" content="{escape(desc)}">{canonical}<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta name="theme-color" content="#090b09"><script type="application/ld+json">{json.dumps(schema)}</script><style>{css}</style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap" id="top"><header><a class="brand" href="{home}#top" aria-label="Stack Ledger home"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path d="M1 27L20 18L39 27L20 37Z" fill="#13283b"/><path d="M1 20L20 11L39 20L20 30Z" fill="#d5ff48" stroke="#13283b"/><path d="M1 13L20 4L39 13L20 23Z" fill="#83b590"/></svg>Stack Ledger</a>
-<nav aria-label="Main"><a href="{home_crm}#crm-shortlist">CRM picks</a><a href="{home}#directory">All tools</a><a href="{home}#guides">Guides</a><a href="{home}#calc">Calculator</a><a href="{demo_link}#demo">Walkthrough</a><a href="#method">Method</a></nav></header>
-<div class="meta"><span>Business software field guide &nbsp; / &nbsp; 01</span><span>Pricing checked · 16 Dec 2026</span></div><main id="main" tabindex="-1">{body}{method}</main>
-<footer class="row foot"><small>Stack Ledger &nbsp; / &nbsp; December 2026 edition</small><a href="#top">Back to top ↑</a></footer></div><script type="application/json" id="compareData">{payload}</script><script>{js}</script></body></html>"""
+<nav aria-label="Main"><a href="{home_crm}#crm-shortlist">CRM picks</a><a href="{home}#directory">All tools</a><a href="{home}#guides">Guides</a><a href="{home}#calc">Calculator</a><a href="{demo_link}#demo">Walkthrough</a><a href="{home}#method">Method</a></nav></header>
+<div class="meta"><span>Business software field guide &nbsp; / &nbsp; 01</span><span>Pricing checked · 16 Dec 2026</span></div><main id="main" tabindex="-1">{body_out}{m_section}</main>
+<footer class="row foot"><small>Stack Ledger &nbsp; / &nbsp; December 2026 edition</small><nav class="trust-nav" aria-label="Trust and legal">{trust_links}<a href="#top">Back to top ↑</a></nav></footer></div><script type="application/json" id="compareData">{payload}</script><script>{js}</script></body></html>"""
+
 title='Software costs for small agencies: CRM, funnels and reporting'
 desc='Compare four CRMs by sales job, starting price, billing basis and feature limits. Explore software buying guides and model client reporting costs.'
-crm_pages=crm.topics(disclosure)
-(out/'index.html').write_text(render('',title,desc,crm.homepage()+disclosure+crm.shortlist()+directory+calc+roundup()+demo),encoding='utf-8')
+crm_pages=crm.topics(disclosure,False,active_offers,production)
+trust_pages=build_trust_pages(
+ site_name='Stack Ledger',
+ focus='Independent, documentation-based buying guides and cost calculators for small agencies and service businesses.',
+ checked_date=date,
+ research_note='All tool comparisons, feature matrices, and cost models on Stack Ledger are compiled from official vendor pricing and documentation pages.',
+ commercial_note='Stack Ledger evaluates software independently. When approved affiliate offers are active in production, outbound commercial links are disclosed before the link and tagged rel="sponsored nofollow". AgencyAnalytics remains held from affiliate linking pending clarification of branded-content restrictions.',
+ calculator_privacy_note='The reporting cost calculator and tool comparison selectors execute entirely inside your browser and transmit no inputs to Stack Ledger.',
+ single=False,
+)
+trust_single=build_trust_pages(
+ site_name='Stack Ledger',
+ focus='Independent, documentation-based buying guides and cost calculators for small agencies and service businesses.',
+ checked_date=date,
+ research_note='All tool comparisons, feature matrices, and cost models on Stack Ledger are compiled from official vendor pricing and documentation pages.',
+ commercial_note='Stack Ledger evaluates software independently. When approved affiliate offers are active in production, outbound commercial links are disclosed before the link and tagged rel="sponsored nofollow". AgencyAnalytics remains held from affiliate linking pending clarification of branded-content restrictions.',
+ calculator_privacy_note='The reporting cost calculator and tool comparison selectors execute entirely inside your browser and transmit no inputs to Stack Ledger.',
+ single=True,
+)
+(out/'index.html').write_text(render('',title,desc,crm.homepage()+disclosure+crm.shortlist(False,True,active_offers,production)+directory+calc+roundup()+demo),encoding='utf-8')
 for slug,(t,d,b) in crm_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,b),encoding='utf-8')
 for i,(slug,t,d,*_) in enumerate(chapters): (out/(slug+'.html')).write_text(render(slug,t,d,article(i)+(calc if not i else '')+roundup()),encoding='utf-8')
+for slug,(t,d,b) in trust_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,f'<article class="crm-page text">{b}</article>'),encoding='utf-8')
+embed_calc_body=calc.replace('<h2>','<h1>').replace('</h2>','</h1>').replace('<details class="share-embed">', '<details class="share-embed" hidden>')
+(out/'embed-calculator.html').write_text(render('embed-calculator','Reporting Cost Calculator','Model DashThis vs AgencyAnalytics costs by clients, dashboards, and sources.',embed_calc_body,embed=True),encoding='utf-8')
 (out/'Stack-Ledger.html').unlink(missing_ok=True)
 if base:
  (here/'Stack-Ledger.html').unlink(missing_ok=True)
 else:
- (here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+''.join(b for t,d,b in crm.topics(disclosure,True).values()),standalone=True),encoding='utf-8')
+ trust_inline='<section id="trust-pages"><div class="eyebrow">Trust &amp; transparency</div>'+''.join(f'<details id="trust-{s}"><summary>{escape(t)}</summary><div class="text">{b.replace("<h1>","<h3>").replace("</h1>","</h3>").replace("<h2>","<h4>").replace("</h2>","</h4>")}</div></details>' for s,(t,d,b) in trust_single.items())+'</section>'
+ (here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True,True,active_offers,production)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+''.join(b for t,d,b in crm.topics(disclosure,True,active_offers,production).values())+trust_inline,standalone=True),encoding='utf-8')
 if base:
  (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n',encoding='utf-8')
- (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in ['']+[v[0]+'.html' for v in chapters]+[slug+'.html' for slug in crm_pages])+'</urlset>',encoding='utf-8')
+ sitemap_slugs=['']+[v[0]+'.html' for v in chapters]+[slug+'.html' for slug in crm_pages]+[slug+'.html' for slug in trust_pages]
+ (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in sitemap_slugs)+'</urlset>',encoding='utf-8')
 else:
  (out/'robots.txt').write_text('User-agent: *\nDisallow: /\n',encoding='utf-8')
  (out/'sitemap.xml').unlink(missing_ok=True)

@@ -1,11 +1,11 @@
 'use strict';
 const vm=require('node:vm'),assert=require('node:assert/strict'), fs=require('node:fs');
-const fields=Array.from({length:8},()=>({value:'0', defaultValue:'0', addEventListener(){},setAttribute(){},focus(){}}));
+const fields=Array.from({length:8},()=>({value:'0', defaultValue:'0', inputMode:'decimal', addEventListener(){},setAttribute(){},focus(){}}));
 const mk=()=>({textContent:'', style:{}, value:'CAD'});
 const els=new Proxy({}, {get:(o,k)=>o[k]??(o[k]=mk())});
 fields[0].value=fields[1].value='10';
 const document={getElementById:id=>els[id],querySelectorAll:()=>fields};
-const ctx={document};
+const ctx={document,URLSearchParams};
 vm.runInNewContext(fs.readFileSync(__dirname+'/compare.js','utf8'),ctx);
 function tryQuote(v,expect){
   fields.forEach((f,i)=>f.value=v[i]);
@@ -20,3 +20,11 @@ tryQuote(['9000','9500','250','0','0','0','0','0'],/highlighted/);
 tryQuote(['','9500','0','0','0','0','0','0'],/highlighted/);
 els.currency.value='USD';tryQuote(['9000','9500','0','0','0','0','0','0'],/USD.*500/);
 console.log('Seven quote scenarios passed: cheaper A/B, tie, percentages, invalid input, currency label.');
+const parsed=ctx.parseWorksheetScenario('?cur=USD&a=9000,5,300,0&b=9500,0,0,0','');
+assert.equal(parsed.cur,'USD');
+assert.equal(parsed.vals.join(','),'9000,9500,5,0,300,0,0,0');
+assert.equal(ctx.parseWorksheetScenario('?cur=XYZ&a=9000,0,0,0&b=9500,0,0,0',''),null);
+assert.equal(ctx.parseWorksheetScenario('?cur=CAD&a=0,0,0,0&b=9500,0,0,0',''),null);
+assert.equal(ctx.parseWorksheetScenario('?cur=CAD&a=9000,250,0,0&b=9500,0,0,0',''),null);
+assert.equal(ctx.buildWorksheetUrl('https://cabinbrief.invalid/index.html#top','CAD',['12000','12850','5','0','500','0','0','0']),'https://cabinbrief.invalid/index.html?cur=CAD&a=12000,5,500,0&b=12850,0,0,0#compare');
+console.log('Worksheet scenario URL serialization and validation passed.');

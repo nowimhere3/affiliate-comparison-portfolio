@@ -1,0 +1,288 @@
+{
+  "_comment": "Copy to .private/offers.json (gitignored) and replace placeholder destination_url values only after program approval.",
+  "offers": [
+    {
+      "id": "highlevel",
+      "site": "stack-ledger",
+      "name": "HighLevel",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "direct",
+      "redirect_permitted": false,
+      "destination_url": null,
+      "fallback_url": "https://www.gohighlevel.com/pricing",
+      "allowlisted_hosts": ["www.gohighlevel.com", "gohighlevel.com"],
+      "tracking": {
+        "network": "FirstPromoter (in-house)",
+        "param_name": "fp_ref",
+        "sub_id_param": "fp_sid",
+        "sub_id_max_len": 64,
+        "notes": "HighLevel Affiliate Policy forbids modifying/redirecting/cloaking referral links; use link_mode='direct'. Mandatory live engagement call required after 2nd referred customer."
+      },
+      "terms_url": "https://www.gohighlevel.com/affiliate-policy/program-rules",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "Use exact provided affiliate link without redirect cloaking",
+        "Mandatory live video/email engagement check after 2nd referred customer",
+        "Clear plain-language disclosure required before link and in audio+video",
+        "No coupons without written approval; no brand terms in domain"
+      ],
+      "cta_label": "Explore HighLevel plans"
+    },
+    {
+      "id": "systeme-io",
+      "site": "stack-ledger",
+      "name": "Systeme.io",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://systeme.io/pricing",
+      "allowlisted_hosts": ["systeme.io"],
+      "tracking": {
+        "network": "In-house",
+        "param_name": "sa",
+        "sub_id_param": "tk",
+        "sub_id_max_len": 64,
+        "notes": "Use root systeme.io without www when linking directly; append &tk=<subid> for channel/page attribution."
+      },
+      "terms_url": "https://systeme.io/affiliate-agreement",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "Do not add www to systeme.io direct affiliate URLs",
+        "Read brand-keyword ad restriction before any paid campaigns"
+      ],
+      "cta_label": "Check Systeme.io free plan"
+    },
+    {
+      "id": "hubspot",
+      "site": "stack-ledger",
+      "name": "HubSpot CRM",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://www.hubspot.com/products/crm",
+      "allowlisted_hosts": ["www.hubspot.com", "hubspot.sjv.io"],
+      "tracking": {
+        "network": "Impact",
+        "param_name": null,
+        "sub_id_param": "subId1",
+        "sub_id_max_len": 255,
+        "notes": "Impact supports subId1/subId2/subId3/sharedId (alphanumeric, up to 255 chars). Verify advertiser contract allows 302 redirects on approval."
+      },
+      "terms_url": "https://www.hubspot.com/partners/affiliates",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "New customers only; cannot refer direct agency-managed clients",
+        "Preserve HTTP Referer header (strict-origin-when-cross-origin or better)"
+      ],
+      "cta_label": "Explore HubSpot Free CRM"
+    },
+    {
+      "id": "pipedrive",
+      "site": "stack-ledger",
+      "name": "Pipedrive",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://www.pipedrive.com/en/pricing",
+      "allowlisted_hosts": ["www.pipedrive.com", "aff.trypipedrive.com", "pipedrive.grsm.io"],
+      "tracking": {
+        "network": "PartnerStack",
+        "param_name": null,
+        "sub_id_param": "sid",
+        "sub_id_max_len": 64,
+        "notes": "PartnerStack supports ?sid=<value> on grsm.io/PartnerStack referral links."
+      },
+      "terms_url": "https://www.pipedrive.com/en/affiliate-program-terms",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "Confirm PartnerStack advertiser link domain before activating"
+      ],
+      "cta_label": "Explore Pipedrive plans"
+    },
+    {
+      "id": "zoho-crm",
+      "site": "stack-ledger",
+      "name": "Zoho CRM",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://www.zoho.com/crm/comparison.html",
+      "allowlisted_hosts": ["www.zoho.com", "go.zoho.com"],
+      "tracking": {
+        "network": "In-house",
+        "param_name": null,
+        "sub_id_param": null,
+        "sub_id_max_len": 64,
+        "notes": "In-house portal; sub-ID support unconfirmed until approval."
+      },
+      "terms_url": "https://www.zoho.com/affiliate/terms.html",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "60-day active customer validation; manual review; $100 payout minimum"
+      ],
+      "cta_label": "Explore Zoho CRM plans"
+    },
+    {
+      "id": "dashthis",
+      "site": "stack-ledger",
+      "name": "DashThis",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://dashthis.com/pricing/",
+      "allowlisted_hosts": ["dashthis.com", "www.dashthis.com"],
+      "tracking": {
+        "network": "In-house",
+        "param_name": null,
+        "sub_id_param": null,
+        "sub_id_max_len": 64,
+        "notes": "Sub-ID support unconfirmed until portal access."
+      },
+      "terms_url": "https://dashthis.com/affiliate-program/",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "No paid media; $150 PayPal payout minimum; invoice required"
+      ],
+      "cta_label": "Explore DashThis pricing"
+    },
+    {
+      "id": "agencyanalytics",
+      "site": "stack-ledger",
+      "name": "AgencyAnalytics",
+      "approval_status": "on_hold",
+      "active": false,
+      "link_mode": "direct",
+      "redirect_permitted": false,
+      "destination_url": null,
+      "fallback_url": "https://agencyanalytics.com/pricing",
+      "allowlisted_hosts": ["agencyanalytics.com", "www.agencyanalytics.com"],
+      "tracking": {
+        "network": "In-house",
+        "param_name": null,
+        "sub_id_param": null,
+        "sub_id_max_len": 64,
+        "notes": "ON HOLD pending written clarification on branded-content restriction in terms."
+      },
+      "terms_url": "https://agencyanalytics.com/company/affiliate-program-terms",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "Terms prohibit optimizing content for AgencyAnalytics branded terms; held until clarified in writing"
+      ],
+      "cta_label": "Visit AgencyAnalytics pricing"
+    },
+    {
+      "id": "kinsta",
+      "site": "stack-ledger",
+      "name": "Kinsta",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://kinsta.com/pricing/",
+      "allowlisted_hosts": ["kinsta.com", "www.kinsta.com"],
+      "tracking": {
+        "network": "In-house",
+        "param_name": "kaid",
+        "sub_id_param": null,
+        "sub_id_max_len": 64,
+        "notes": "Uses ?kaid=AFFILIATEID; sub-ID support unverified."
+      },
+      "terms_url": "https://kinsta.com/legal/affiliate-terms/",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "No PPC ads; no Kinsta in domain name"
+      ],
+      "cta_label": "Explore Kinsta plans"
+    },
+    {
+      "id": "search-atlas",
+      "site": "stack-ledger",
+      "name": "Search Atlas",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://searchatlas.com/pricing/",
+      "allowlisted_hosts": ["searchatlas.com", "www.searchatlas.com"],
+      "tracking": {
+        "network": "Reditus / In-house",
+        "param_name": null,
+        "sub_id_param": null,
+        "sub_id_max_len": 64,
+        "notes": "Cookie window and sub-ID params to be verified upon application."
+      },
+      "terms_url": "https://searchatlas.com/affiliate-program",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "Verify payout minimum and cookie window in portal before activating"
+      ],
+      "cta_label": "Explore Search Atlas plans"
+    },
+    {
+      "id": "privjet",
+      "site": "cabin-brief",
+      "name": "PrivJet",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://www.privjet.net/en",
+      "allowlisted_hosts": ["www.privjet.net", "privjet.net"],
+      "tracking": {
+        "network": "In-house (OnlineBuilders LLC)",
+        "param_name": "ref",
+        "sub_id_param": null,
+        "sub_id_max_len": 64,
+        "notes": "No sub-IDs supported. Entered partner_code overrides cookie links; 365d cookie requires visitor cookie acceptance on privjet.net."
+      },
+      "terms_url": "https://www.privjet.net/partner-program/terms",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "No brand bidding; no coupon sites without approval",
+        "Do not claim displayed widget/listing prices are confirmed",
+        "Defer JS empty-leg widget until CTA all-inclusive air-price compliance is confirmed"
+      ],
+      "cta_label": "Check PrivJet charter & empty-leg availability",
+      "partner_code": null
+    },
+    {
+      "id": "jettly",
+      "site": "cabin-brief",
+      "name": "Jettly",
+      "approval_status": "not_applied",
+      "active": false,
+      "link_mode": "redirect",
+      "redirect_permitted": true,
+      "destination_url": null,
+      "fallback_url": "https://jettly.com/",
+      "allowlisted_hosts": ["jettly.com", "www.jettly.com", "track.flexlinkspro.com"],
+      "tracking": {
+        "network": "FlexOffers / In-house",
+        "param_name": null,
+        "sub_id_param": "fobs",
+        "sub_id_max_len": 64,
+        "notes": "FlexOffers links support fobs/fobs2..fobs5 sub-IDs; direct portal tracking params depend on approved partner tier."
+      },
+      "terms_url": "https://jettly.com/terms-of-use",
+      "verified_date": "2026-12-16",
+      "restrictions": [
+        "Confirm Canadian itinerary eligibility and payout threshold ($1,000 typical on travel partner tier)"
+      ],
+      "cta_label": "Explore Jettly charter & jet card options"
+    }
+  ]
+}

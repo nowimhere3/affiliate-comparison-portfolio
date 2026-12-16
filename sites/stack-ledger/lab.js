@@ -4,6 +4,22 @@ const model=(c,d,s)=>{
  const t=[[3,15,44,'Individual'],[10,40,139,'Professional'],[25,100,279,'Business']].find(([D,S])=>d<=D&&s<=S);
  return [t?t[2]:null,c*20,t?t[3]:null];
 };
+const parseCalcScenario=(search,hash)=>{
+ const raw=(search&&search.includes('c='))?search:(hash&&hash.includes('c=')?hash.replace(/^#[^?]*\??/,''):'');
+ if(!raw) return null;
+ const p=new URLSearchParams(raw.startsWith('?')?raw.slice(1):raw);
+ const vals=[['c',1,30],['d',1,40],['s',1,120]].map(([k,min,max])=>{
+  const v=p.get(k);
+  if(v===null||!/^\d{1,3}$/.test(v.trim())) return NaN;
+  const n=Number(v.trim());
+  return (n>=min&&n<=max)?n:NaN;
+ });
+ return vals.every(Number.isFinite)?vals:null;
+};
+const buildScenarioUrl=(href,c,d,s)=>{
+ const base=String(href||'').split('#')[0].split('?')[0];
+ return `${base}?c=${c}&d=${d}&s=${s}#calc`;
+};
 function compute(){
  const ids=['clients','boards','sources'], [c,d,s]=ids.map(id=>+q(id).value);
  ids.forEach((id,i)=>q(id+'Value').textContent=[c,d,s][i]);
@@ -18,8 +34,24 @@ function compute(){
  document.querySelectorAll('[data-shape]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.shape===[c,d,s].join(','))));
 }
 if(q('calc')){
- document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('input',compute));
- document.querySelectorAll('[data-shape]').forEach(el=>el.onclick=()=>{el.dataset.shape.split(',').forEach((v,i)=>q(['clients','boards','sources'][i]).value=v);compute()});
+ const restored=typeof location!=='undefined'?parseCalcScenario(location.search,location.hash):null;
+ if(restored){['clients','boards','sources'].forEach((id,i)=>{if(q(id))q(id).value=String(restored[i]);});}
+ const sync=()=>{
+  compute();
+  if(typeof history!=='undefined'&&typeof location!=='undefined'){
+   try{history.replaceState(null,'',buildScenarioUrl(location.href,+q('clients').value,+q('boards').value,+q('sources').value));}catch{}
+  }
+ };
+ document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('input',sync));
+ document.querySelectorAll('[data-shape]').forEach(el=>el.onclick=()=>{el.dataset.shape.split(',').forEach((v,i)=>q(['clients','boards','sources'][i]).value=v);sync()});
+ if(q('copyScenario')){
+  q('copyScenario').onclick=async()=>{
+   const shareUrl=buildScenarioUrl(location.href,+q('clients').value,+q('boards').value,+q('sources').value);
+   try{await navigator.clipboard.writeText(shareUrl);q('scenarioStatus').textContent='Scenario link copied.';}
+   catch{q('scenarioStatus').textContent='Share link ready: '+shareUrl;}
+  };
+ }
+ if(q('printScenario')){q('printScenario').onclick=()=>{if(typeof window!=='undefined'&&window.print)window.print();};}
  compute();
 }
 const normalize=value=>value.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
