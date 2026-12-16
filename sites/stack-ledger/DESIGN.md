@@ -1,0 +1,6 @@
+# Stack Ledger: comparison-first redesign
+
+Design references reviewed 16 December 2026. [Findstack](https://findstack.com/resources/best-crm-software) uses quick picks, a normalized price table and industry context. [TechRadar](https://www.techradar.com/best/the-best-crm-software) turns an editorial list into buyer-job navigation. [Capterra](https://www.capterra.com/customer-relationship-management-software/) separates directory filtering from buyer education and reviewer evidence. [Zapier](https://zapier.com/blog/best-crm-app/) explains selection criteria before readers evaluate the at-a-glance table. Stack Ledger uses an original design, copy, fit-based recommendations, per-claim plan notes and source links; it does not import reviewer data or imitate their hands-on testing.
+
+`crm.json` stores each vendor’s price basis, fit, strength, trade-off, evidence status and official source. `crm.py` builds category, best-of, matrix, pricing, alternatives, industry and four software-review route bodies. Existing versus guides and calculator continue through build.py. Editorial picks and illustrations should be reviewed by a person if plan evidence changes. Unknown, different plan, and conditional states are not interchangeable. No indexing, affiliate instrumentation, program applications, checkout or live deployments are part of this build.
+

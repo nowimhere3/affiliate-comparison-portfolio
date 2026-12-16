@@ -1,0 +1,159 @@
+[
+  {
+    "id": "pipedrive",
+    "name": "Pipedrive",
+    "mark": "PD",
+    "tag": "Deal tracking",
+    "group": "pipeline",
+    "pitch": "For a small sales team that mainly needs a shared pipeline and a clear next step.",
+    "price": "$14 / seat / month",
+    "basis": "Lite · annual billing",
+    "usd": 14,
+    "limit": "Full email sync and automated sequences are listed on Growth at $39 per seat per month, billed annually.",
+    "claims": [
+      [
+        "yes",
+        "Lite: lead, deal and contact tracking"
+      ],
+      [
+        "other",
+        "Growth: full email sync"
+      ],
+      [
+        "other",
+        "Growth: automated nurturing sequences"
+      ],
+      [
+        "unknown",
+        "Native two-way SMS not verified in this plan comparison"
+      ],
+      [
+        "unknown",
+        "No permanent free plan found on the pricing page; trial listed"
+      ]
+    ],
+    "url": "https://www.pipedrive.com/en/pricing",
+    "test": "Create one fictional deal, assign its next activity, then hand it to a second rep. If the handoff needs an automated email sequence, evaluate Growth separately.",
+    "reason": "Pick Lite if everyone needs to see the next action but no one needs automatic sequences. Compare full seat counts before paying for Growth.",
+    "risk": "The tier change for synced email and automated nurturing can cost more than adding an extra seat. Check whether paid add-ons are needed.",
+    "driver": "Number of paid seats and the tier each tested workflow requires."
+  },
+  {
+    "id": "highlevel",
+    "name": "HighLevel",
+    "mark": "HL",
+    "tag": "SMS & workflows",
+    "group": "automation",
+    "pitch": "For a service business or agency that needs two-way messaging alongside CRM and workflow automation.",
+    "price": "$97 / account / month",
+    "basis": "Starter · monthly billing",
+    "usd": 97,
+    "limit": "Starter lists three sub-accounts. Email, SMS and some add-ons can incur separate charges.",
+    "claims": [
+      [
+        "yes",
+        "Starter: contacts and opportunities"
+      ],
+      [
+        "unknown",
+        "Full native inbox sync, distinct from two-way email, not verified here"
+      ],
+      [
+        "yes",
+        "Starter: Workflow Builder; check channel usage charges"
+      ],
+      [
+        "conditional",
+        "Starter: two-way SMS; usage, phone setup and applicable registration are separate"
+      ],
+      [
+        "unknown",
+        "No permanent free plan found; trial listed"
+      ]
+    ],
+    "url": "https://www.gohighlevel.com/pricing",
+    "test": "With an authorized test sender, write down who owns the lead after it texts back. Confirm which charges would apply and test whether your chosen workflow stops a queued message.",
+    "reason": "Shortlist Starter if two-way SMS and workflows would genuinely replace separate tools. Its flat base price is useful only if your staff and sub-account needs fit.",
+    "risk": "A sub-account or messaging requirement can change the bill. Do not price this from the subscription alone.",
+    "driver": "Account tier, number of sub-accounts and separately billed messages or add-ons."
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot CRM",
+    "mark": "HS",
+    "tag": "Free starter CRM",
+    "group": "free",
+    "pitch": "For a founder or pair who need a free system for contacts, deals and tasks.",
+    "price": "$0",
+    "basis": "Free CRM · up to 2 users",
+    "usd": 0,
+    "limit": "The vendor lists up to 1,000 contacts. Check the paid edition for a third user or deeper automation.",
+    "claims": [
+      [
+        "yes",
+        "Free: contact, deal and task management"
+      ],
+      [
+        "unknown",
+        "Full email sync not confirmed from the free overview used"
+      ],
+      [
+        "unknown",
+        "Automated sales sequences not established on Free here"
+      ],
+      [
+        "unknown",
+        "Native two-way SMS on Free not verified"
+      ],
+      [
+        "yes",
+        "Free: up to two users and 1,000 contacts"
+      ]
+    ],
+    "url": "https://www.hubspot.com/products/crm",
+    "test": "Add one fictional lead, a deal and a task. Give a second person the next task. Price the upgrade path before adding a third user or importing a larger list.",
+    "reason": "Consider Free if two people and basic contact/deal tasks are enough. Avoid an implementation around a free limit that the team already exceeds.",
+    "risk": "A team with three staff logins is outside this free fit. Buying more advanced functionality can involve a different edition or product.",
+    "driver": "Free-seat and contact limits, then edition choices if the team grows."
+  },
+  {
+    "id": "zoho-crm",
+    "name": "Zoho CRM",
+    "mark": "ZC",
+    "tag": "Small-team runway",
+    "group": "free",
+    "pitch": "For a team of up to three people that wants to try a no-cost CRM before pricing paid forecasting.",
+    "price": "$14 / seat / month",
+    "basis": "Standard · annual; $0 Free also listed",
+    "usd": 14,
+    "limit": "Free edition is listed for three users. Standard changes the price to a per-seat commitment.",
+    "claims": [
+      [
+        "yes",
+        "Free and Standard: leads and deals"
+      ],
+      [
+        "conditional",
+        "Check mailbox integration and edition limits before relying on sync"
+      ],
+      [
+        "other",
+        "Standard: workflow rules; limits apply, not identical to sales sequences"
+      ],
+      [
+        "unknown",
+        "Native two-way SMS not verified in the selected edition comparison"
+      ],
+      [
+        "yes",
+        "Free: up to three users"
+      ]
+    ],
+    "url": "https://www.zoho.com/crm/comparison.html",
+    "alt": "https://www.zoho.com/crm/zohocrm-pricing-standard.html",
+    "test": "Start with one lead, convert it and check who can see the deal. If forecasting is required, recreate a representative sales period on a plan that lists it before upgrading.",
+    "reason": "Compare Free if a third user matters more than advanced automation. Standard is the documented next tier to check for sales forecasting.",
+    "risk": "A workflow rule is not automatically the same as a multistep sales sequence. Check the actual trigger, frequency and action limits.",
+    "driver": "Free slots, annual Standard seats and whether advanced features demand a higher plan."
+  }
+]

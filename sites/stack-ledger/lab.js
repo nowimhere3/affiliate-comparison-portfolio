@@ -87,3 +87,72 @@ if(q('toolSearch')){
  for(const el of document.querySelectorAll('[data-enhance]')) el.hidden=false;
 }
 
+
+function matchCrm(job,query,priority,text){
+ return (!priority||job===priority)&&normalize(query).split(/\s+/).every(word=>normalize(text).includes(word));
+}
+if(q('crmQuery')){
+ const exact=[...document.querySelectorAll('.shortlist [data-crm-card]')];
+ const status=q('crmCount'),empty=q('crmEmpty');
+ const container=exact[0].parentNode;
+ const alternate={pipeline:'crm deal pipeline tracking',automation:'crm SMS email text automation workflow',free:'crm free contacts tasks'};
+ const update=()=>{
+  let visible=0;
+  const mode=q('crmSort').value, query=q('crmQuery').value, focus=document.activeElement;
+  const ranked=exact.slice().sort((a,b)=>{
+   if(mode==='basis') return +a.dataset.cost-+b.dataset.cost||a.dataset.title.localeCompare(b.dataset.title);
+   if(mode==='name') return a.dataset.title.localeCompare(b.dataset.title);
+   return 0;
+  });
+  for(const card of ranked){
+   card.hidden=!matchCrm(card.dataset.group,query,q('crmFit').value,card.textContent+' '+alternate[card.dataset.group]);
+   if(!card.hidden) visible++;
+  }
+  if(ranked.some((x,i)=>container.children[i]!==x)){
+   for(const card of ranked) container.append(card);
+   if(focus&&container.contains(focus)&&!focus.closest('[data-crm-card]').hidden) focus.focus();
+  }
+  status.textContent=visible+' of '+exact.length+' CRM picks';
+  empty.hidden=visible!==0;
+ };
+ q('crmQuery').addEventListener('input',update);
+ q('crmSort').addEventListener('change',update);
+ q('crmFit').addEventListener('change',update);
+ for(const node of document.querySelectorAll('[data-crm-enhance]')) node.hidden=false;
+ update();
+}
+const CRM_IDS=['pipedrive','highlevel','hubspot','zoho-crm'];
+function parseCrmPicks(value){
+ return [...new Set((value||'').split(',').filter(id=>CRM_IDS.includes(id)))];
+}
+if(q('crmCompareGo')){
+ const toggles=[...document.querySelectorAll('[data-crm-pick]')];
+ const destination=q('crmCompareGo').getAttribute('href');
+ if(destination.startsWith('#')) q('crmCompareGo').onclick=()=>showCrmMatrix(selection());
+ const clear=q('crmClear');
+ const selection=()=>toggles.filter(el=>el.checked).map(el=>el.dataset.crmPick);
+ const refresh=()=>{
+  const selected=selection();
+  q('crmSelected').textContent=selected.length+' of 4 CRM picks selected. Filters keep your selection.';
+  q('crmCompareGo').textContent=selected.length>=2?'Compare selected tools':'Open full feature matrix';
+  q('crmCompareGo').href=selected.length>=2&&!destination.startsWith('#')?destination+'?tools='+selected.join(','):destination;
+  clear.hidden=selected.length===0;
+ };
+ for(const toggle of toggles) toggle.addEventListener('change',refresh);
+ clear.onclick=()=>{for(const t of toggles)t.checked=false;refresh();q('crmQuery').focus();};
+ refresh();
+}
+function showCrmMatrix(ids){
+ const scope=q('crmMatrixScope'), table=scope.nextElementSibling.querySelector('table');
+ const valid=ids.length>=2;
+ for(const row of table.rows){
+  [...row.cells].slice(1).forEach((cell,i)=>{cell.hidden=valid&&!ids.includes(CRM_IDS[i]);});
+ }
+ scope.hidden=!valid;
+ q('crmMatrixStatus').textContent=valid?'Showing '+ids.length+' selected tools.':'Showing all four tools.';
+}
+if(q('crmMatrixScope')){
+ const requested=parseCrmPicks(new URLSearchParams(location.search).get('tools'));
+ if(requested.length>=2)showCrmMatrix(requested);
+ q('crmMatrixAll').onclick=()=>{showCrmMatrix([]);q('crmMatrixScope').nextElementSibling.focus();};
+}
