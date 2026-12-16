@@ -1,0 +1,408 @@
+{
+  "checked": "2026-12-16",
+  "fields": [
+    [
+      "model",
+      "Buying model"
+    ],
+    [
+      "money",
+      "Price basis"
+    ],
+    [
+      "operator",
+      "Carrier disclosure"
+    ],
+    [
+      "access",
+      "Access & changes"
+    ],
+    [
+      "region",
+      "Canadian fit"
+    ],
+    [
+      "commitment",
+      "Commitment"
+    ]
+  ],
+  "categories": [
+    [
+      "charter",
+      "On-demand charter"
+    ],
+    [
+      "empty-leg",
+      "Empty legs"
+    ],
+    [
+      "jet-card",
+      "Jet cards"
+    ],
+    [
+      "fractional",
+      "Fractional access"
+    ]
+  ],
+  "providers": [
+    {
+      "slug": "chartright",
+      "name": "Chartright",
+      "mark": "CH",
+      "category": [
+        "charter",
+        "empty-leg"
+      ],
+      "fit": "Calgary charter baseline",
+      "intro": "Start with Chartright for a local charter quote, then compare it with a like-for-like offer that identifies its operating carrier.",
+      "why": "A Calgary location and advertised charter fleet make this a useful first call for a Calgary trip.",
+      "skip": "A local base doesn’t tell you where the assigned aircraft is, or whether it will cost extra to bring it in.",
+      "questions": [
+        "Is the proposed aircraft already in Calgary?",
+        "Are repositioning, overnight crew and taxes included?",
+        "What happens if the meeting runs late and the return time moves?"
+      ],
+      "sources": [
+        [
+          "Calgary charter and fleet",
+          "https://www.chartright.com/locations/calgary/"
+        ],
+        [
+          "Empty-leg listing",
+          "https://www.chartright.com/empty-legs/"
+        ]
+      ],
+      "cells": [
+        [
+          "published",
+          "On-demand charter and separate empty-leg inventory.",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "conditional",
+          "Request a trip quote; listed empty legs may show estimates.",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "unknown",
+          "Ask when you’ll receive carrier and aircraft details.",
+          [
+            0
+          ]
+        ],
+        [
+          "conditional",
+          "Available aircraft and recovery depend on your quote.",
+          [
+            0
+          ]
+        ],
+        [
+          "published",
+          "Advertises charter service in Calgary.",
+          [
+            0
+          ]
+        ],
+        [
+          "conditional",
+          "One-trip charter; other products have separate terms.",
+          [
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "victor",
+      "name": "Victor",
+      "mark": "VI",
+      "category": [
+        "charter",
+        "empty-leg"
+      ],
+      "fit": "Named-aircraft quotes",
+      "intro": "Check Victor when you need to identify the aircraft and carrier before comparing offers.",
+      "why": "Its published quote details include the operating company and tail number. That gives a travel manager something concrete to verify.",
+      "skip": "Confirm de-icing, onboard communications, ground transport and applicable card fees before treating the quote as a cost ceiling.",
+      "questions": [
+        "Can I review the carrier and tail number before I commit?",
+        "Which extras could be invoiced afterward and how are they calculated?",
+        "Does a replacement need my approval or change the price?"
+      ],
+      "sources": [
+        [
+          "Victor charter and empty-leg FAQ",
+          "https://www.flyvictor.com/en-gb/faq/chartering-flight/"
+        ]
+      ],
+      "cells": [
+        [
+          "published",
+          "On-demand quotes and a separate empty-leg service.",
+          [
+            0
+          ]
+        ],
+        [
+          "conditional",
+          "Quote; de-icing and certain other costs can be excluded.",
+          [
+            0
+          ]
+        ],
+        [
+          "published",
+          "Its FAQ says charter quotes name the operator and tail number.",
+          [
+            0
+          ]
+        ],
+        [
+          "conditional",
+          "Empty-leg timing can change or be cancelled on short notice.",
+          [
+            0
+          ]
+        ],
+        [
+          "unknown",
+          "Confirm your Canadian itinerary; no route validated here.",
+          [
+            0
+          ]
+        ],
+        [
+          "conditional",
+          "On-demand pricing; check the specific offer and terms.",
+          [
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "privjet",
+      "name": "PrivJet",
+      "mark": "PJ",
+      "category": [
+        "charter",
+        "empty-leg"
+      ],
+      "fit": "Flexible empty-leg shopper",
+      "intro": "Use PrivJet to compare a repositioning flight with a regular charter, especially if your dates can move and you have a backup.",
+      "why": "It publishes its standard service fee and explains the separate service-fee and operator payments for empty legs.",
+      "skip": "On the published empty-leg path, you pay the service fee before you receive the operator’s details. If your policy requires carrier approval first, verify an alternative.",
+      "questions": [
+        "Does the displayed total already include the service fee?",
+        "At what step will I receive the operating carrier’s name?",
+        "Which payment is refundable if the original itinerary changes?"
+      ],
+      "sources": [
+        [
+          "PrivJet empty-leg process",
+          "https://www.privjet.net/en/guides/how-to-book-an-empty-leg"
+        ],
+        [
+          "PrivJet fee FAQ",
+          "https://www.privjet.net/en/aircraft-operators/faq"
+        ],
+        [
+          "PrivJet marketplace",
+          "https://www.privjet.net/en"
+        ]
+      ],
+      "cells": [
+        [
+          "published",
+          "Marketplace for charter requests and empty legs.",
+          [
+            2
+          ]
+        ],
+        [
+          "published",
+          "Standard fee: 5% on charter requests, 10% on empty legs. Do not add it twice.",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "plan",
+          "Empty-leg process: carrier details released after service-fee payment.",
+          [
+            0
+          ]
+        ],
+        [
+          "conditional",
+          "Carrier must confirm; get cancellation terms for both payments.",
+          [
+            0
+          ]
+        ],
+        [
+          "unknown",
+          "Confirm the specific Canadian itinerary and carrier.",
+          [
+            2
+          ]
+        ],
+        [
+          "plan",
+          "Separate service-fee and carrier payments for empty legs.",
+          [
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "jettly",
+      "name": "Jettly",
+      "mark": "JE",
+      "category": [
+        "charter",
+        "jet-card"
+      ],
+      "fit": "Prepaid access to compare",
+      "intro": "Consider Jettly’s jet card when comparing a written repeat-flight offer with a series of one-off quotes.",
+      "why": "Its jet card agreement explains the flight-time billing basis and top-ups. Those mechanics matter more than the headline hourly rate.",
+      "skip": "Don’t apply jet card terms to ordinary charters or assume that a specific aircraft is guaranteed.",
+      "questions": [
+        "How does this offer count projected flight time?",
+        "Is my hourly rate available when I top up?",
+        "How do you handle peak departures, aircraft substitutions and unused balances?"
+      ],
+      "sources": [
+        [
+          "Jettly jet card agreement",
+          "https://website.jettly.com/jet-card-member-benefits-and-service-agreement"
+        ],
+        [
+          "Jettly brokerage terms",
+          "https://jettly.com/terms-of-use"
+        ]
+      ],
+      "cells": [
+        [
+          "published",
+          "Charter broker; jet card is a separate product.",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "plan",
+          "Jet card uses aircraft-class rates and estimated leg time.",
+          [
+            0
+          ]
+        ],
+        [
+          "unknown",
+          "Confirm when your carrier is named before paying.",
+          [
+            1
+          ]
+        ],
+        [
+          "plan",
+          "Jet card describes peak-period limits and comparable aircraft, not a specific-aircraft guarantee.",
+          [
+            0
+          ]
+        ],
+        [
+          "conditional",
+          "Global marketplace; confirm itinerary and Canadian card coverage.",
+          [
+            1
+          ]
+        ],
+        [
+          "plan",
+          "Review prepaid balance, top-up rates and refund terms.",
+          [
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "airsprint",
+      "name": "AirSprint",
+      "mark": "AS",
+      "category": [
+        "fractional"
+      ],
+      "fit": "Frequent Canada-based flying",
+      "intro": "Put AirSprint on the shortlist if you’re looking at fractional access and already know roughly how much you fly each year.",
+      "why": "AirSprint describes a Canadian fractional program with published annual-hours entry and buy or lease options.",
+      "skip": "Annual hours describe access, not the final all-in cost. A one-off charter quote isn’t directly comparable to an ownership or lease commitment.",
+      "questions": [
+        "What would my next year of flying cost under the agreement, item by item?",
+        "What might I pay for repositioning, minimum hours or another aircraft type?",
+        "How do I exit, transfer, renew or reconcile unused hours?"
+      ],
+      "sources": [
+        [
+          "AirSprint fractional ownership",
+          "https://www.airsprint.com/fractional-ownership"
+        ]
+      ],
+      "cells": [
+        [
+          "published",
+          "Fractional ownership or lease; scoped to this offering.",
+          [
+            0
+          ]
+        ],
+        [
+          "conditional",
+          "Request an agreement covering upfront and ongoing charges.",
+          [
+            0
+          ]
+        ],
+        [
+          "unknown",
+          "Confirm legal carrier and flight details in your proposal.",
+          [
+            0
+          ]
+        ],
+        [
+          "plan",
+          "Advertises access subject to notice, area and plan terms.",
+          [
+            0
+          ]
+        ],
+        [
+          "published",
+          "Canadian fractional program; check service area.",
+          [
+            0
+          ]
+        ],
+        [
+          "plan",
+          "Advertises shares starting at 25 annual hours.",
+          [
+            0
+          ]
+        ]
+      ]
+    }
+  ]
+}
