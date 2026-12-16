@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 550" role="img" aria-label="A silver cabin jet over layers of blue mountain ridges in the evening sun">
+<defs>
+<linearGradient id="sky" x2=".45" y2="1"><stop stop-color="#33596a"/><stop offset=".53" stop-color="#90b5bb"/><stop offset=".94" stop-color="#ffe3bc"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff8db"/><stop offset="1" stop-color="#f1bc83"/></linearGradient>
+<linearGradient id="silver" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".37" stop-color="#faf8ef"/><stop offset=".51" stop-color="#ccdce0"/><stop offset=".72" stop-color="#95aeb9"/><stop offset="1" stop-color="#395263"/></linearGradient>
+<linearGradient id="fin" x2=".2" y2="1"><stop stop-color="#284f62"/><stop offset="1" stop-color="#112e40"/></linearGradient>
+<pattern id="win" width="22" height="48" patternUnits="userSpaceOnUse"><rect x="2" width="10" height="13" rx="4" stroke="#708899" stroke-width="1.4" fill="#193647" y="6"/></pattern>
+</defs>
+<rect width="740" height="550" fill="url(#sky)"/>
+<circle cx="505" cy="220" r="138" fill="url(#sun)"/>
+<g fill="#fff4df" opacity=".34">
+<path d="M0 115L168 130 40 129 0 126ZM45 260L350 269 127 271 76 265 0 261ZM570 101L740 89V98ZM475 140L674 127 740 127 740 131ZM615 146L740 138V145ZM350 315L680 308 740 312 740 315Z"/>
+</g>
+<path d="M0 312L75 336 133 312 181 325 217 314 230 319 273 298 340 325 364 302 404 309 433 289 466 277 480 271 494 282 521 266 570 306 612 277 660 301 701 278 740 253V550H0Z" fill="#89a4a9"/>
+<path d="M374 312L466 277 480 271 494 282 521 266 570 306 530 289 533 297 508 283 490 288 479 278 458 289 451 290 440 301 432 295Z" fill="#f6e7cc"/>
+<path d="M0 310L56 320 99 300 111 302 139 277 186 299 213 287 229 298 254 295 342 364 390 347 417 328 433 337 490 306 544 328 571 318 611 304 678 258 704 276 740 268V550H0Z" fill="#597f8e"/>
+<path d="M35 347L98 300 111 302 139 277 186 299 213 287 229 298 254 295 307 337 270 318 251 309 242 316 217 303 214 313 184 306 141 289 147 317 116 306 97 315Z M554 333L615 302 679 258 705 276 740 268 740 275 703 286 686 277 691 294 665 279 650 300 631 304 610 321Z" fill="#f8e6c9"/>
+<path d="M0 369L107 325 135 342 187 320 211 336 234 337 295 374 326 366 377 391 406 371 425 368 435 359 466 356 491 338 518 346 561 340 586 346 611 333 624 335 650 309 683 320 740 290V550H0Z" fill="#406577"/>
+<path d="M0 330L48 360 122 370 176 399 310 426 436 418 508 390 562 388 615 370 656 368 740 327V550H0Z" fill="#25495d"/>
+<path d="M740 378L694 392 666 414 589 434 531 438 506 449 451 455 396 477 316 503 193 516 0 548V550H740Z" fill="#102f41"/>
+<path d="M0 374L89 410 157 421 210 439 233 460 300 473 411 512 492 550H0Z" fill="#132f3e"/>
+<path d="M0 420L67 432 123 464 167 466 222 494 259 512 325 528 432 550H0Z" fill="#0c2333"/>
+<g transform="translate(71 195) rotate(-8)">
+<path fill="#eee9d9" opacity=".65" d="M-150 44L152 51 156 56 -150 46ZM-150 68L211 66 213 68 -150 69Z"/>
+<path d="M325 59L202 -22 195 -45 201 -45 216 -28 396 57Z" fill="#cadce1"/>
+<path d="M216 -28L396 57 360 52Z" fill="#f8f9ec"/>
+<path d="M96 56L54 -30 76 -30 174 40 208 52Z" fill="url(#fin)"/>
+<path d="M60 -18L79 -18 153 37 116 20Z" fill="#eaa75f"/>
+<path d="M54 -15L14 -25 65 -26 134 -19 137 -16Z" fill="#fdfbea"/>
+<path d="M77 46 Q112 38 199 42L443 42 Q480 42 500 54 Q520 66 540 70 Q562 76 557 81 Q542 95 490 95L225 95 Q203 94 169 81L81 55Q65 49 77 46Z" fill="url(#silver)"/>
+<path d="M150 68Q290 81 541 80 Q518 90 443 92H229Q206 92 150 68Z" fill="#29495b"/>
+<path d="M155 68 Q339 83 501 80 Q384 89 213 82Z" fill="#f1b568"/>
+<path d="M478 52Q492 54 497 57L514 67 478 65 468 53Z M451 52H464L473 65 453 64Z" fill="#172e40"/>
+<path d="M244 54H412V68H244Z" fill="url(#win)"/>
+<rect x="421" y="51" width="20" height="33" rx="6" fill="none" stroke="#728a91" stroke-width="1"/>
+<path d="M418 79L260 167 231 167 314 80Z" fill="#233e4d"/>
+<path d="M418 78L264 158 233 160 328 77Z" fill="#dce7e8"/>
+<path d="M401 81L253 157 260 154 326 96Z" fill="#8fa9af"/>
+<path d="M232 160L211 138 218 138 265 158 260 166 231 166Z" fill="#1c3b4d"/>
+<path d="M175 44L206 73 225 73 223 49Z" fill="#818f97"/>
+<path d="M131 37L216 30Q237 29 236 51Q235 68 219 68L136 58 122 53 121 42Z" fill="url(#silver)"/>
+<ellipse cx="221" cy="49" rx="14" ry="19" fill="#f1e7d4"/><ellipse cx="223" cy="49" rx="11" ry="16" fill="#112f41"/><ellipse cx="221" cy="47" rx="6" ry="9" fill="#203e50"/>
+<path d="M140 55L64 46 39 48 73 54Z" fill="#c3d5d7"/>
+</g>
+</svg>
