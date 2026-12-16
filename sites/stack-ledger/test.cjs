@@ -32,3 +32,55 @@ assert.equal(parseCalcScenario('?c=abc&d=10&s=20',''),null);
 assert.equal(parseCalcScenario('?c=0&d=10&s=20',''),null);
 assert.equal(buildScenarioUrl('https://stackledger.invalid/index.html?c=1&d=1&s=1#top',10,11,20),'https://stackledger.invalid/index.html?c=10&d=11&s=20#calc');
 console.log('Calculator scenario URL serialization and invalid input rejection passed');
+
+const hlCtx={document:{getElementById:()=>null,querySelectorAll:()=>[]},URLSearchParams};
+vm.runInNewContext(fs.readFileSync('hl-calc.js','utf8'),hlCtx);
+const hlCalc=vm.runInContext('computeHighLevelCost',hlCtx);
+const hlPresets=vm.runInContext('HL_PRESETS',hlCtx);
+const hlParse=vm.runInContext('parseHlScenario',hlCtx);
+const hlBuildUrl=vm.runInContext('buildHlScenarioUrl',hlCtx);
+
+// Verify all 5 presets and exact tier boundaries
+const soloRes=hlCalc(hlPresets.solo);
+assert.equal(soloRes.tier.key,'starter');
+assert.equal(soloRes.baseMonthly,97);
+assert(Math.abs(soloRes.monthlyTotal-(97+1.15+500*0.00747+60*0.014125+5*0.675+2.10))<0.001);
+
+const localRes=hlCalc(hlPresets.local);
+assert.equal(localRes.tier.key,'starter');
+assert.equal(localRes.aiMonthly,50);
+
+const smallAg3=hlCalc(hlPresets['small-agency']);
+assert.equal(smallAg3.tier.key,'starter');
+assert.match(smallAg3.thresholdNote,/4th sub-account/);
+
+// 4th sub-account crosses into Unlimited ($297)
+const smallAg4=hlCalc({...hlPresets['small-agency'],subAccounts:4});
+assert.equal(smallAg4.tier.key,'unlimited');
+assert.equal(smallAg4.baseMonthly,297);
+
+// Dedicated IP forces Unlimited even with 1 sub-account
+const ipUpgrade=hlCalc({...hlPresets.solo,dedicatedIp:true});
+assert.equal(ipUpgrade.tier.key,'unlimited');
+assert.equal(ipUpgrade.ipMonthly,59);
+
+// SaaS Mode forces Agency Pro ($497)
+const saasRes=hlCalc(hlPresets['saas-agency']);
+assert.equal(saasRes.tier.key,'pro');
+assert.equal(saasRes.baseMonthly,497);
+assert.equal(saasRes.ipMonthly,59);
+
+// Annual billing uses exact annual base ($970, $2970, $4970)
+const annualStarter=hlCalc({...hlPresets.solo,billing:'annual'});
+assert.equal(annualStarter.baseAnnual,970);
+
+// URL serialization & invalid input rejection
+const encodedHl=hlBuildUrl('https://stackledger.invalid/highlevel-real-cost.html',hlPresets['small-agency']);
+const parsedHl=hlParse(encodedHl.split('?')[1].split('#')[0],'');
+assert.equal(parsedHl.subAccounts,3);
+assert.equal(parsedHl.a2p,'standard');
+assert.equal(hlParse('?sub=0&num=1&sms=500&min=60&em=5000',''),null);
+assert.equal(hlParse('?sub=99&num=1&sms=500&min=60&em=5000',''),null);
+assert.equal(hlParse('?sub=2&num=1&sms=500&min=60&em=5000&bill=weekly',''),null);
+assert.equal(hlParse('?sub=2&num=1&sms=500&min=60&em=5000&a2p=invalid',''),null);
+console.log('HighLevel cost calculator math, tier boundaries, presets, and URL validation passed');

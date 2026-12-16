@@ -6,6 +6,8 @@ assert not Path('dist/Stack-Ledger.html').exists()
 for trust_slug in ['about','method','disclosure','privacy','contact']:
  assert Path('dist',trust_slug+'.html').exists(), trust_slug
 assert Path('dist/embed-calculator.html').exists()
+assert Path('dist/highlevel-real-cost.html').exists()
+assert Path('dist/embed-highlevel-calculator.html').exists()
 for path in [Path('Stack-Ledger.html'), *Path('dist').glob('*.html')]:
  s=path.read_text(encoding='utf-8')
  assert s.count('<h1>')==1
@@ -13,7 +15,7 @@ for path in [Path('Stack-Ledger.html'), *Path('dist').glob('*.html')]:
  assert 'rel="canonical"' not in s
  assert 'href="/go/' not in s, f'unexpected /go/ link in preview {path}'
  assert not re.search(r'<a\b[^>]*\brel="[^"]*sponsored',s), f'unexpected sponsored link in preview {path}'
- if path.name != 'embed-calculator.html':
+ if not path.name.startswith('embed-'):
   json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',s).group(1))
  ids=re.findall(r' id="([^"]+)"',s); assert len(set(ids))==len(ids)
  for href in re.findall(r' href="([^"]+)"',s):
@@ -48,4 +50,5 @@ no_js('dist/review-pipedrive.html',['Who should shortlist it?','Where does the f
 for slug in ['dashthis-vs-agencyanalytics','highlevel-vs-pipedrive','systeme-io-vs-highlevel']:
     html=Path('dist',slug+'.html').read_text(encoding='utf-8')
     assert 'How we’re funded:' in html.split('<h2 class="question">',1)[0], slug
+no_js('dist/highlevel-real-cost.html',['Starter ($97)','Unlimited ($297)','Agency Pro ($497)','A2P 10DLC','When HighLevel is NOT the best choice','HighLevel 14-day trial evaluation checklist'],['review-highlevel.html','highlevel-vs-pipedrive.html','systeme-io-vs-highlevel.html'])
 print('Core comparison and review evidence present as HTML without JavaScript')

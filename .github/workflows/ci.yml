@@ -60,19 +60,28 @@ jobs:
           '
           python -c "
           from pathlib import Path
-          for site, standalone, embed in [('stack-ledger', 'Stack-Ledger.html', 'embed-calculator.html'), ('cabin-brief', 'Cabin_Brief.html', 'embed-worksheet.html')]:
+          for site, standalone, embeds in [
+              ('stack-ledger', 'Stack-Ledger.html', ['embed-calculator.html', 'embed-highlevel-calculator.html']),
+              ('cabin-brief', 'Cabin_Brief.html', ['embed-worksheet.html']),
+          ]:
               d = Path('sites', site, 'dist')
               assert not (d / standalone).exists(), site
               assert not Path('sites', site, standalone).exists(), site
-              assert (d / embed).exists(), site
-              assert 'noindex,nofollow' in (d / embed).read_text(encoding='utf-8'), embed
               sm = (d / 'sitemap.xml').read_text(encoding='utf-8')
-              assert standalone not in sm and embed not in sm, site
+              assert standalone not in sm, site
+              for embed in embeds:
+                  assert (d / embed).exists(), embed
+                  assert 'noindex,nofollow' in (d / embed).read_text(encoding='utf-8'), embed
+                  assert embed not in sm, embed
               assert 'about.html' in sm and 'disclosure.html' in sm, site
               assert 'Allow: /' in (d / 'robots.txt').read_text(encoding='utf-8'), site
+          assert 'highlevel-real-cost.html' in Path('sites/stack-ledger/dist/sitemap.xml').read_text(encoding='utf-8')
           sl_hl = Path('sites/stack-ledger/dist/review-highlevel.html').read_text(encoding='utf-8')
           assert 'fp_sid=review-highlevel__review-cta' in sl_hl
           assert 'rel=\"sponsored nofollow' in sl_hl
+          sl_hl_cost = Path('sites/stack-ledger/dist/highlevel-real-cost.html').read_text(encoding='utf-8')
+          assert 'fp_sid=highlevel-real-cost__hl-cost-cta' in sl_hl_cost
+          assert 'rel=\"sponsored nofollow' in sl_hl_cost
           sl_hs = Path('sites/stack-ledger/dist/review-hubspot.html').read_text(encoding='utf-8')
           assert '/go/hubspot?p=review-hubspot' in sl_hs
           cb_pj = Path('sites/cabin-brief/dist/review-privjet.html').read_text(encoding='utf-8')

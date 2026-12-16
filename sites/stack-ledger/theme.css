@@ -100,3 +100,18 @@ details{border-top:1px solid var(--line);margin-top:9px;padding:6px 0 2px;color:
 .embed-view{background:var(--canvas);padding:12px 0}.embed-wrap{width:min(760px,96%)}.embed-wrap #calc{margin-bottom:10px}.embed-foot{text-align:center}
 .trust-nav{display:flex;flex-wrap:wrap;gap:12px 18px;font-size:13px}.trust-nav a{color:var(--muted);text-decoration:none}.trust-nav a:hover{color:var(--lime)}
 @media(max-width:565px){.trust-nav{gap:10px 14px}}
+.hl-calc-box{border:1px solid var(--line);background:linear-gradient(150deg,#171d15,#101410 70%);border-radius:10px;padding:clamp(18px,3.5vw,36px);margin:24px 0}
+.hl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.hl-grid>div,.hl-selects>div{padding:12px 13px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.hl-grid label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hl-grid label b{float:none;flex:none}
+.hl-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.hl-selects select{width:100%;margin-top:8px;padding:9px 10px;min-height:42px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:14px;color:var(--ink);background:var(--panel)}
+.hl-toggles{display:grid;gap:8px;margin:14px 0 18px}
+.hl-toggles label{display:flex;align-items:center;gap:9px;font-weight:550;font-size:14px;cursor:pointer;color:var(--muted)}
+.hl-toggles input{width:18px;height:18px;accent-color:var(--lime);flex:none}
+.hl-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hl-threshold{font-weight:680;color:var(--lime);margin:14px 0 6px}
+.inline-ref{font-size:13px;font-weight:650;padding:2px 6px;margin-left:4px}
+@media(max-width:860px){.hl-grid,.hl-selects{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){.hl-grid,.hl-selects,.hl-results{grid-template-columns:1fr}}
+@media print{.hl-calc-box{background:white;color:black;border-color:#aaa}.hl-grid>div,.hl-selects>div{background:white;border-color:#aaa}.hl-threshold{color:black}.hl-grid input[type=range]{display:none}}
