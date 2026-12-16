@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.env
-.env.*
-dist/
-Stack-Ledger.html
-Cabin_Brief.html
-.private/
-out/
