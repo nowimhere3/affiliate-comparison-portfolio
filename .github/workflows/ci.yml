@@ -55,6 +55,10 @@ jobs:
         shell: bash
         run: python engine/test_intelligence.py -v
 
+      - name: Run publishing standard tests and quality gates on the built preview site
+        shell: bash
+        run: python engine/test_publishing_v2.py -v
+
       - name: Verify pre-authorization indexing guard and authorized production builds
         shell: bash
         run: |

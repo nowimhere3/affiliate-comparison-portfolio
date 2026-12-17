@@ -1,5 +1,5 @@
 # Founder Review Queue — Cabin Brief
-Generated: 2026-12-16T21:18:59Z | Model: affiliate
+Generated: 2026-12-17T03:41:38Z | Model: affiliate
 
 ## Requires Human Approval (Default: HOLD)
 - **[new_resource_brief] CB-INT-001:** [Problem aware] Empty-leg flight: what it means, real cost, and when it matters (score 13, hypothesis)
@@ -18,3 +18,4 @@ Generated: 2026-12-16T21:18:59Z | Model: affiliate
 - Opportunity deduplication & 9-factor prioritization: {'count': 6}
 - SEO/GEO/HTML static & link audit: {'pages_audited': 18}
 - Distribution queue & numerical consistency validation: {'assets_queued': 9}
+- Quality gates (blocking defects separated from advisories): {'blocking': 0, 'advisory': 8}

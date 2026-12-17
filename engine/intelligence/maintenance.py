@@ -6,6 +6,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from evidence import load_register, practice_tiers
+from quality_gates import run_quality_gates
+
 
 class _AuditParser(HTMLParser):
     def __init__(self) -> None:
@@ -45,27 +48,12 @@ class _AuditParser(HTMLParser):
 
 
 def audit_seo_geo_practices() -> dict:
-    """Return primary-source-grounded distinction between proven SEO/GEO practices and experiments."""
-    return {
-        "proven_practices": [
-            "Crawlable static HTML with core content and tables visible without JavaScript",
-            "Unique title, single H1, meta description, viewport, and clean canonical/noindex discipline",
-            "Explicit primary-source citations, checked dates, and non-fabricated structured data",
-            "Allow retrieval crawlers (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) separately from training crawlers",
-            "Clear affiliate disclosures placed before links alongside rel='sponsored nofollow'",
-        ],
-        "experimental_hypotheses": [
-            "Direct answer summary + comparison table near top of page (measure 8-week GSC CTR/AI citations)",
-            "Companion YouTube walkthrough videos feeding Google AI Overviews citations",
-            "Brave Search indexing checks for Claude web citation share",
-            "IndexNow push cadence on factual price updates",
-        ],
-        "rejected_hacks": [
-            "llms.txt as a ranking lever (ignored by Google; minimal crawler evidence)",
-            "Mass programmatic keyword-permutation pages (scaled content abuse risk)",
-            "Artificial fixed word-count chunking or fake review star ratings",
-        ],
-    }
+    """Return the evidence-classified practice tiers. The register is the single source of truth."""
+    reg = load_register()
+    tiers = practice_tiers(reg)
+    tiers["register_as_of"] = reg["as_of"]
+    tiers["note"] = "Class A proven, B promising, C experimental, D rejected. See docs/intelligence/research-evidence-register.md."
+    return tiers
 
 
 def run_maintenance_audit(
@@ -198,12 +186,15 @@ def run_maintenance_audit(
             "action": o["action_type"],
         }
         for o in opportunities
-        if o["action_type"] == "create_new_resource" and o.get("status") != "published"
+        if o["action_type"] == "create_new_resource" and o.get("status") not in ("published", "built")
     ]
+
+    gates = run_quality_gates(Path(site_dist), profile=profile, as_of_date=today.isoformat()) if (site_dist and Path(site_dist).exists()) else None
 
     return {
         "publication": profile["id"],
         "as_of_date": today.isoformat(),
+        "quality_gates": gates,
         "html_pages_audited": html_checked,
         "stale_claims": stale_claims,
         "weak_or_incomplete_answers": weak_or_incomplete,

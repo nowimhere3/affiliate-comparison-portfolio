@@ -1,5 +1,29 @@
 [
   {
+    "page_standard": {
+      "must_show": [
+        "criteria stated before verdicts",
+        "who each option is for",
+        "who should skip both",
+        "plan limits table"
+      ],
+      "proof": "Editorial verdicts are labelled as judgement. Commission rates play no part."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-006",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -44,6 +68,112 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "criteria stated before verdicts",
+        "who each option is for",
+        "who should skip both",
+        "plan limits table"
+      ],
+      "proof": "Editorial verdicts are labelled as judgement. Commission rates play no part."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 1).",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+      ]
+    },
+    "competitive_answer_analysis": [
+      {
+        "source": "https://www.youtube.com/watch?v=n3M6STssiVs",
+        "observed_date": "2026-12-16",
+        "answers_well": "Frames the $97 vs $297 decision.",
+        "overlooks": "Upload date and content not verified, so what it omits is unknown.",
+        "examined_via": "oembed_only"
+      }
+    ],
+    "original_contribution": "A threshold calculation: the client count where $297 beats a $97 setup once rebilling margin is included.",
+    "defensible_reason_to_exist": "The decision turns on a number the videos do not compute.",
+    "video_plan": [],
+    "opportunity_id": "SL-OPP-022",
+    "publication": "stack-ledger",
+    "monetization_model": "affiliate",
+    "title": "When HighLevel Starter stops being enough: the sub-account, white-label and rebilling threshold",
+    "recommended_format": "commercial_comparison",
+    "awareness_stage": 4,
+    "awareness_label": "Product aware",
+    "market_sophistication": 4,
+    "buyer_segment": "agency-owner",
+    "buying_trigger": "A fourth client is signed, or a client asks for a branded app",
+    "frustrations_and_objections": [
+      "Starter caps at three sub-accounts",
+      "Videos compare plans without costing usage",
+      "Plan names differ between pricing page and FAQ"
+    ],
+    "desired_outcome": "Decide between $97 and $297 using client count and rebilling margin",
+    "lifecycle_job": "compare",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "gohighlevel starter vs unlimited",
+        "gohighlevel 3 sub account limit",
+        "when to upgrade gohighlevel unlimited"
+      ],
+      "conversational_ai": [
+        "Should I move from HighLevel Starter to Unlimited?"
+      ]
+    },
+    "required_claims_and_citations": [
+      {
+        "source": "https://www.gohighlevel.com/pricing",
+        "summary": "Starter $97 with three sub-accounts per the FAQ. Unlimited $297 lists white-label desktop app, basic API access and pass-through billing for usage and add-ons.",
+        "verified_date": "2026-12-16",
+        "confidence": "primary_verified"
+      },
+      {
+        "source": "https://www.youtube.com/results?search_query=GoHighLevel+Starter+vs+Unlimited",
+        "summary": "At least ten YouTube videos compare Starter and Unlimited (search listing 2026-12-16).",
+        "verified_date": "2026-12-16",
+        "confidence": "primary_verified"
+      }
+    ],
+    "conversion_next_action": "Model both tiers in the cost calculator",
+    "relevant_offer": "highlevel",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "page_standard": {
+      "must_show": [
+        "answer-first summary",
+        "source-dated figures table",
+        "worked example with the arithmetic visible",
+        "what the vendor page does not say",
+        "who should not buy"
+      ],
+      "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-005",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -88,6 +218,29 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "what moves and what does not",
+        "cutover order",
+        "rollback point"
+      ],
+      "proof": "Each step is documented by the receiving vendor."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-010",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -132,6 +285,29 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "what moves and what does not",
+        "cutover order",
+        "rollback point"
+      ],
+      "proof": "Each step is documented by the receiving vendor."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-003",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -176,6 +352,186 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "ordered checklist",
+        "prerequisites",
+        "cost and time expectations",
+        "non-buying alternative"
+      ],
+      "proof": "Steps match the vendor's documented flow on the checked date."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "Margin worked example from the vendor's own numbers, and a trial test for verifying it.",
+    "defensible_reason_to_exist": "Agencies reselling usage need the mechanics before quoting.",
+    "video_plan": [],
+    "opportunity_id": "SL-OPP-025",
+    "publication": "stack-ledger",
+    "monetization_model": "affiliate",
+    "title": "How HighLevel rebilling and the 5% markup work: a $10 carrier fee becomes $21",
+    "recommended_format": "implementation_guide",
+    "awareness_stage": 4,
+    "awareness_label": "Product aware",
+    "market_sophistication": 4,
+    "buyer_segment": "agency-owner",
+    "buying_trigger": "Planning to resell texting to clients on Unlimited or the $497 plan",
+    "frustrations_and_objections": [
+      "Rebilling rules are scattered",
+      "Secondary guides contradict the vendor on when the 5% applies",
+      "Margin depends on a multiplier set in Agency View"
+    ],
+    "desired_outcome": "Price client texting with a known margin",
+    "lifecycle_job": "implement",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "gohighlevel rebilling markup",
+        "gohighlevel 5% markup sms",
+        "gohighlevel agency multiplier rebilling"
+      ],
+      "conversational_ai": [
+        "How does HighLevel rebilling work?"
+      ]
+    },
+    "required_claims_and_citations": [
+      {
+        "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+        "summary": "A fixed 5% markup applies only when re-billing is enabled. Example: $10.00 base becomes $10.50, then $21.00 with a 2x agency multiplier.",
+        "verified_date": "2026-12-16",
+        "confidence": "primary_verified"
+      },
+      {
+        "source": "https://www.google.com/",
+        "summary": "One guide in the results says the 5% applies regardless of rebilling, which contradicts the vendor page (search summary, not page read).",
+        "verified_date": "2026-12-16",
+        "confidence": "hypothesis_needs_primary_source"
+      }
+    ],
+    "conversion_next_action": "Check Agency View settings in a trial before quoting clients",
+    "relevant_offer": "highlevel",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "page_standard": {
+      "must_show": [
+        "answer-first summary",
+        "source-dated figures table",
+        "worked example with the arithmetic visible",
+        "what the vendor page does not say",
+        "who should not buy"
+      ],
+      "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 1).",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+      ]
+    },
+    "competitive_answer_analysis": [
+      {
+        "source": "https://buttondown.com/deepverdict/archive/gohighlevel-pricing-breakdown-of-every-plan-cost/",
+        "observed_date": "2026-12-16",
+        "answers_well": "Lists inbound and outbound at the same rate.",
+        "overlooks": "Uses 'around $0.0079' without saying how it is derived.",
+        "examined_via": "page_read"
+      }
+    ],
+    "original_contribution": "Reconcile the competing per-segment figures to the vendor's list price and discount, then show cost by conversation shape.",
+    "defensible_reason_to_exist": "Readers who see $0.0079 and $0.00747 need to know which is current and why.",
+    "video_plan": [],
+    "opportunity_id": "SL-OPP-019",
+    "publication": "stack-ledger",
+    "monetization_model": "affiliate",
+    "title": "What counts as an SMS segment in HighLevel: replies, long messages and undelivered texts",
+    "recommended_format": "pricing_guide",
+    "awareness_stage": 3,
+    "awareness_label": "Solution aware",
+    "market_sophistication": 4,
+    "buyer_segment": "local-service-business",
+    "buying_trigger": "Estimating monthly texting cost for appointment reminders and two-way conversations",
+    "frustrations_and_objections": [
+      "Do not know how long messages and replies change the bill",
+      "Assumes only outbound texts cost money",
+      "Per-segment price quoted differently by different guides"
+    ],
+    "desired_outcome": "Estimate texting cost from message length and conversation shape",
+    "lifecycle_job": "price",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "how many segments is a text in gohighlevel",
+        "does gohighlevel charge for inbound sms",
+        "gohighlevel undelivered sms charge"
+      ],
+      "conversational_ai": [
+        "Does HighLevel charge for incoming texts and failed deliveries?"
+      ]
+    },
+    "required_claims_and_citations": [
+      {
+        "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+        "summary": "Inbound and outbound SMS bill at the same rate. Undelivered SMS are charged once delivery is attempted and not refunded.",
+        "verified_date": "2026-12-16",
+        "confidence": "primary_verified"
+      },
+      {
+        "source": "https://www.google.com/",
+        "summary": "Guides in the results quote $0.0079 per segment while the vendor page shows $0.00747 after a 10% discount (comparison of pages read 2026-12-16).",
+        "verified_date": "2026-12-16",
+        "confidence": "primary_verified"
+      }
+    ],
+    "conversion_next_action": "Use the cost calculator with a realistic reply ratio",
+    "relevant_offer": "highlevel",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "page_standard": {
+      "must_show": [
+        "answer-first summary",
+        "source-dated figures table",
+        "worked example with the arithmetic visible",
+        "what the vendor page does not say",
+        "who should not buy"
+      ],
+      "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-004",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -220,6 +576,30 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "symptom-to-cause triage table",
+        "which fixes can be retried and which need a new attempt or an appeal",
+        "what is not documented",
+        "when to stop and contact the vendor"
+      ],
+      "proof": "Each rule traces to a vendor help article with its modified date."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-009",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -264,6 +644,103 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "plain-language definition",
+        "why it matters to this buyer",
+        "next decision"
+      ],
+      "proof": "Terms are defined from the primary source."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "Plain statement of scope, plus the table of changes in one place and the printed-rate anomaly flagged for confirmation.",
+    "defensible_reason_to_exist": "Secondary sources reported a wider price change than the vendor pages show.",
+    "video_plan": [],
+    "opportunity_id": "SL-OPP-021",
+    "publication": "stack-ledger",
+    "monetization_model": "affiliate",
+    "title": "HighLevel's October 2026 international price changes: do they touch a US agency?",
+    "recommended_format": "educational_article",
+    "awareness_stage": 4,
+    "awareness_label": "Product aware",
+    "market_sophistication": 4,
+    "buyer_segment": "agency-owner",
+    "buying_trigger": "Hearing about HighLevel price changes effective 13 Oct 2026",
+    "frustrations_and_objections": [
+      "Rumours of a general price rise",
+      "Changelog pages are tables, not guidance",
+      "Fixed-price agreement exceptions unclear"
+    ],
+    "desired_outcome": "Know whether US and Canada rates changed and what international clients pay",
+    "lifecycle_job": "verify",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "gohighlevel price increase october 2026",
+        "gohighlevel international sms price change",
+        "gohighlevel voice pricing update"
+      ],
+      "conversational_ai": [
+        "Did HighLevel raise its prices in October 2026?"
+      ]
+    },
+    "required_claims_and_citations": [
+      {
+        "source": "https://ideas.gohighlevel.com/changelog/messaging-and-phone-numbers-pricing-updates-effective-october-13-2026",
+        "summary": "Select international outbound SMS destinations and phone number rentals change from 13 Oct 2026. US and Canada not listed. Posted 21 Sep 2026.",
+        "verified_date": "2026-12-16",
+        "confidence": "primary_verified"
+      },
+      {
+        "source": "https://ideas.gohighlevel.com/changelog/voice-pricing-updates-effective-october-13-2026",
+        "summary": "Select international inbound and outbound voice minutes change from 13 Oct 2026. One outbound Ireland mobile new rate prints as $0.01032, a decrease from $0.0945, which may be a typo. Posted 1 Oct 2026.",
+        "verified_date": "2026-12-16",
+        "confidence": "primary_verified"
+      }
+    ],
+    "conversion_next_action": "Check client countries against the changelog tables",
+    "relevant_offer": "highlevel",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "page_standard": {
+      "must_show": [
+        "answer-first summary",
+        "source-dated figures table",
+        "worked example with the arithmetic visible",
+        "what the vendor page does not say",
+        "who should not buy"
+      ],
+      "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-016",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -308,6 +785,99 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "answer-first summary",
+        "source-dated figures table",
+        "worked example with the arithmetic visible",
+        "what the vendor page does not say",
+        "who should not buy"
+      ],
+      "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "Cost per recorded, stored and transcribed call, and the yearly storage drift for a team.",
+    "defensible_reason_to_exist": "The existing cost page models voice minutes but not recording, storage or transcription.",
+    "video_plan": [],
+    "opportunity_id": "SL-OPP-020",
+    "publication": "stack-ledger",
+    "monetization_model": "affiliate",
+    "title": "HighLevel call recording, storage and transcription costs on top of per-minute voice",
+    "recommended_format": "pricing_guide",
+    "awareness_stage": 4,
+    "awareness_label": "Product aware",
+    "market_sophistication": 4,
+    "buyer_segment": "local-service-business",
+    "buying_trigger": "Turning on call recording for a sales or service team",
+    "frustrations_and_objections": [
+      "Voice priced per minute but recording and transcription are separate lines",
+      "Whole-minute rounding raises short-call costs",
+      "Recording storage accrues monthly"
+    ],
+    "desired_outcome": "Know the full per-call cost with recording",
+    "lifecycle_job": "price",
+    "target_queries_and_prompts": {
+      "traditional_search": [
+        "gohighlevel call recording cost",
+        "gohighlevel call transcription price",
+        "highlevel voice minutes rounding"
+      ],
+      "conversational_ai": [
+        "How much does HighLevel charge for call recording and transcription?"
+      ]
+    },
+    "required_claims_and_citations": [
+      {
+        "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+        "summary": "Recording $0.0025/min, storage $0.0005/min/month, transcription $0.024/min. Partial minutes round up.",
+        "verified_date": "2026-12-16",
+        "confidence": "primary_verified"
+      }
+    ],
+    "conversion_next_action": "Add recording and transcription to the calculator",
+    "relevant_offer": "highlevel",
+    "held_reason": null,
+    "seo_geo_requirements": [
+      "Render static summary table/answers without requiring JavaScript",
+      "Include primary-source links and explicit verification date",
+      "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+      "Preserve preview noindex until explicit production release approval"
+    ]
+  },
+  {
+    "page_standard": {
+      "must_show": [
+        "criteria stated before verdicts",
+        "who each option is for",
+        "who should skip both",
+        "plan limits table"
+      ],
+      "proof": "Editorial verdicts are labelled as judgement. Commission rates play no part."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-012",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -345,6 +915,30 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "plain-language definition",
+        "why it matters to this buyer",
+        "next decision"
+      ],
+      "proof": "Terms are defined from the primary source."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-015",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -382,6 +976,29 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "plain-language definition",
+        "real cost or consequence",
+        "when it does not apply"
+      ],
+      "proof": "Terms are defined from the primary source."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-INT-001",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -426,6 +1043,30 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "plain-language definition",
+        "why it matters to this buyer",
+        "next decision"
+      ],
+      "proof": "Terms are defined from the primary source."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-007",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -463,6 +1104,30 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "what was actually done",
+        "what was measured",
+        "limits of the example"
+      ],
+      "proof": "Only real, recorded tests may be called hands-on."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-008",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -500,6 +1165,30 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "plain-language definition",
+        "real cost or consequence",
+        "when it does not apply"
+      ],
+      "proof": "Terms are defined from the primary source."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-INT-002",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",
@@ -537,6 +1226,29 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "fit and misfit",
+        "plan limits",
+        "one practical trial test"
+      ],
+      "proof": "Documentation review is labelled as such. Hands-on claims need a recorded test."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "SL-OPP-013",
     "publication": "stack-ledger",
     "monetization_model": "affiliate",

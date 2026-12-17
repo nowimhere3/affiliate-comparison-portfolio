@@ -1,4 +1,4 @@
-# Distribution Intelligence Engine V1 — Agent Operating Workflows
+# Distribution Intelligence Engine — Agent Operating Workflows (V1 core, V2 publishing standard)
 
 This document defines the portable operating responsibilities, provider routing, scheduling boundaries, and human-approval controls for `engine/intelligence/`.
 
@@ -48,16 +48,14 @@ Routine deterministic operations **never require reasoning models**:
 
 ## 3. SEO, GEO, AEO & Agentic Search Guardrails
 
-`engine/intelligence/maintenance.py` separates **proven engineering/search requirements** from **experimental heuristics**:
+The single source of truth is `engine/intelligence/evidence_register.json`, rendered in `docs/intelligence/research-evidence-register.md`. `maintenance.audit_seo_geo_practices` reads it, so the lists below cannot drift from the evidence.
 
-- **Proven (`practice_status: "proven"`):**
-  - Crawlable static HTML with core answers accessible without JavaScript.
-  - Unique semantic `<title>`, `<meta name="description">`, single `<h1>`, logical heading hierarchy, and concise direct-answer summaries near the top.
-  - Valid internal links, canonical URLs, accurate XML sitemaps, `rel="sponsored nofollow"` + plain-language disclosure on affiliate links, and mobile viewport responsiveness.
-  - Primary-source citations and explicit `YYYY-MM-DD` verification dates on pricing/compliance claims.
-  - Preview `noindex,nofollow` safeguards on unapproved/local builds and non-indexed utility embeds (`embed-*.html`).
-- **Experimental / Unproven (`practice_status: "experimental"`):**
-  - Speculative AI-specific tricks, synthetic keyword density tuning, mass programmatic page permutations, or automated link exchanges. **Explicitly blocked** by profile publishing restrictions.
+- **Class A, established (mandatory):** static crawlable HTML, one H1 and clear headings, consistent visible and structured dates that move only on substantive change, disclosure before affiliate links with `rel="sponsored"`, semantic and labelled controls, primary-source citations with dates, an explanation of how the page was made, official YouTube embeds left unmodified.
+- **Class B, promising (adopt cheaply, measure):** answer-first blocks, exact figures with named sources, adjacent-question coverage, scheduled re-verification of volatile facts, IndexNow, the Bing AI Performance export, click-to-load video.
+- **Class C, experimental (label, do not claim):** WebMCP, structured data for citation lift, topical authority as a ranking lever, video as a citation lever, the Search Console `generativeAi` API scope.
+- **Class D, rejected:** `llms.txt` as a lever, date re-stamping and month-labelled copies, keyword-permutation pages, word-count or quota rules, invented GEO scores or volumes, downloading or re-hosting third-party video.
+
+Preview `noindex,nofollow` safeguards stay on for every unapproved build, and for utility embeds.
 
 ---
 
@@ -70,7 +68,7 @@ Run the full deterministic cycle safely anytime with interrupt/resume support:
 ```powershell
 python engine/intelligence/cli.py `
   --profile engine/intelligence/profiles/stack-ledger.json `
-  --seeds engine/intelligence/seeds/stack-ledger-seeds.json `
+  --seeds engine/intelligence/seeds/stack-ledger-seeds.json engine/intelligence/seeds/stack-ledger-live-2026-12-16.json `
   --site-dist sites/stack-ledger/dist
 ```
 
@@ -104,3 +102,26 @@ Schedules stay **inactive** by default. Only after founder approval should a rec
 | **C. Automatable with standing authorization** | Weekly deterministic intelligence + maintenance runs (`cli.py`) updating local `state/<site>/review_queue.md` and opening local draft notes. | **Documented; inactive pending approval** |
 | **D. Requires genuine human involvement** | Supplying publisher legal identity & contact info, applying to affiliate networks, completing HighLevel 2nd-customer live check, approving `/go/` activation, reviewing & publishing external outreach/videos, selecting production hosting, merging PRs. | **Flagged explicitly in `review_queue.md`** |
 | **E. Eliminated unnecessary chores** | Daily traffic-dashboard checking at zero traffic, manual keyword spreadsheets, arbitrary 90-day page deletion on new domains, manual cross-referencing of calculator video numbers. | **Removed by design** |
+
+---
+
+## 6. V2 Publishing Excellence: Instructions for Any Agent
+
+Read `docs/intelligence/publishing-standard.md` first. Then:
+
+1. **Discover from live evidence.** Read primary vendor pages, changelogs and help articles. Record every fact with its URL, the page's own modified date, and the date you read it. Search-result listings are context. They are not proof of a vendor fact. Never record search volume, difficulty, traffic or conversion rates. The engine rejects those keys.
+2. **Examine competing answers before choosing a page.** Fill `competitive_answers` (source, observed date, what it answers well, what it overlooks, how you examined it), `original_contribution` and `defensible_reason_to_exist`. If you cannot, hold the record.
+3. **Hold what you cannot verify.** Use `hold_pending_verification` and write the question that would resolve it. A page that guesses is a defect.
+4. **Evaluate video separately.** Record candidates in `video_plan` with only what you verified. Leave `published_date` null if you did not read it. Never infer sponsorship from tone.
+5. **Merge, do not overwrite.** Run `cli.py --seeds <old> <new> --site-dist <dist>`. The merge is idempotent by fingerprint.
+6. **Build through the existing site builder.** Generate figures from the same constants the calculator uses. Add a test that they match.
+7. **Run the gates.** Fix blocking defects. Decide advisories as an editor. Do not weaken a gate to pass a build. If a gate is wrong, change the rule and add a test that shows why.
+8. **Log experiments.** Add a row to `docs/intelligence/experiments-log.md` when you test something. Record failures and unreadable sources.
+9. **Stay inside the limits.** No spending, deployment, merge to main, outreach, account registration or affiliate tracking without explicit authorisation. Distribution queue items are drafts and are never sent.
+10. **Report plainly.** Separate source-checked facts, calculated figures, hands-on tests (none unless recorded) and strategy. Say what was not verified.
+
+To refresh the register after editing the JSON:
+
+```powershell
+python engine/intelligence/cli.py --profile engine/intelligence/profiles/stack-ledger.json --render-register docs/intelligence/research-evidence-register.md
+```

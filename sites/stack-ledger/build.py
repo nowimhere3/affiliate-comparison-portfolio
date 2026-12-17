@@ -11,6 +11,7 @@ if str(engine_dir) not in sys.path:
 
 import crm
 from highlevel_page import build_a2p_guide_content, build_highlevel_calculator_widget, build_highlevel_page_content
+from billing_pages import build_a2p_rejection_content, build_wallet_page_content
 from offers import load_offers, resolve_action
 from trust import build_trust_pages, render_robots_txt, trust_nav_links
 
@@ -25,7 +26,7 @@ allow_indexing=bool(base) and (('--allow-indexing' in sys.argv[1:]) or (os.envir
 offers_path=Path(os.environ['OFFERS_CONFIG']) if os.environ.get('OFFERS_CONFIG') else (repo_root/'.private'/'offers.json')
 active_offers=load_offers(offers_path,allow_test_hosts=(os.environ.get('ALLOW_TEST_HOSTS')=='1')) if offers_path.exists() else {}
 css=(here/'theme.css').read_text(encoding='utf-8')
-js=(here/'lab.js').read_text(encoding='utf-8')+'\n'+(here/'hl-calc.js').read_text(encoding='utf-8')
+js=(here/'lab.js').read_text(encoding='utf-8')+'\n'+(here/'hl-calc.js').read_text(encoding='utf-8')+'\n'+(here/'video-facade.js').read_text(encoding='utf-8')
 date='2026-12-16'
 p={'HighLevel':'https://www.gohighlevel.com/pricing','Pipedrive':'https://www.pipedrive.com/en/pricing','Systeme.io':'https://systeme.io/pricing','DashThis':'https://dashthis.com/pricing/','AgencyAnalytics':'https://agencyanalytics.com/pricing','Client definition':'https://help.agencyanalytics.com/en/articles/10344666-create-and-manage-clients','Search Atlas':'https://searchatlas.com/pricing/','Kinsta':'https://kinsta.com/pricing/'}
 offer_ids={'HighLevel':'highlevel','Pipedrive':'pipedrive','Systeme.io':'systeme-io','DashThis':'dashthis','AgencyAnalytics':'agencyanalytics','Search Atlas':'search-atlas','Kinsta':'kinsta'}
@@ -186,11 +187,17 @@ hl_single_body=hl_single_body.replace('<h1>','<h2>').replace('</h1>','</h2>')
 a2p_title,a2p_desc,a2p_body=build_a2p_guide_content(offers=active_offers,production=production,disclosure=disclosure,single=False)
 a2p_single_title,a2p_single_desc,a2p_single_body=build_a2p_guide_content(offers=active_offers,production=production,disclosure=disclosure,single=True)
 a2p_single_body=a2p_single_body.replace('<h1>','<h2>').replace('</h1>','</h2>')
+wallet_title,wallet_desc,wallet_body=build_wallet_page_content(offers=active_offers,production=production,disclosure=disclosure,single=False)
+wallet_single_body=build_wallet_page_content(offers=active_offers,production=production,disclosure=disclosure,single=True)[2].replace('<h1>','<h2>').replace('</h1>','</h2>')
+rej_title,rej_desc,rej_body=build_a2p_rejection_content(offers=active_offers,production=production,disclosure=disclosure,single=False)
+rej_single_body=build_a2p_rejection_content(offers=active_offers,production=production,disclosure=disclosure,single=True)[2].replace('<h1>','<h2>').replace('</h1>','</h2>')
 (out/'index.html').write_text(render('',title,desc,crm.homepage()+disclosure+crm.shortlist(False,True,active_offers,production)+directory+calc+roundup()+demo),encoding='utf-8')
 for slug,(t,d,b) in crm_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,b),encoding='utf-8')
 for i,(slug,t,d,*_) in enumerate(chapters): (out/(slug+'.html')).write_text(render(slug,t,d,article(i)+(calc if not i else '')+roundup()),encoding='utf-8')
 (out/'highlevel-real-cost.html').write_text(render('highlevel-real-cost',hl_title,hl_desc,hl_body),encoding='utf-8')
 (out/'a2p-10dlc-guide.html').write_text(render('a2p-10dlc-guide',a2p_title,a2p_desc,a2p_body),encoding='utf-8')
+(out/'highlevel-wallet-auto-recharge.html').write_text(render('highlevel-wallet-auto-recharge',wallet_title,wallet_desc,wallet_body),encoding='utf-8')
+(out/'highlevel-a2p-campaign-rejected.html').write_text(render('highlevel-a2p-campaign-rejected',rej_title,rej_desc,rej_body),encoding='utf-8')
 for slug,(t,d,b) in trust_pages.items(): (out/(slug+'.html')).write_text(render(slug,t,d,f'<article class="crm-page text">{b}</article>'),encoding='utf-8')
 embed_calc_body=calc.replace('<h2>','<h1>').replace('</h2>','</h1>').replace('<details class="share-embed">', '<details class="share-embed" hidden>')
 (out/'embed-calculator.html').write_text(render('embed-calculator','Reporting Cost Calculator','Model DashThis vs AgencyAnalytics costs by clients, dashboards, and sources.',embed_calc_body,embed=True),encoding='utf-8')
@@ -201,10 +208,10 @@ if base:
  (here/'Stack-Ledger.html').unlink(missing_ok=True)
 else:
  trust_inline='<section id="trust-pages"><div class="eyebrow">Trust &amp; transparency</div>'+''.join(f'<details id="trust-{s}"><summary>{escape(t)}</summary><div class="text">{b.replace("<h1>","<h3>").replace("</h1>","</h3>").replace("<h2>","<h4>").replace("</h2>","</h4>")}</div></details>' for s,(t,d,b) in trust_single.items())+'</section>'
- (here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True,True,active_offers,production)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+hl_single_body+a2p_single_body+''.join(b for t,d,b in crm.topics(disclosure,True,active_offers,production).values())+trust_inline,standalone=True),encoding='utf-8')
+ (here/'Stack-Ledger.html').write_text(render('',title,desc,crm.homepage(True)+disclosure+crm.shortlist(True,True,active_offers,production)+directory+calc+roundup(True)+demo.replace('href="highlevel-vs-pipedrive.html"','href="#highlevel-vs-pipedrive"')+''.join(article(i,True) for i in range(len(chapters)))+hl_single_body+a2p_single_body+wallet_single_body+rej_single_body+''.join(b for t,d,b in crm.topics(disclosure,True,active_offers,production).values())+trust_inline,standalone=True),encoding='utf-8')
 (out/'robots.txt').write_text(render_robots_txt(base,allow_indexing=allow_indexing),encoding='utf-8')
 if allow_indexing:
- sitemap_slugs=['']+[v[0]+'.html' for v in chapters]+['highlevel-real-cost.html','a2p-10dlc-guide.html']+[slug+'.html' for slug in crm_pages]+[slug+'.html' for slug in trust_pages]
+ sitemap_slugs=['']+[v[0]+'.html' for v in chapters]+['highlevel-real-cost.html','a2p-10dlc-guide.html','highlevel-wallet-auto-recharge.html','highlevel-a2p-campaign-rejected.html']+[slug+'.html' for slug in crm_pages]+[slug+'.html' for slug in trust_pages]
  (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+'/'+s+'</loc><lastmod>'+date+'</lastmod></url>' for s in sitemap_slugs)+'</urlset>',encoding='utf-8')
 else:
  (out/'sitemap.xml').unlink(missing_ok=True)
