@@ -53,3 +53,14 @@ python engine/intelligence/cli.py `
 3. **Static HTML Authoring (`Publishing Agent`):** Add/update the resource inside `sites/<site>/`, connect contextual L2 `resolve_action(...)` links and natural internal links from peer pages, add the slug to `<site>/build.py` `sitemap_slugs`, and update `<site>/check.py` + `profiles/<site>.json` `content_inventory`.
 4. **Verification Gate:** Run `python engine/test_monetization.py -v`, `python engine/test_intelligence.py -v`, site `check*.py`, `node test.cjs`, and `python engine/check_html.py`.
 5. **Review & Automated Publish (`Founder Approval`):** Open a PR on a clean branch; verify CI green on `ubuntu-latest` and `windows-latest`. Once merged to `main`, Cloudflare Workers Builds automatically rebuilds and publishes via `engine/release.py`.
+
+---
+
+## V2 addendum: live evidence rules
+
+- Prefer the vendor's help article or changelog, and record the article's own "modified" date next to your read date.
+- When two vendor pages disagree, show both and hold the claim. Do not pick one.
+- Treat a secondary report of a price change as a lead until the vendor's page confirms it. Record the lead as `is_observed: false`.
+- Automated page fetches may return only navigation text (this happened for YouTube watch pages) or HTTP 403/404. Record the failure in `docs/intelligence/experiments-log.md` and do not fill the gap from memory.
+- Examine competing answers by reading them, and record `examined_via` honestly.
+- The proof cycle for V2 is the batch `engine/intelligence/seeds/stack-ledger-live-2026-12-16.json`: 12 new records, two built pages and four held questions.

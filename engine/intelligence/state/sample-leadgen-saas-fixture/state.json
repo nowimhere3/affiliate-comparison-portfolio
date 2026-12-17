@@ -2,8 +2,8 @@
   "publication": "sample-leadgen-saas-fixture",
   "as_of_date": "2026-12-16",
   "merge_stats": {
-    "added": 5,
-    "merged": 0,
+    "added": 0,
+    "merged": 5,
     "total": 5
   },
   "opportunities": [
@@ -328,6 +328,31 @@
   ],
   "briefs": [
     {
+      "page_standard": {
+        "must_show": [
+          "ordered checklist",
+          "prerequisites",
+          "cost and time expectations",
+          "non-buying alternative"
+        ],
+        "proof": "Steps match the vendor's documented flow on the checked date."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "FIX-OPP-002",
       "publication": "sample-leadgen-saas-fixture",
       "monetization_model": "direct_lead",
@@ -365,6 +390,31 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "criteria stated before verdicts",
+          "who each option is for",
+          "who should skip both",
+          "plan limits table"
+        ],
+        "proof": "Editorial verdicts are labelled as judgement. Commission rates play no part."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "FIX-OPP-001",
       "publication": "sample-leadgen-saas-fixture",
       "monetization_model": "direct_lead",
@@ -402,6 +452,30 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "plain-language definition",
+          "real cost or consequence",
+          "when it does not apply"
+        ],
+        "proof": "Terms are defined from the primary source."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "FIX-INT-001",
       "publication": "sample-leadgen-saas-fixture",
       "monetization_model": "direct_lead",
@@ -439,6 +513,30 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "plain-language definition",
+          "real cost or consequence",
+          "when it does not apply"
+        ],
+        "proof": "Terms are defined from the primary source."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "FIX-INT-002",
       "publication": "sample-leadgen-saas-fixture",
       "monetization_model": "direct_lead",
@@ -476,6 +574,30 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "plain-language definition",
+          "real cost or consequence",
+          "when it does not apply"
+        ],
+        "proof": "Terms are defined from the primary source."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "FIX-INT-003",
       "publication": "sample-leadgen-saas-fixture",
       "monetization_model": "direct_lead",
@@ -516,6 +638,7 @@
   "maintenance": {
     "publication": "sample-leadgen-saas-fixture",
     "as_of_date": "2026-12-16",
+    "quality_gates": null,
     "html_pages_audited": 0,
     "stale_claims": [],
     "weak_or_incomplete_answers": [],
@@ -573,23 +696,41 @@
     "pruning_policy": "Do not auto-delete low-traffic pages on new domains; run Indexing & Distribution check at 180-270 days post-indexing.",
     "seo_geo_framework": {
       "proven_practices": [
-        "Crawlable static HTML with core content and tables visible without JavaScript",
-        "Unique title, single H1, meta description, viewport, and clean canonical/noindex discipline",
-        "Explicit primary-source citations, checked dates, and non-fabricated structured data",
-        "Allow retrieval crawlers (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) separately from training crawlers",
-        "Clear affiliate disclosures placed before links alongside rel='sponsored nofollow'"
+        "A-01: Ship the answer, tables and sources as crawlable static HTML that reads fully without JavaScript.",
+        "A-02: Show a visible 'Last verified' date, keep it equal to the structured dateModified, never use a future date, and move it only when the page's substance changed.",
+        "A-03: Disclose the commercial relationship before the first affiliate link and mark affiliate links rel=sponsored.",
+        "A-04: Publish only when the page adds something a reader cannot get from the vendor page or the top results. Test this before writing.",
+        "A-05: Explain how a page was produced: what was source-checked, what was calculated, and what was not hands-on tested.",
+        "A-06: Use clear headings, tables and short question-led sections, support claims with sources, and keep facts current.",
+        "A-07: Use semantic buttons and links, label form controls, keep layout stable, and avoid overlays that hide interactive elements.",
+        "A-09: Embed only through YouTube's official embed. Do not modify or overlay the player, and do not download or re-host third-party video."
+      ],
+      "promising_practices": [
+        "B-07: Do not load a video player until the reader asks for it. Use a link fallback that works without JavaScript.",
+        "B-01: Answer the adjacent sub-questions a buyer asks next on the same page, instead of only the head query.",
+        "B-02: Include exact figures with the source named beside them, and short attributed quotations where licensing allows.",
+        "B-03: Re-verify volatile facts such as prices on a schedule, and update the page when the fact changed.",
+        "B-04: Open with a direct answer and a small comparison or worked-example table.",
+        "B-05: Notify Bing through IndexNow when a page's substance genuinely changes.",
+        "B-06: Use Bing Webmaster Tools' AI Performance report as the citation signal, exported by hand."
       ],
       "experimental_hypotheses": [
-        "Direct answer summary + comparison table near top of page (measure 8-week GSC CTR/AI citations)",
-        "Companion YouTube walkthrough videos feeding Google AI Overviews citations",
-        "Brave Search indexing checks for Claude web citation share",
-        "IndexNow push cadence on factual price updates"
+        "C-01: Expose site actions to browser agents through WebMCP.",
+        "C-02: Add structured data beyond accurate Article or WebPage in the hope of AI citation lift.",
+        "C-03: Build topic clusters to raise site-level 'topical authority'.",
+        "C-04: Companion YouTube videos improve citation in AI answers.",
+        "C-05: Use the Search Console API generativeAi scope to measure AI-surface traffic."
       ],
       "rejected_hacks": [
-        "llms.txt as a ranking lever (ignored by Google; minimal crawler evidence)",
-        "Mass programmatic keyword-permutation pages (scaled content abuse risk)",
-        "Artificial fixed word-count chunking or fake review star ratings"
-      ]
+        "D-01: Add llms.txt as a ranking or citation lever.",
+        "D-02: Change the visible or structured date of a page that has not substantively changed, or publish recurring month-labelled copies of the same page.",
+        "D-03: Mass-produce keyword-permutation pages.",
+        "D-04: Set a minimum word count, a fixed section length or a publishing quota.",
+        "D-05: Invent GEO scores, citation probabilities, search volumes, keyword difficulty or ranking guarantees.",
+        "D-06: Download, re-host or transcribe third-party videos, or present a third-party demo as our own hands-on test."
+      ],
+      "register_as_of": "2026-12-16",
+      "note": "Class A proven, B promising, C experimental, D rejected. See docs/intelligence/research-evidence-register.md."
     }
   },
   "feedback": {
@@ -699,7 +840,7 @@
   ],
   "review_queue": {
     "publication": "sample-leadgen-saas-fixture",
-    "generated_at": "2026-12-16T21:18:59Z",
+    "generated_at": "2026-12-17T03:41:38Z",
     "human_approval_required": [
       {
         "class": "new_resource_brief",
@@ -783,6 +924,6 @@
       "maintain"
     ],
     "status": "done",
-    "updated_at": "2026-12-16T21:18:59Z"
+    "updated_at": "2026-12-17T03:41:38Z"
   }
 }

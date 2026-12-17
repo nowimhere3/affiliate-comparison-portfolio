@@ -174,6 +174,10 @@ def validate_opportunity(opp: dict, profile: dict) -> dict:
     if missing:
         raise OpportunityError(f"Opportunity {opp.get('id')!r} missing fields: {sorted(missing)}")
 
+    from standards import validate_extended_fields  # local import: standards depends on this module
+
+    validate_extended_fields(opp)
+
     stage = opp["awareness_stage"]
     if stage not in AWARENESS_LABELS:
         raise OpportunityError(f"{opp['id']}: awareness_stage must be 1..5")
@@ -230,6 +234,15 @@ def merge_opportunities(existing: list[dict], incoming: list[dict], profile: dic
                     if val not in existing_vals:
                         cur[q_field].append(val)
                         existing_vals.add(val)
+            for list_field, key in (("competitive_answers", "source"), ("video_plan", "video_id")):
+                known = {x.get(key) for x in cur.get(list_field, [])}
+                for x in v.get(list_field, []) or []:
+                    if x.get(key) not in known:
+                        cur.setdefault(list_field, []).append(x)
+                        known.add(x.get(key))
+            for text_field in ("original_contribution", "defensible_reason_to_exist"):
+                if v.get(text_field) and not cur.get(text_field):
+                    cur[text_field] = v[text_field]
             cur["evidence_status"] = classify_evidence_status(cur["evidence_items"])
             cur["priority"] = score_opportunity(cur, profile)
             merged += 1

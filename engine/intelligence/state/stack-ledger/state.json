@@ -3,10 +3,186 @@
   "as_of_date": "2026-12-16",
   "merge_stats": {
     "added": 0,
-    "merged": 18,
-    "total": 18
+    "merged": 30,
+    "total": 30
   },
   "opportunities": [
+    {
+      "id": "SL-OPP-018",
+      "publication": "stack-ledger",
+      "topic_key": "a2p-campaign-rejection-triage",
+      "source_mode": "buying_intent",
+      "title": "HighLevel A2P campaign rejected: what you can resubmit, what needs a new campaign",
+      "awareness_stage": 3,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "A campaign registration comes back rejected and texts to clients' customers are not delivering",
+      "frustrations": [
+        "Unclear which rejections can be fixed and resubmitted",
+        "Repeated attempts end in 'Maximum 3 tries exhausted'"
+      ],
+      "objections": [
+        "Paying monthly campaign fees while stuck",
+        "Tutorials may describe codes that changed in March 2026"
+      ],
+      "desired_outcome": "Identify the rejection family, know whether to edit, start a new campaign or appeal, and what the wait costs",
+      "lifecycle_job": "troubleshoot",
+      "relevant_offer": "highlevel",
+      "next_action": "Check the code against the triage table, fix every listed reason, then resubmit or appeal",
+      "action_type": "create_new_resource",
+      "recommended_format": "troubleshooting_resource",
+      "long_tail_queries": [
+        "gohighlevel a2p campaign rejected",
+        "highlevel a2p resubmit or new campaign",
+        "gohighlevel maximum 3 tries exhausted a2p",
+        "highlevel 10dlc campaign appeal",
+        "a2p rejection codes 30909 30924"
+      ],
+      "conversational_prompts": [
+        "My HighLevel A2P campaign was rejected. Can I resubmit it or do I need a new one?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/155000007572",
+          "date": "2026-12-16",
+          "summary": "Rejection families listed as resubmittable (opt-in, website, identity, use case, registration) and not eligible (SHAFT, disallowed, high risk). Appeal route given. Page modified 17 Nov 2026.",
+          "is_observed": true
+        },
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "date": "2026-12-16",
+          "summary": "Submitting starts the one-time registration and monthly campaign fee regardless of outcome. Resubmissions free from 1 Feb 2026, $15 fee removed.",
+          "is_observed": true
+        },
+        {
+          "kind": "video_titles",
+          "source": "https://www.youtube.com/results?search_query=GoHighLevel+A2P+10DLC+rejected",
+          "date": "2026-12-16",
+          "summary": "At least six YouTube tutorials on rejected HighLevel A2P campaigns exist, with titles that include 'fix', 'first time' and '100% approval strategy' (search listing 2026-12-16).",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 3,
+        "original_contribution": 3,
+        "distribution_potential": 3,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "built",
+      "discovery_cycle": "2026-12-16-live",
+      "target_slug": "highlevel-a2p-campaign-rejected.html",
+      "competitive_answers": [
+        {
+          "source": "https://help.justcall.io/en/articles/9805909-why-was-my-a2p-10dlc-campaign-registration-rejected",
+          "observed_date": "2026-12-16",
+          "answers_well": "Lists correctable and non-correctable families and stresses consistent description, samples, consent and website.",
+          "overlooks": "No fees, no new-campaign guidance, no appeal route, and no absolute date, so it cannot be placed before or after the March 2026 code change. It is also a different vendor's product.",
+          "examined_via": "page_read"
+        },
+        {
+          "source": "https://www.youtube.com/watch?v=INE7NKi1Dwk",
+          "observed_date": "2026-12-16",
+          "answers_well": "Promises a fix walkthrough.",
+          "overlooks": "Upload date and sponsorship could not be verified, so it cannot be judged against the March 2026 error-code change.",
+          "examined_via": "oembed_only"
+        }
+      ],
+      "original_contribution": "A triage table that maps each rejection family to resubmit, new campaign or appeal, the cost of waiting for a ten-brand agency computed from the published fees, and the places where HighLevel's own pages disagree.",
+      "defensible_reason_to_exist": "The vendor article is an unsorted code list. A buyer needs the decision, and the cost of delay, in one place.",
+      "video_plan": [
+        {
+          "video_id": "INE7NKi1Dwk",
+          "title": "Why A2P 10DLC Gets Rejected in GoHighLevel & How to Fix It.",
+          "channel": "Localnichemarketing",
+          "channel_url": "https://www.youtube.com/@Localnichemarketing",
+          "category": "independent_tutorial",
+          "published_date": null,
+          "embeddable": true,
+          "sponsorship": "unknown",
+          "creator_credibility": "unknown",
+          "version_match": "unknown",
+          "relevance": 2,
+          "educational_value": 1,
+          "verified_via": "youtube_oembed_200_on_2026-12-16;upload_date_and_description_unreadable",
+          "relevant_change_date": "2026-03-23"
+        },
+        {
+          "video_id": "Cn7jLKFPs7I",
+          "title": "Top 3 Reasons for A2P Failures",
+          "channel": "GHL Guru",
+          "channel_url": "https://www.youtube.com/@GHLGuru",
+          "category": "independent_tutorial",
+          "published_date": null,
+          "embeddable": true,
+          "sponsorship": "unknown",
+          "creator_credibility": "unknown",
+          "version_match": "unknown",
+          "relevance": 2,
+          "educational_value": 1,
+          "verified_via": "youtube_oembed_200_on_2026-12-16;upload_date_and_description_unreadable",
+          "relevant_change_date": "2026-03-23"
+        },
+        {
+          "video_id": "fuhyMO7ZKR4",
+          "title": "How to Get A2P 10DLC Approved the First Time (GoHighLevel)",
+          "channel": "Nuno Tavares | Automated Marketer",
+          "channel_url": "https://www.youtube.com/@AutomatedMarketer",
+          "category": "independent_tutorial",
+          "published_date": null,
+          "embeddable": true,
+          "sponsorship": "unknown",
+          "creator_credibility": "unknown",
+          "version_match": "unknown",
+          "relevance": 2,
+          "educational_value": 1,
+          "verified_via": "youtube_oembed_200_on_2026-12-16;upload_date_and_description_unreadable",
+          "relevant_change_date": "2026-03-23"
+        },
+        {
+          "video_id": "CfWDOMzZINk",
+          "title": "2026 A2P 10DLC: From REJECTED to ACCEPTED (Blue Bubble Pivot)",
+          "channel": "WhatSnap",
+          "channel_url": "https://www.youtube.com/@WhatSnap-AI",
+          "category": "independent_tutorial",
+          "published_date": null,
+          "embeddable": true,
+          "sponsorship": "unknown",
+          "creator_credibility": "unknown",
+          "version_match": "unknown",
+          "relevance": 1,
+          "educational_value": 1,
+          "verified_via": "youtube_oembed_200_on_2026-12-16;upload_date_and_description_unreadable",
+          "relevant_change_date": "2026-03-23"
+        }
+      ],
+      "fingerprint": "stack-ledger|a2p-campaign-rejection-triage|troubleshoot|agency-owner",
+      "awareness_label": "Solution aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 22,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 3,
+          "original_contribution": 3,
+          "distribution_potential": 3,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
     {
       "id": "SL-OPP-006",
       "publication": "stack-ledger",
@@ -69,6 +245,157 @@
           "competitor_gap": 3,
           "original_contribution": 3,
           "distribution_potential": 3,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-017",
+      "publication": "stack-ledger",
+      "topic_key": "hl-wallet-auto-recharge",
+      "source_mode": "buying_intent",
+      "title": "HighLevel Agency Wallet: how auto-recharge and Smart Adjustment bill you",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Pricing a first month of HighLevel and discovering usage is billed from a wallet that refills from the card",
+      "frustrations": [
+        "Subscription price hides a separate usage wallet",
+        "Unclear whether auto-recharge can be turned off"
+      ],
+      "objections": [
+        "Surprise card charges during the trial",
+        "Guides disagree on per-segment rates"
+      ],
+      "desired_outcome": "Know how the wallet charges the card, when Smart Adjustment raises the amount, and what to ask support before sending volume",
+      "lifecycle_job": "price",
+      "relevant_offer": "highlevel",
+      "next_action": "Run the usage in the HighLevel cost calculator, then ask support what happens when the card declines",
+      "action_type": "create_new_resource",
+      "recommended_format": "pricing_guide",
+      "long_tail_queries": [
+        "gohighlevel wallet auto recharge",
+        "can you turn off auto recharge gohighlevel",
+        "gohighlevel smart adjustment recharge",
+        "gohighlevel inbound sms cost",
+        "gohighlevel wallet failed payment"
+      ],
+      "conversational_prompts": [
+        "Can I turn off wallet auto-recharge in HighLevel and what is Smart Adjustment?",
+        "How much does a HighLevel agency really spend on usage beyond the $297 plan?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/155000005620-wallet-auto-recharge-and-smart-adjustment-settings",
+          "date": "2026-12-16",
+          "summary": "Auto recharge cannot be disabled. Smart Adjustment raises the level after more than three triggers in seven days. Page modified 12 Aug 2026.",
+          "is_observed": true
+        },
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "date": "2026-12-16",
+          "summary": "US/Canada SMS $0.00747 per segment both directions after a 10% discount on a $0.0083 list. Undelivered SMS not refunded. Voice billed in whole minutes. Page modified 12 Oct 2026.",
+          "is_observed": true
+        },
+        {
+          "kind": "serp_observation",
+          "source": "https://www.google.com/",
+          "date": "2026-12-16",
+          "summary": "Search results for wallet and hidden-cost queries were mostly rival-vendor blogs and affiliate guides, with the help pages also present (results listing, 2026-12-16).",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 3,
+        "original_contribution": 3,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "built",
+      "discovery_cycle": "2026-12-16-live",
+      "target_slug": "highlevel-wallet-auto-recharge.html",
+      "competitive_answers": [
+        {
+          "source": "https://saleoid.com/blog/gohighlevel-hidden-costs/",
+          "observed_date": "2026-12-16",
+          "answers_well": "States that wallet auto recharge cannot be disabled and gives a worked monthly total.",
+          "overlooks": "Does not state the three-in-seven-days Smart Adjustment rule, whether undelivered texts are refunded, or what happens when the card fails. Written by a rival CRM vendor (no affiliate disclosure found); published 9 Oct 2026.",
+          "examined_via": "page_read"
+        },
+        {
+          "source": "https://dev.to/robert_denim/gohighlevel-pricing-2026-complete-cost-breakdown-hidden-fees-4cdm",
+          "observed_date": "2026-12-16",
+          "answers_well": "Lists categories of usage cost.",
+          "overlooks": "Quotes ranges ($0.01 to $0.04 per message) with no arithmetic, never mentions auto-recharge rules, and cites an unsourced 15% price rise.",
+          "examined_via": "page_read"
+        },
+        {
+          "source": "https://buttondown.com/deepverdict/archive/gohighlevel-pricing-breakdown-of-every-plan-cost/",
+          "observed_date": "2026-12-16",
+          "answers_well": "Discloses its affiliate links and lists plan prices.",
+          "overlooks": "Implies the user controls the wallet minimum and recharge amount without saying auto-recharge cannot be disabled. Its first scenario does not sum to its stated total. Dated 11 Aug 2026.",
+          "examined_via": "page_read"
+        }
+      ],
+      "original_contribution": "A rule-by-rule table tying each wallet and usage rule to the vendor article and its modified date, plus what the articles do not say, and a worked month whose arithmetic is recomputed from the published rates.",
+      "defensible_reason_to_exist": "No guide we read states the Smart Adjustment trigger or the card-failure gap, and two of the three disagree with the vendor on the per-segment rate.",
+      "video_plan": [
+        {
+          "video_id": "E0mmdK44_yY",
+          "title": "Rebilling, Reselling, and Wallets Explained",
+          "channel": "HighLevel",
+          "channel_url": "https://www.youtube.com/@gohighlevel",
+          "category": "vendor_walkthrough",
+          "published_date": null,
+          "embeddable": true,
+          "sponsorship": "unknown",
+          "creator_credibility": "vendor_official",
+          "version_match": "unknown",
+          "relevance": 2,
+          "educational_value": 2,
+          "verified_via": "youtube_oembed_200_on_2026-12-16;upload_date_and_description_unreadable",
+          "caveat": "It is vendor-produced and we could not read its upload date, so check the screens against the current app."
+        },
+        {
+          "video_id": "VEWl5RWIcWA",
+          "title": "GoHighLevel Rebilling, Reselling, & Wallets Explained",
+          "channel": "GHL Wizard",
+          "channel_url": "https://www.youtube.com/@highlevelwizard",
+          "category": "independent_tutorial",
+          "published_date": null,
+          "embeddable": true,
+          "sponsorship": "unknown",
+          "creator_credibility": "unknown",
+          "version_match": "unknown",
+          "relevance": 2,
+          "educational_value": 1,
+          "verified_via": "youtube_oembed_200_on_2026-12-16;upload_date_and_description_unreadable"
+        }
+      ],
+      "fingerprint": "stack-ledger|hl-wallet-auto-recharge|price|agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 21,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 3,
+          "original_contribution": 3,
+          "distribution_potential": 2,
           "coverage_gap": 3,
           "offer_availability": 3,
           "effort_subtracted": 1
@@ -145,6 +472,98 @@
           "coverage_gap": 0,
           "offer_availability": 3,
           "effort_subtracted": 0
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-022",
+      "publication": "stack-ledger",
+      "topic_key": "hl-starter-vs-unlimited-threshold",
+      "source_mode": "buying_intent",
+      "title": "When HighLevel Starter stops being enough: the sub-account, white-label and rebilling threshold",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "A fourth client is signed, or a client asks for a branded app",
+      "frustrations": [
+        "Starter caps at three sub-accounts",
+        "Videos compare plans without costing usage"
+      ],
+      "objections": [
+        "Plan names differ between pricing page and FAQ"
+      ],
+      "desired_outcome": "Decide between $97 and $297 using client count and rebilling margin",
+      "lifecycle_job": "compare",
+      "relevant_offer": "highlevel",
+      "next_action": "Model both tiers in the cost calculator",
+      "action_type": "create_new_resource",
+      "recommended_format": "commercial_comparison",
+      "long_tail_queries": [
+        "gohighlevel starter vs unlimited",
+        "gohighlevel 3 sub account limit",
+        "when to upgrade gohighlevel unlimited"
+      ],
+      "conversational_prompts": [
+        "Should I move from HighLevel Starter to Unlimited?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.gohighlevel.com/pricing",
+          "date": "2026-12-16",
+          "summary": "Starter $97 with three sub-accounts per the FAQ. Unlimited $297 lists white-label desktop app, basic API access and pass-through billing for usage and add-ons.",
+          "is_observed": true
+        },
+        {
+          "kind": "video_titles",
+          "source": "https://www.youtube.com/results?search_query=GoHighLevel+Starter+vs+Unlimited",
+          "date": "2026-12-16",
+          "summary": "At least ten YouTube videos compare Starter and Unlimited (search listing 2026-12-16).",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 3,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 3,
+        "coverage_gap": 2,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "researched",
+      "discovery_cycle": "2026-12-16-live",
+      "competitive_answers": [
+        {
+          "source": "https://www.youtube.com/watch?v=n3M6STssiVs",
+          "observed_date": "2026-12-16",
+          "answers_well": "Frames the $97 vs $297 decision.",
+          "overlooks": "Upload date and content not verified, so what it omits is unknown.",
+          "examined_via": "oembed_only"
+        }
+      ],
+      "original_contribution": "A threshold calculation: the client count where $297 beats a $97 setup once rebilling margin is included.",
+      "defensible_reason_to_exist": "The decision turns on a number the videos do not compute.",
+      "fingerprint": "stack-ledger|hl-starter-vs-unlimited-threshold|compare|agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 20,
+        "factors": {
+          "demand_evidence": 3,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 3,
+          "coverage_gap": 2,
+          "offer_availability": 3,
+          "effort_subtracted": 1
         },
         "held_reason": null,
         "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
@@ -438,6 +857,181 @@
       "discovered_date": "2026-12-16"
     },
     {
+      "id": "SL-OPP-025",
+      "publication": "stack-ledger",
+      "topic_key": "hl-rebilling-markup-mechanics",
+      "source_mode": "buying_intent",
+      "title": "How HighLevel rebilling and the 5% markup work: a $10 carrier fee becomes $21",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Planning to resell texting to clients on Unlimited or the $497 plan",
+      "frustrations": [
+        "Rebilling rules are scattered",
+        "Secondary guides contradict the vendor on when the 5% applies"
+      ],
+      "objections": [
+        "Margin depends on a multiplier set in Agency View"
+      ],
+      "desired_outcome": "Price client texting with a known margin",
+      "lifecycle_job": "implement",
+      "relevant_offer": "highlevel",
+      "next_action": "Check Agency View settings in a trial before quoting clients",
+      "action_type": "create_new_resource",
+      "recommended_format": "implementation_guide",
+      "long_tail_queries": [
+        "gohighlevel rebilling markup",
+        "gohighlevel 5% markup sms",
+        "gohighlevel agency multiplier rebilling"
+      ],
+      "conversational_prompts": [
+        "How does HighLevel rebilling work?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "date": "2026-12-16",
+          "summary": "A fixed 5% markup applies only when re-billing is enabled. Example: $10.00 base becomes $10.50, then $21.00 with a 2x agency multiplier.",
+          "is_observed": true
+        },
+        {
+          "kind": "serp_observation",
+          "source": "https://www.google.com/",
+          "date": "2026-12-16",
+          "summary": "One guide in the results says the 5% applies regardless of rebilling, which contradicts the vendor page (search summary, not page read).",
+          "is_observed": false
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 2
+      },
+      "status": "researched",
+      "discovery_cycle": "2026-12-16-live",
+      "original_contribution": "Margin worked example from the vendor's own numbers, and a trial test for verifying it.",
+      "defensible_reason_to_exist": "Agencies reselling usage need the mechanics before quoting.",
+      "fingerprint": "stack-ledger|hl-rebilling-markup-mechanics|implement|agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "mixed",
+      "priority": {
+        "internal_priority_score": 18,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 2
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-019",
+      "publication": "stack-ledger",
+      "topic_key": "hl-sms-segments-and-inbound-billing",
+      "source_mode": "buying_intent",
+      "title": "What counts as an SMS segment in HighLevel: replies, long messages and undelivered texts",
+      "awareness_stage": 3,
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Estimating monthly texting cost for appointment reminders and two-way conversations",
+      "frustrations": [
+        "Do not know how long messages and replies change the bill",
+        "Assumes only outbound texts cost money"
+      ],
+      "objections": [
+        "Per-segment price quoted differently by different guides"
+      ],
+      "desired_outcome": "Estimate texting cost from message length and conversation shape",
+      "lifecycle_job": "price",
+      "relevant_offer": "highlevel",
+      "next_action": "Use the cost calculator with a realistic reply ratio",
+      "action_type": "create_new_resource",
+      "recommended_format": "pricing_guide",
+      "long_tail_queries": [
+        "how many segments is a text in gohighlevel",
+        "does gohighlevel charge for inbound sms",
+        "gohighlevel undelivered sms charge"
+      ],
+      "conversational_prompts": [
+        "Does HighLevel charge for incoming texts and failed deliveries?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "date": "2026-12-16",
+          "summary": "Inbound and outbound SMS bill at the same rate. Undelivered SMS are charged once delivery is attempted and not refunded.",
+          "is_observed": true
+        },
+        {
+          "kind": "serp_observation",
+          "source": "https://www.google.com/",
+          "date": "2026-12-16",
+          "summary": "Guides in the results quote $0.0079 per segment while the vendor page shows $0.00747 after a 10% discount (comparison of pages read 2026-12-16).",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 3,
+        "purchase_proximity": 2,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "researched",
+      "discovery_cycle": "2026-12-16-live",
+      "competitive_answers": [
+        {
+          "source": "https://buttondown.com/deepverdict/archive/gohighlevel-pricing-breakdown-of-every-plan-cost/",
+          "observed_date": "2026-12-16",
+          "answers_well": "Lists inbound and outbound at the same rate.",
+          "overlooks": "Uses 'around $0.0079' without saying how it is derived.",
+          "examined_via": "page_read"
+        }
+      ],
+      "original_contribution": "Reconcile the competing per-segment figures to the vendor's list price and discount, then show cost by conversation shape.",
+      "defensible_reason_to_exist": "Readers who see $0.0079 and $0.00747 need to know which is current and why.",
+      "fingerprint": "stack-ledger|hl-sms-segments-and-inbound-billing|price|local-service-business",
+      "awareness_label": "Solution aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 18,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 3,
+          "purchase_proximity": 2,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
       "id": "SL-OPP-001",
       "publication": "stack-ledger",
       "topic_key": "a2p-10dlc-highlevel",
@@ -655,6 +1249,239 @@
       "discovered_date": "2026-12-16"
     },
     {
+      "id": "SL-OPP-021",
+      "publication": "stack-ledger",
+      "topic_key": "hl-international-price-changes-oct-2026",
+      "source_mode": "buying_intent",
+      "title": "HighLevel's October 2026 international price changes: do they touch a US agency?",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Hearing about HighLevel price changes effective 13 Oct 2026",
+      "frustrations": [
+        "Rumours of a general price rise",
+        "Changelog pages are tables, not guidance"
+      ],
+      "objections": [
+        "Fixed-price agreement exceptions unclear"
+      ],
+      "desired_outcome": "Know whether US and Canada rates changed and what international clients pay",
+      "lifecycle_job": "verify",
+      "relevant_offer": "highlevel",
+      "next_action": "Check client countries against the changelog tables",
+      "action_type": "create_new_resource",
+      "recommended_format": "educational_article",
+      "long_tail_queries": [
+        "gohighlevel price increase october 2026",
+        "gohighlevel international sms price change",
+        "gohighlevel voice pricing update"
+      ],
+      "conversational_prompts": [
+        "Did HighLevel raise its prices in October 2026?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_changelog",
+          "source": "https://ideas.gohighlevel.com/changelog/messaging-and-phone-numbers-pricing-updates-effective-october-13-2026",
+          "date": "2026-12-16",
+          "summary": "Select international outbound SMS destinations and phone number rentals change from 13 Oct 2026. US and Canada not listed. Posted 21 Sep 2026.",
+          "is_observed": true
+        },
+        {
+          "kind": "vendor_changelog",
+          "source": "https://ideas.gohighlevel.com/changelog/voice-pricing-updates-effective-october-13-2026",
+          "date": "2026-12-16",
+          "summary": "Select international inbound and outbound voice minutes change from 13 Oct 2026. One outbound Ireland mobile new rate prints as $0.01032, a decrease from $0.0945, which may be a typo. Posted 1 Oct 2026.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 2,
+        "purchase_proximity": 2,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "researched",
+      "discovery_cycle": "2026-12-16-live",
+      "original_contribution": "Plain statement of scope, plus the table of changes in one place and the printed-rate anomaly flagged for confirmation.",
+      "defensible_reason_to_exist": "Secondary sources reported a wider price change than the vendor pages show.",
+      "fingerprint": "stack-ledger|hl-international-price-changes-oct-2026|verify|agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 17,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 2,
+          "purchase_proximity": 2,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-028",
+      "publication": "stack-ledger",
+      "topic_key": "lc-phone-vs-own-twilio",
+      "source_mode": "buying_intent",
+      "title": "HighLevel LC Phone or your own Twilio account: which costs less?",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Seeing that LC Phone pricing 'matches Twilio' and wondering about connecting Twilio directly",
+      "frustrations": [
+        "Unsure whether the markup or discount nets out",
+        "Twilio rates not yet read"
+      ],
+      "objections": [
+        "Different fee schedules for carrier and registration costs"
+      ],
+      "desired_outcome": "Compare per-segment cost and fee exposure",
+      "lifecycle_job": "compare",
+      "relevant_offer": "highlevel",
+      "next_action": "Read Twilio's current US SMS pricing before drafting",
+      "action_type": "hold_pending_verification",
+      "recommended_format": "commercial_comparison",
+      "long_tail_queries": [
+        "gohighlevel lc phone vs twilio",
+        "use own twilio gohighlevel cost"
+      ],
+      "conversational_prompts": [
+        "Is it cheaper to use my own Twilio account in HighLevel?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "date": "2026-12-16",
+          "summary": "HighLevel states LC Phone pricing matches Twilio rates, and applies a 10% discount to a $0.0083 US/Canada SMS list price.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 3,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 2,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 2
+      },
+      "status": "discovered",
+      "discovery_cycle": "2026-12-16-live",
+      "original_contribution": "To be decided after Twilio's own pricing and fee schedule are read.",
+      "defensible_reason_to_exist": "Hold. One side of the comparison is unread.",
+      "fingerprint": "stack-ledger|lc-phone-vs-own-twilio|compare|agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 17,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 3,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 2,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 2
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-026",
+      "publication": "stack-ledger",
+      "topic_key": "hl-wallet-failed-payment-behaviour",
+      "source_mode": "buying_intent",
+      "title": "What happens to HighLevel texting if the wallet card declines?",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Card expiry or a bank fraud block during a campaign",
+      "frustrations": [
+        "Neither HighLevel article says what happens",
+        "Fear of paused sending mid-campaign"
+      ],
+      "objections": [
+        "No documented grace period"
+      ],
+      "desired_outcome": "Know the failure mode before a live campaign",
+      "lifecycle_job": "verify",
+      "relevant_offer": "highlevel",
+      "next_action": "Ask support and record the answer",
+      "action_type": "hold_pending_verification",
+      "recommended_format": "faq_inline",
+      "long_tail_queries": [
+        "gohighlevel wallet card declined",
+        "gohighlevel wallet empty sms stop"
+      ],
+      "conversational_prompts": [
+        "What happens in HighLevel when auto recharge fails?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/155000005620-wallet-auto-recharge-and-smart-adjustment-settings",
+          "date": "2026-12-16",
+          "summary": "The article does not describe failed-payment behaviour (read 2026-12-16).",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 2,
+        "purchase_proximity": 2,
+        "competitor_gap": 3,
+        "original_contribution": 2,
+        "distribution_potential": 1,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "researched",
+      "discovery_cycle": "2026-12-16-live",
+      "original_contribution": "Record the documented gap, with the date, and update when support answers.",
+      "defensible_reason_to_exist": "Hold. Publishing a guess would be fabrication.",
+      "fingerprint": "stack-ledger|hl-wallet-failed-payment-behaviour|verify|agency-owner",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 16,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 2,
+          "purchase_proximity": 2,
+          "competitor_gap": 3,
+          "original_contribution": 2,
+          "distribution_potential": 1,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
       "id": "SL-OPP-016",
       "publication": "stack-ledger",
       "topic_key": "pipedrive-lite-vs-growth",
@@ -719,6 +1546,167 @@
           "distribution_potential": 2,
           "coverage_gap": 1,
           "offer_availability": 2,
+          "effort_subtracted": 1
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-023",
+      "publication": "stack-ledger",
+      "topic_key": "hl-497-plan-naming",
+      "source_mode": "buying_intent",
+      "title": "HighLevel's $497 plan is called Founder on one page and Pro on another",
+      "awareness_stage": 5,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Comparing the three plans before starting a trial",
+      "frustrations": [
+        "Inconsistent naming between pricing list and FAQ",
+        "Some Founder's Plan exclusive features appear in the December changelog"
+      ],
+      "objections": [
+        "Uncertainty whether features are exclusive to the top tier"
+      ],
+      "desired_outcome": "Know what the $497 tier is called and which features need it",
+      "lifecycle_job": "verify",
+      "relevant_offer": "highlevel",
+      "next_action": "Add a note beside the existing Agency Pro label",
+      "action_type": "refresh_outdated_info",
+      "recommended_format": "pricing_guide",
+      "long_tail_queries": [
+        "gohighlevel founder plan",
+        "gohighlevel agency pro vs founder",
+        "gohighlevel 497 plan"
+      ],
+      "conversational_prompts": [
+        "What is the HighLevel Founder plan?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://www.gohighlevel.com/pricing",
+          "date": "2026-12-16",
+          "summary": "The plan list calls the $497 tier Founder. The FAQ calls it Pro.",
+          "is_observed": true
+        },
+        {
+          "kind": "vendor_changelog",
+          "source": "https://ideas.gohighlevel.com/changelog",
+          "date": "2026-12-16",
+          "summary": "Two 16 Dec 2026 changelog entries are labelled 'Founder's Plan Exclusive'.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 2,
+        "commercial_relevance": 2,
+        "purchase_proximity": 3,
+        "competitor_gap": 1,
+        "original_contribution": 1,
+        "distribution_potential": 1,
+        "coverage_gap": 2,
+        "offer_availability": 3,
+        "effort": 0
+      },
+      "status": "built",
+      "discovery_cycle": "2026-12-16-live",
+      "target_slug": "highlevel-real-cost.html",
+      "original_contribution": "A visible note on the existing cost page that the tier has two names on HighLevel's own pages.",
+      "defensible_reason_to_exist": "A buyer searching either name should reach the same $497 answer.",
+      "fingerprint": "stack-ledger|hl-497-plan-naming|verify|agency-owner",
+      "awareness_label": "Most aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 15,
+        "factors": {
+          "demand_evidence": 2,
+          "commercial_relevance": 2,
+          "purchase_proximity": 3,
+          "competitor_gap": 1,
+          "original_contribution": 1,
+          "distribution_potential": 1,
+          "coverage_gap": 2,
+          "offer_availability": 3,
+          "effort_subtracted": 0
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-020",
+      "publication": "stack-ledger",
+      "topic_key": "hl-voice-recording-and-transcription-costs",
+      "source_mode": "buying_intent",
+      "title": "HighLevel call recording, storage and transcription costs on top of per-minute voice",
+      "awareness_stage": 4,
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Turning on call recording for a sales or service team",
+      "frustrations": [
+        "Voice priced per minute but recording and transcription are separate lines",
+        "Whole-minute rounding raises short-call costs"
+      ],
+      "objections": [
+        "Recording storage accrues monthly"
+      ],
+      "desired_outcome": "Know the full per-call cost with recording",
+      "lifecycle_job": "price",
+      "relevant_offer": "highlevel",
+      "next_action": "Add recording and transcription to the calculator",
+      "action_type": "add_original_evidence",
+      "recommended_format": "pricing_guide",
+      "long_tail_queries": [
+        "gohighlevel call recording cost",
+        "gohighlevel call transcription price",
+        "highlevel voice minutes rounding"
+      ],
+      "conversational_prompts": [
+        "How much does HighLevel charge for call recording and transcription?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "date": "2026-12-16",
+          "summary": "Recording $0.0025/min, storage $0.0005/min/month, transcription $0.024/min. Partial minutes round up.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 2,
+        "purchase_proximity": 3,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 1,
+        "coverage_gap": 2,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "researched",
+      "discovery_cycle": "2026-12-16-live",
+      "target_slug": "highlevel-real-cost.html",
+      "original_contribution": "Cost per recorded, stored and transcribed call, and the yearly storage drift for a team.",
+      "defensible_reason_to_exist": "The existing cost page models voice minutes but not recording, storage or transcription.",
+      "fingerprint": "stack-ledger|hl-voice-recording-and-transcription-costs|price|local-service-business",
+      "awareness_label": "Product aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 15,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 2,
+          "purchase_proximity": 3,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 1,
+          "coverage_gap": 2,
+          "offer_availability": 3,
           "effort_subtracted": 1
         },
         "held_reason": null,
@@ -989,6 +1977,81 @@
       "discovered_date": "2026-12-16"
     },
     {
+      "id": "SL-OPP-027",
+      "publication": "stack-ledger",
+      "topic_key": "hl-wordpress-hosting-site-migration",
+      "source_mode": "buying_intent",
+      "title": "Moving a client website onto HighLevel WordPress hosting: what it costs and what moves",
+      "awareness_stage": 3,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "A client's host raises prices and the agency considers consolidating",
+      "frustrations": [
+        "Migration steps and hosting costs not read",
+        "Changelog mentions a migrate tool only"
+      ],
+      "objections": [
+        "Hosting price per site unverified"
+      ],
+      "desired_outcome": "Know whether consolidating client sites is cheaper than separate hosting",
+      "lifecycle_job": "migrate",
+      "relevant_offer": "highlevel",
+      "next_action": "Read the WordPress hosting pricing page before drafting",
+      "action_type": "hold_pending_verification",
+      "recommended_format": "migration_checklist",
+      "long_tail_queries": [
+        "gohighlevel wordpress hosting migrate site",
+        "highlevel wordpress hosting price"
+      ],
+      "conversational_prompts": [
+        "Can I migrate a WordPress site to HighLevel hosting?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_changelog",
+          "source": "https://ideas.gohighlevel.com/changelog",
+          "date": "2026-12-16",
+          "summary": "A 15 Dec 2026 changelog entry, 'Migrate a Website from Another Host', sits under WordPress Hosting and Reselling. Pricing was not read.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 2,
+        "purchase_proximity": 2,
+        "competitor_gap": 2,
+        "original_contribution": 2,
+        "distribution_potential": 1,
+        "coverage_gap": 3,
+        "offer_availability": 3,
+        "effort": 2
+      },
+      "status": "discovered",
+      "discovery_cycle": "2026-12-16-live",
+      "original_contribution": "To be decided after the hosting pricing is read.",
+      "defensible_reason_to_exist": "Hold until a price and a documented migration flow are verified.",
+      "fingerprint": "stack-ledger|hl-wordpress-hosting-site-migration|migrate|agency-owner",
+      "awareness_label": "Solution aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 14,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 2,
+          "purchase_proximity": 2,
+          "competitor_gap": 2,
+          "original_contribution": 2,
+          "distribution_potential": 1,
+          "coverage_gap": 3,
+          "offer_availability": 3,
+          "effort_subtracted": 2
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
       "id": "SL-OPP-008",
       "publication": "stack-ledger",
       "topic_key": "agency-stack-margin-audit",
@@ -1045,6 +2108,88 @@
           "coverage_gap": 3,
           "offer_availability": 2,
           "effort_subtracted": 2
+        },
+        "held_reason": null,
+        "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
+      },
+      "discovered_date": "2026-12-16"
+    },
+    {
+      "id": "SL-OPP-024",
+      "publication": "stack-ledger",
+      "topic_key": "a2p-resubmission-fee-conflict",
+      "source_mode": "buying_intent",
+      "title": "HighLevel A2P resubmission fees: free, or 'it depends'?",
+      "awareness_stage": 3,
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Resubmitting a rejected campaign",
+      "frustrations": [
+        "Two HighLevel pages describe fees differently",
+        "Fear of repeat vetting charges"
+      ],
+      "objections": [
+        "No fee table for each rejection type"
+      ],
+      "desired_outcome": "Know whether resubmitting costs money",
+      "lifecycle_job": "verify",
+      "relevant_offer": "highlevel",
+      "next_action": "Ask support and record the answer with a date",
+      "action_type": "hold_pending_verification",
+      "recommended_format": "faq_inline",
+      "long_tail_queries": [
+        "highlevel a2p resubmission fee",
+        "gohighlevel a2p resubmit cost"
+      ],
+      "conversational_prompts": [
+        "Does HighLevel charge to resubmit an A2P campaign?"
+      ],
+      "evidence_items": [
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "date": "2026-12-16",
+          "summary": "From 1 Feb 2026 resubmissions are free and the $15 fee was removed.",
+          "is_observed": true
+        },
+        {
+          "kind": "vendor_doc",
+          "source": "https://help.gohighlevel.com/support/solutions/articles/155000007572",
+          "date": "2026-12-16",
+          "summary": "Fee handling 'can vary depending on the rejection type and current carrier requirements'.",
+          "is_observed": true
+        }
+      ],
+      "scoring_inputs": {
+        "demand_evidence": 1,
+        "commercial_relevance": 2,
+        "purchase_proximity": 2,
+        "competitor_gap": 2,
+        "original_contribution": 1,
+        "distribution_potential": 1,
+        "coverage_gap": 2,
+        "offer_availability": 3,
+        "effort": 1
+      },
+      "status": "researched",
+      "discovery_cycle": "2026-12-16-live",
+      "original_contribution": "Record both statements side by side and the question to put to support.",
+      "defensible_reason_to_exist": "Hold until support confirms. Two pages from one vendor disagree.",
+      "fingerprint": "stack-ledger|a2p-resubmission-fee-conflict|verify|agency-owner",
+      "awareness_label": "Solution aware",
+      "evidence_status": "observed",
+      "priority": {
+        "internal_priority_score": 13,
+        "factors": {
+          "demand_evidence": 1,
+          "commercial_relevance": 2,
+          "purchase_proximity": 2,
+          "competitor_gap": 2,
+          "original_contribution": 1,
+          "distribution_potential": 1,
+          "coverage_gap": 2,
+          "offer_availability": 3,
+          "effort_subtracted": 1
         },
         "held_reason": null,
         "disclaimer": "Internal priority heuristic only; not measured search volume, keyword difficulty, or traffic."
@@ -1260,6 +2405,30 @@
   ],
   "briefs": [
     {
+      "page_standard": {
+        "must_show": [
+          "criteria stated before verdicts",
+          "who each option is for",
+          "who should skip both",
+          "plan limits table"
+        ],
+        "proof": "Editorial verdicts are labelled as judgement. Commission rates play no part."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-006",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1304,6 +2473,112 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "criteria stated before verdicts",
+          "who each option is for",
+          "who should skip both",
+          "plan limits table"
+        ],
+        "proof": "Editorial verdicts are labelled as judgement. Commission rates play no part."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 1).",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+        ]
+      },
+      "competitive_answer_analysis": [
+        {
+          "source": "https://www.youtube.com/watch?v=n3M6STssiVs",
+          "observed_date": "2026-12-16",
+          "answers_well": "Frames the $97 vs $297 decision.",
+          "overlooks": "Upload date and content not verified, so what it omits is unknown.",
+          "examined_via": "oembed_only"
+        }
+      ],
+      "original_contribution": "A threshold calculation: the client count where $297 beats a $97 setup once rebilling margin is included.",
+      "defensible_reason_to_exist": "The decision turns on a number the videos do not compute.",
+      "video_plan": [],
+      "opportunity_id": "SL-OPP-022",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "When HighLevel Starter stops being enough: the sub-account, white-label and rebilling threshold",
+      "recommended_format": "commercial_comparison",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "A fourth client is signed, or a client asks for a branded app",
+      "frustrations_and_objections": [
+        "Starter caps at three sub-accounts",
+        "Videos compare plans without costing usage",
+        "Plan names differ between pricing page and FAQ"
+      ],
+      "desired_outcome": "Decide between $97 and $297 using client count and rebilling margin",
+      "lifecycle_job": "compare",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "gohighlevel starter vs unlimited",
+          "gohighlevel 3 sub account limit",
+          "when to upgrade gohighlevel unlimited"
+        ],
+        "conversational_ai": [
+          "Should I move from HighLevel Starter to Unlimited?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://www.gohighlevel.com/pricing",
+          "summary": "Starter $97 with three sub-accounts per the FAQ. Unlimited $297 lists white-label desktop app, basic API access and pass-through billing for usage and add-ons.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        },
+        {
+          "source": "https://www.youtube.com/results?search_query=GoHighLevel+Starter+vs+Unlimited",
+          "summary": "At least ten YouTube videos compare Starter and Unlimited (search listing 2026-12-16).",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Model both tiers in the cost calculator",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "page_standard": {
+        "must_show": [
+          "answer-first summary",
+          "source-dated figures table",
+          "worked example with the arithmetic visible",
+          "what the vendor page does not say",
+          "who should not buy"
+        ],
+        "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-005",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1348,6 +2623,29 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "what moves and what does not",
+          "cutover order",
+          "rollback point"
+        ],
+        "proof": "Each step is documented by the receiving vendor."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-010",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1392,6 +2690,29 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "what moves and what does not",
+          "cutover order",
+          "rollback point"
+        ],
+        "proof": "Each step is documented by the receiving vendor."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-003",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1436,6 +2757,186 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "ordered checklist",
+          "prerequisites",
+          "cost and time expectations",
+          "non-buying alternative"
+        ],
+        "proof": "Steps match the vendor's documented flow on the checked date."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "Margin worked example from the vendor's own numbers, and a trial test for verifying it.",
+      "defensible_reason_to_exist": "Agencies reselling usage need the mechanics before quoting.",
+      "video_plan": [],
+      "opportunity_id": "SL-OPP-025",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "How HighLevel rebilling and the 5% markup work: a $10 carrier fee becomes $21",
+      "recommended_format": "implementation_guide",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Planning to resell texting to clients on Unlimited or the $497 plan",
+      "frustrations_and_objections": [
+        "Rebilling rules are scattered",
+        "Secondary guides contradict the vendor on when the 5% applies",
+        "Margin depends on a multiplier set in Agency View"
+      ],
+      "desired_outcome": "Price client texting with a known margin",
+      "lifecycle_job": "implement",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "gohighlevel rebilling markup",
+          "gohighlevel 5% markup sms",
+          "gohighlevel agency multiplier rebilling"
+        ],
+        "conversational_ai": [
+          "How does HighLevel rebilling work?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "summary": "A fixed 5% markup applies only when re-billing is enabled. Example: $10.00 base becomes $10.50, then $21.00 with a 2x agency multiplier.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        },
+        {
+          "source": "https://www.google.com/",
+          "summary": "One guide in the results says the 5% applies regardless of rebilling, which contradicts the vendor page (search summary, not page read).",
+          "verified_date": "2026-12-16",
+          "confidence": "hypothesis_needs_primary_source"
+        }
+      ],
+      "conversion_next_action": "Check Agency View settings in a trial before quoting clients",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "page_standard": {
+        "must_show": [
+          "answer-first summary",
+          "source-dated figures table",
+          "worked example with the arithmetic visible",
+          "what the vendor page does not say",
+          "who should not buy"
+        ],
+        "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 1).",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+        ]
+      },
+      "competitive_answer_analysis": [
+        {
+          "source": "https://buttondown.com/deepverdict/archive/gohighlevel-pricing-breakdown-of-every-plan-cost/",
+          "observed_date": "2026-12-16",
+          "answers_well": "Lists inbound and outbound at the same rate.",
+          "overlooks": "Uses 'around $0.0079' without saying how it is derived.",
+          "examined_via": "page_read"
+        }
+      ],
+      "original_contribution": "Reconcile the competing per-segment figures to the vendor's list price and discount, then show cost by conversation shape.",
+      "defensible_reason_to_exist": "Readers who see $0.0079 and $0.00747 need to know which is current and why.",
+      "video_plan": [],
+      "opportunity_id": "SL-OPP-019",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "What counts as an SMS segment in HighLevel: replies, long messages and undelivered texts",
+      "recommended_format": "pricing_guide",
+      "awareness_stage": 3,
+      "awareness_label": "Solution aware",
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Estimating monthly texting cost for appointment reminders and two-way conversations",
+      "frustrations_and_objections": [
+        "Do not know how long messages and replies change the bill",
+        "Assumes only outbound texts cost money",
+        "Per-segment price quoted differently by different guides"
+      ],
+      "desired_outcome": "Estimate texting cost from message length and conversation shape",
+      "lifecycle_job": "price",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "how many segments is a text in gohighlevel",
+          "does gohighlevel charge for inbound sms",
+          "gohighlevel undelivered sms charge"
+        ],
+        "conversational_ai": [
+          "Does HighLevel charge for incoming texts and failed deliveries?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "summary": "Inbound and outbound SMS bill at the same rate. Undelivered SMS are charged once delivery is attempted and not refunded.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        },
+        {
+          "source": "https://www.google.com/",
+          "summary": "Guides in the results quote $0.0079 per segment while the vendor page shows $0.00747 after a 10% discount (comparison of pages read 2026-12-16).",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Use the cost calculator with a realistic reply ratio",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "page_standard": {
+        "must_show": [
+          "answer-first summary",
+          "source-dated figures table",
+          "worked example with the arithmetic visible",
+          "what the vendor page does not say",
+          "who should not buy"
+        ],
+        "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-004",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1480,6 +2981,30 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "symptom-to-cause triage table",
+          "which fixes can be retried and which need a new attempt or an appeal",
+          "what is not documented",
+          "when to stop and contact the vendor"
+        ],
+        "proof": "Each rule traces to a vendor help article with its modified date."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-009",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1524,6 +3049,103 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "plain-language definition",
+          "why it matters to this buyer",
+          "next decision"
+        ],
+        "proof": "Terms are defined from the primary source."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "Plain statement of scope, plus the table of changes in one place and the printed-rate anomaly flagged for confirmation.",
+      "defensible_reason_to_exist": "Secondary sources reported a wider price change than the vendor pages show.",
+      "video_plan": [],
+      "opportunity_id": "SL-OPP-021",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "HighLevel's October 2026 international price changes: do they touch a US agency?",
+      "recommended_format": "educational_article",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 4,
+      "buyer_segment": "agency-owner",
+      "buying_trigger": "Hearing about HighLevel price changes effective 13 Oct 2026",
+      "frustrations_and_objections": [
+        "Rumours of a general price rise",
+        "Changelog pages are tables, not guidance",
+        "Fixed-price agreement exceptions unclear"
+      ],
+      "desired_outcome": "Know whether US and Canada rates changed and what international clients pay",
+      "lifecycle_job": "verify",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "gohighlevel price increase october 2026",
+          "gohighlevel international sms price change",
+          "gohighlevel voice pricing update"
+        ],
+        "conversational_ai": [
+          "Did HighLevel raise its prices in October 2026?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://ideas.gohighlevel.com/changelog/messaging-and-phone-numbers-pricing-updates-effective-october-13-2026",
+          "summary": "Select international outbound SMS destinations and phone number rentals change from 13 Oct 2026. US and Canada not listed. Posted 21 Sep 2026.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        },
+        {
+          "source": "https://ideas.gohighlevel.com/changelog/voice-pricing-updates-effective-october-13-2026",
+          "summary": "Select international inbound and outbound voice minutes change from 13 Oct 2026. One outbound Ireland mobile new rate prints as $0.01032, a decrease from $0.0945, which may be a typo. Posted 1 Oct 2026.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Check client countries against the changelog tables",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "page_standard": {
+        "must_show": [
+          "answer-first summary",
+          "source-dated figures table",
+          "worked example with the arithmetic visible",
+          "what the vendor page does not say",
+          "who should not buy"
+        ],
+        "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-016",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1568,6 +3190,99 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "answer-first summary",
+          "source-dated figures table",
+          "worked example with the arithmetic visible",
+          "what the vendor page does not say",
+          "who should not buy"
+        ],
+        "proof": "Every price is source-checked. Every total is recomputed from the rates shown."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "Cost per recorded, stored and transcribed call, and the yearly storage drift for a team.",
+      "defensible_reason_to_exist": "The existing cost page models voice minutes but not recording, storage or transcription.",
+      "video_plan": [],
+      "opportunity_id": "SL-OPP-020",
+      "publication": "stack-ledger",
+      "monetization_model": "affiliate",
+      "title": "HighLevel call recording, storage and transcription costs on top of per-minute voice",
+      "recommended_format": "pricing_guide",
+      "awareness_stage": 4,
+      "awareness_label": "Product aware",
+      "market_sophistication": 4,
+      "buyer_segment": "local-service-business",
+      "buying_trigger": "Turning on call recording for a sales or service team",
+      "frustrations_and_objections": [
+        "Voice priced per minute but recording and transcription are separate lines",
+        "Whole-minute rounding raises short-call costs",
+        "Recording storage accrues monthly"
+      ],
+      "desired_outcome": "Know the full per-call cost with recording",
+      "lifecycle_job": "price",
+      "target_queries_and_prompts": {
+        "traditional_search": [
+          "gohighlevel call recording cost",
+          "gohighlevel call transcription price",
+          "highlevel voice minutes rounding"
+        ],
+        "conversational_ai": [
+          "How much does HighLevel charge for call recording and transcription?"
+        ]
+      },
+      "required_claims_and_citations": [
+        {
+          "source": "https://help.gohighlevel.com/support/solutions/articles/48001223556-lc-phone-pricing-structure",
+          "summary": "Recording $0.0025/min, storage $0.0005/min/month, transcription $0.024/min. Partial minutes round up.",
+          "verified_date": "2026-12-16",
+          "confidence": "primary_verified"
+        }
+      ],
+      "conversion_next_action": "Add recording and transcription to the calculator",
+      "relevant_offer": "highlevel",
+      "held_reason": null,
+      "seo_geo_requirements": [
+        "Render static summary table/answers without requiring JavaScript",
+        "Include primary-source links and explicit verification date",
+        "Link to hub, adjacent lifecycle decision, and non-buying alternative",
+        "Preserve preview noindex until explicit production release approval"
+      ]
+    },
+    {
+      "page_standard": {
+        "must_show": [
+          "criteria stated before verdicts",
+          "who each option is for",
+          "who should skip both",
+          "plan limits table"
+        ],
+        "proof": "Editorial verdicts are labelled as judgement. Commission rates play no part."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-012",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1605,6 +3320,30 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "plain-language definition",
+          "why it matters to this buyer",
+          "next decision"
+        ],
+        "proof": "Terms are defined from the primary source."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-015",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1642,6 +3381,29 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "plain-language definition",
+          "real cost or consequence",
+          "when it does not apply"
+        ],
+        "proof": "Terms are defined from the primary source."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-INT-001",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1686,6 +3448,30 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "plain-language definition",
+          "why it matters to this buyer",
+          "next decision"
+        ],
+        "proof": "Terms are defined from the primary source."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-007",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1723,6 +3509,30 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "what was actually done",
+          "what was measured",
+          "limits of the example"
+        ],
+        "proof": "Only real, recorded tests may be called hands-on."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-008",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1760,6 +3570,30 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "plain-language definition",
+          "real cost or consequence",
+          "when it does not apply"
+        ],
+        "proof": "Terms are defined from the primary source."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No observed primary evidence is recorded.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-INT-002",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1797,6 +3631,29 @@
       ]
     },
     {
+      "page_standard": {
+        "must_show": [
+          "fit and misfit",
+          "plan limits",
+          "one practical trial test"
+        ],
+        "proof": "Documentation review is labelled as such. Hands-on claims need a recorded test."
+      },
+      "readiness": {
+        "ready": true,
+        "blocking": [],
+        "advisory": [
+          "Examine at least 2 competing answers (found 0).",
+          "State the original contribution: what this page adds that the vendor page and the top results do not.",
+          "State why this page deserves to exist in one sentence a reader would accept.",
+          "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+          "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+        ]
+      },
+      "competitive_answer_analysis": [],
+      "original_contribution": "",
+      "defensible_reason_to_exist": "",
+      "video_plan": [],
       "opportunity_id": "SL-OPP-013",
       "publication": "stack-ledger",
       "monetization_model": "affiliate",
@@ -1844,7 +3701,69 @@
   "maintenance": {
     "publication": "stack-ledger",
     "as_of_date": "2026-12-16",
-    "html_pages_audited": 21,
+    "quality_gates": {
+      "pages_checked": 25,
+      "blocking_defects": [],
+      "advisory": [
+        {
+          "gate": "thin_or_unstructured",
+          "file": "best-crm-software.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "thin_or_unstructured",
+          "file": "compare-crm-software.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "thin_or_unstructured",
+          "file": "crm-for-service-businesses.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "thin_or_unstructured",
+          "file": "crm-pricing.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "thin_or_unstructured",
+          "file": "pipedrive-alternatives.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "thin_or_unstructured",
+          "file": "review-highlevel.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "thin_or_unstructured",
+          "file": "review-hubspot.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "thin_or_unstructured",
+          "file": "review-pipedrive.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "thin_or_unstructured",
+          "file": "review-zoho-crm.html",
+          "detail": "Fewer than three sections or no table, list or disclosure block."
+        },
+        {
+          "gate": "duplicate_intent",
+          "file": "review-highlevel.html / review-pipedrive.html",
+          "detail": "Titles are near-identical. Confirm the search intents differ."
+        },
+        {
+          "gate": "duplicate_intent",
+          "file": "review-hubspot.html / review-zoho-crm.html",
+          "detail": "Titles are near-identical. Confirm the search intents differ."
+        }
+      ],
+      "policy": "Blocking defects harm a reader, breach a platform policy or break a project rule. Advisories are editorial and never fail a build."
+    },
+    "html_pages_audited": 23,
     "stale_claims": [],
     "weak_or_incomplete_answers": [
       {
@@ -1901,6 +3820,13 @@
         "action": "create_new_resource"
       },
       {
+        "id": "SL-OPP-022",
+        "title": "When HighLevel Starter stops being enough: the sub-account, white-label and rebilling threshold",
+        "awareness_stage": 4,
+        "priority": 20,
+        "action": "create_new_resource"
+      },
+      {
         "id": "SL-OPP-005",
         "title": "HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even",
         "awareness_stage": 5,
@@ -1922,8 +3848,29 @@
         "action": "create_new_resource"
       },
       {
+        "id": "SL-OPP-025",
+        "title": "How HighLevel rebilling and the 5% markup work: a $10 carrier fee becomes $21",
+        "awareness_stage": 4,
+        "priority": 18,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-019",
+        "title": "What counts as an SMS segment in HighLevel: replies, long messages and undelivered texts",
+        "awareness_stage": 3,
+        "priority": 18,
+        "action": "create_new_resource"
+      },
+      {
         "id": "SL-OPP-004",
         "title": "HubSpot Free to Paid price cliff: what happens at 3 users or 1,001 contacts",
+        "awareness_stage": 4,
+        "priority": 17,
+        "action": "create_new_resource"
+      },
+      {
+        "id": "SL-OPP-021",
+        "title": "HighLevel's October 2026 international price changes: do they touch a US agency?",
         "awareness_stage": 4,
         "priority": 17,
         "action": "create_new_resource"
@@ -1968,23 +3915,41 @@
     "pruning_policy": "Do not auto-delete low-traffic pages on new domains; run Indexing & Distribution check at 180-270 days post-indexing.",
     "seo_geo_framework": {
       "proven_practices": [
-        "Crawlable static HTML with core content and tables visible without JavaScript",
-        "Unique title, single H1, meta description, viewport, and clean canonical/noindex discipline",
-        "Explicit primary-source citations, checked dates, and non-fabricated structured data",
-        "Allow retrieval crawlers (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) separately from training crawlers",
-        "Clear affiliate disclosures placed before links alongside rel='sponsored nofollow'"
+        "A-01: Ship the answer, tables and sources as crawlable static HTML that reads fully without JavaScript.",
+        "A-02: Show a visible 'Last verified' date, keep it equal to the structured dateModified, never use a future date, and move it only when the page's substance changed.",
+        "A-03: Disclose the commercial relationship before the first affiliate link and mark affiliate links rel=sponsored.",
+        "A-04: Publish only when the page adds something a reader cannot get from the vendor page or the top results. Test this before writing.",
+        "A-05: Explain how a page was produced: what was source-checked, what was calculated, and what was not hands-on tested.",
+        "A-06: Use clear headings, tables and short question-led sections, support claims with sources, and keep facts current.",
+        "A-07: Use semantic buttons and links, label form controls, keep layout stable, and avoid overlays that hide interactive elements.",
+        "A-09: Embed only through YouTube's official embed. Do not modify or overlay the player, and do not download or re-host third-party video."
+      ],
+      "promising_practices": [
+        "B-07: Do not load a video player until the reader asks for it. Use a link fallback that works without JavaScript.",
+        "B-01: Answer the adjacent sub-questions a buyer asks next on the same page, instead of only the head query.",
+        "B-02: Include exact figures with the source named beside them, and short attributed quotations where licensing allows.",
+        "B-03: Re-verify volatile facts such as prices on a schedule, and update the page when the fact changed.",
+        "B-04: Open with a direct answer and a small comparison or worked-example table.",
+        "B-05: Notify Bing through IndexNow when a page's substance genuinely changes.",
+        "B-06: Use Bing Webmaster Tools' AI Performance report as the citation signal, exported by hand."
       ],
       "experimental_hypotheses": [
-        "Direct answer summary + comparison table near top of page (measure 8-week GSC CTR/AI citations)",
-        "Companion YouTube walkthrough videos feeding Google AI Overviews citations",
-        "Brave Search indexing checks for Claude web citation share",
-        "IndexNow push cadence on factual price updates"
+        "C-01: Expose site actions to browser agents through WebMCP.",
+        "C-02: Add structured data beyond accurate Article or WebPage in the hope of AI citation lift.",
+        "C-03: Build topic clusters to raise site-level 'topical authority'.",
+        "C-04: Companion YouTube videos improve citation in AI answers.",
+        "C-05: Use the Search Console API generativeAi scope to measure AI-surface traffic."
       ],
       "rejected_hacks": [
-        "llms.txt as a ranking lever (ignored by Google; minimal crawler evidence)",
-        "Mass programmatic keyword-permutation pages (scaled content abuse risk)",
-        "Artificial fixed word-count chunking or fake review star ratings"
-      ]
+        "D-01: Add llms.txt as a ranking or citation lever.",
+        "D-02: Change the visible or structured date of a page that has not substantively changed, or publish recurring month-labelled copies of the same page.",
+        "D-03: Mass-produce keyword-permutation pages.",
+        "D-04: Set a minimum word count, a fixed section length or a publishing quota.",
+        "D-05: Invent GEO scores, citation probabilities, search volumes, keyword difficulty or ranking guarantees.",
+        "D-06: Download, re-host or transcribe third-party videos, or present a third-party demo as our own hands-on test."
+      ],
+      "register_as_of": "2026-12-16",
+      "note": "Class A proven, B promising, C experimental, D rejected. See docs/intelligence/research-evidence-register.md."
     }
   },
   "feedback": {
@@ -2036,6 +4001,42 @@
       "publication": "stack-ledger",
       "channel": "vendor_fact_checks",
       "kind": "vendor_fact_check_packet",
+      "priority_score": 21,
+      "target_page": "highlevel-a2p-campaign-rejected.html",
+      "title": "Fact-check outreach packet for highlevel (a2p-campaign-rejection-triage)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-005",
+      "publication": "stack-ledger",
+      "channel": "newsletter_and_embeds",
+      "kind": "shareable_scenario_and_embed",
+      "priority_score": 21,
+      "target_page": "highlevel-wallet-auto-recharge.html",
+      "title": "Shareable calculator/resource placement for: HighLevel Agency Wallet: how auto-recharge and Smart Adjustment bill you",
+      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering agency-owner.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-003",
+      "publication": "stack-ledger",
+      "channel": "communities",
+      "kind": "community_answer_brief",
+      "priority_score": 20,
+      "target_page": "highlevel-a2p-campaign-rejected.html",
+      "title": "Human Q&A answer draft: gohighlevel a2p campaign rejected",
+      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-004",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
       "priority_score": 20,
       "target_page": "saas-mode-breakeven.html",
       "title": "Fact-check outreach packet for highlevel (saas-mode-breakeven)",
@@ -2044,7 +4045,19 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-003",
+      "id": "stack-ledger-DIST-006",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 20,
+      "target_page": "highlevel-wallet-auto-recharge.html",
+      "title": "Fact-check outreach packet for highlevel (hl-wallet-auto-recharge)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-007",
       "publication": "stack-ledger",
       "channel": "newsletter_and_embeds",
       "kind": "shareable_scenario_and_embed",
@@ -2056,7 +4069,7 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-004",
+      "id": "stack-ledger-DIST-008",
       "publication": "stack-ledger",
       "channel": "vendor_fact_checks",
       "kind": "vendor_fact_check_packet",
@@ -2068,7 +4081,19 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-006",
+      "id": "stack-ledger-DIST-010",
+      "publication": "stack-ledger",
+      "channel": "vendor_fact_checks",
+      "kind": "vendor_fact_check_packet",
+      "priority_score": 19,
+      "target_page": "hl-starter-vs-unlimited-threshold.html",
+      "title": "Fact-check outreach packet for highlevel (hl-starter-vs-unlimited-threshold)",
+      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
+      "requires_human_approval": true,
+      "action_allowed_automatically": false
+    },
+    {
+      "id": "stack-ledger-DIST-011",
       "publication": "stack-ledger",
       "channel": "newsletter_and_embeds",
       "kind": "shareable_scenario_and_embed",
@@ -2080,7 +4105,7 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-005",
+      "id": "stack-ledger-DIST-009",
       "publication": "stack-ledger",
       "channel": "communities",
       "kind": "community_answer_brief",
@@ -2092,7 +4117,7 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-007",
+      "id": "stack-ledger-DIST-012",
       "publication": "stack-ledger",
       "channel": "vendor_fact_checks",
       "kind": "vendor_fact_check_packet",
@@ -2104,7 +4129,7 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-012",
+      "id": "stack-ledger-DIST-017",
       "publication": "stack-ledger",
       "channel": "newsletter_and_embeds",
       "kind": "shareable_scenario_and_embed",
@@ -2116,7 +4141,7 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-008",
+      "id": "stack-ledger-DIST-013",
       "publication": "stack-ledger",
       "channel": "communities",
       "kind": "community_answer_brief",
@@ -2128,7 +4153,7 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-009",
+      "id": "stack-ledger-DIST-014",
       "publication": "stack-ledger",
       "channel": "vendor_fact_checks",
       "kind": "vendor_fact_check_packet",
@@ -2140,7 +4165,7 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-011",
+      "id": "stack-ledger-DIST-016",
       "publication": "stack-ledger",
       "channel": "vendor_fact_checks",
       "kind": "vendor_fact_check_packet",
@@ -2152,7 +4177,7 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-013",
+      "id": "stack-ledger-DIST-018",
       "publication": "stack-ledger",
       "channel": "vendor_fact_checks",
       "kind": "vendor_fact_check_packet",
@@ -2164,38 +4189,14 @@
       "action_allowed_automatically": false
     },
     {
-      "id": "stack-ledger-DIST-014",
+      "id": "stack-ledger-DIST-019",
       "publication": "stack-ledger",
       "channel": "vendor_fact_checks",
       "kind": "vendor_fact_check_packet",
       "priority_score": 17,
-      "target_page": "a2p-10dlc-guide.html",
-      "title": "Fact-check outreach packet for highlevel (a2p-10dlc-highlevel)",
+      "target_page": "hl-rebilling-markup-mechanics.html",
+      "title": "Fact-check outreach packet for highlevel (hl-rebilling-markup-mechanics)",
       "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
-      "requires_human_approval": true,
-      "action_allowed_automatically": false
-    },
-    {
-      "id": "stack-ledger-DIST-016",
-      "publication": "stack-ledger",
-      "channel": "newsletter_and_embeds",
-      "kind": "shareable_scenario_and_embed",
-      "priority_score": 17,
-      "target_page": "hubspot-free-cliff.html",
-      "title": "Shareable calculator/resource placement for: HubSpot Free to Paid price cliff: what happens at 3 users or 1,001 contacts",
-      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering small-agency-owner.",
-      "requires_human_approval": true,
-      "action_allowed_automatically": false
-    },
-    {
-      "id": "stack-ledger-DIST-010",
-      "publication": "stack-ledger",
-      "channel": "communities",
-      "kind": "community_answer_brief",
-      "priority_score": 16,
-      "target_page": "migrate-clickfunnels-systeme.html",
-      "title": "Human Q&A answer draft: migrate clickfunnels to systeme.io",
-      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
       "requires_human_approval": true,
       "action_allowed_automatically": false
     },
@@ -2205,33 +4206,9 @@
       "channel": "communities",
       "kind": "community_answer_brief",
       "priority_score": 16,
-      "target_page": "a2p-10dlc-guide.html",
-      "title": "Human Q&A answer draft: what is a2p 10dlc",
+      "target_page": "migrate-clickfunnels-systeme.html",
+      "title": "Human Q&A answer draft: migrate clickfunnels to systeme.io",
       "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
-      "requires_human_approval": true,
-      "action_allowed_automatically": false
-    },
-    {
-      "id": "stack-ledger-DIST-017",
-      "publication": "stack-ledger",
-      "channel": "vendor_fact_checks",
-      "kind": "vendor_fact_check_packet",
-      "priority_score": 16,
-      "target_page": "hubspot-free-cliff.html",
-      "title": "Fact-check outreach packet for hubspot (hubspot-free-cliff)",
-      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
-      "requires_human_approval": true,
-      "action_allowed_automatically": false
-    },
-    {
-      "id": "stack-ledger-DIST-018",
-      "publication": "stack-ledger",
-      "channel": "vendor_fact_checks",
-      "kind": "vendor_fact_check_packet",
-      "priority_score": 16,
-      "target_page": "systeme-io-vs-highlevel.html",
-      "title": "Fact-check outreach packet for systeme-io (systeme-free-limits)",
-      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
       "requires_human_approval": true,
       "action_allowed_automatically": false
     },
@@ -2253,47 +4230,11 @@
       "draft_asset": "[0:00-0:15 Hook & Disclosure] GoHighLevel lists $97, $297, and $497 per month, but real monthly costs depend on LC Phone numbers, SMS segments, voice minutes, emails, and US A2P 10DLC fees. Affiliate disclosure: Stack Ledger may earn a commission on eligible signups at no extra cost to you.\n[0:15-0:45 Solo & Local Scenarios] Starting with the Solo entrepreneur preset (1 sub-account, 1 local number at $1.15, 500 SMS at $0.00747, 60 blended voice minutes at $0.014125, 5,000 emails at $0.675/1k, and a $2.10 Sole Prop A2P fee), the calculator totals $108.21/month plus ~$22.50 one-time A2P setup\u2014reconciling earlier rough estimates. Switching to Local service business (2 numbers, 2,500 SMS, 300 voice minutes, 10,000 emails, Standard $10 A2P, and optional $50 AI Employee Growth) totals $188.96/month.\n[0:45-1:15 Small Agency & 4th Sub-Account Cliff] At 3 sub-accounts (Small marketing agency), monthly total is $184.33 on Starter. Adding a 4th sub-account forces Unlimited ($297 base), jumping fixed cost by +$200/month while unlocking at-cost usage rebilling.\n[1:15-1:35 Next Step] Use the pre-filled link in the description to model your own numbers and run our 6-step 14-day trial checklist.",
       "requires_human_approval": true,
       "action_allowed_automatically": false
-    },
-    {
-      "id": "stack-ledger-DIST-019",
-      "publication": "stack-ledger",
-      "channel": "newsletter_and_embeds",
-      "kind": "shareable_scenario_and_embed",
-      "priority_score": 15,
-      "target_page": "highlevel-vs-pipedrive.html",
-      "title": "Shareable calculator/resource placement for: Pipedrive Lite ($14/seat) vs Growth ($39/seat): when email sync flips the bill past HighLevel",
-      "summary": "Offer pre-filled URL or noindex embed snippet to niche newsletters covering small-agency-owner.",
-      "requires_human_approval": true,
-      "action_allowed_automatically": false
-    },
-    {
-      "id": "stack-ledger-DIST-020",
-      "publication": "stack-ledger",
-      "channel": "vendor_fact_checks",
-      "kind": "vendor_fact_check_packet",
-      "priority_score": 14,
-      "target_page": "highlevel-vs-pipedrive.html",
-      "title": "Fact-check outreach packet for pipedrive (pipedrive-lite-vs-growth)",
-      "summary": "1-to-1 accuracy verification email with primary source table; no mass outreach.",
-      "requires_human_approval": true,
-      "action_allowed_automatically": false
-    },
-    {
-      "id": "stack-ledger-DIST-021",
-      "publication": "stack-ledger",
-      "channel": "communities",
-      "kind": "community_answer_brief",
-      "priority_score": 13,
-      "target_page": "highlevel-vs-pipedrive.html",
-      "title": "Human Q&A answer draft: pipedrive lite vs growth",
-      "summary": "Prepare plain-math response respecting community self-promotion rules (human posts only).",
-      "requires_human_approval": true,
-      "action_allowed_automatically": false
     }
   ],
   "review_queue": {
     "publication": "stack-ledger",
-    "generated_at": "2026-12-16T21:20:40Z",
+    "generated_at": "2026-12-17T03:41:38Z",
     "human_approval_required": [
       {
         "class": "new_resource_brief",
@@ -2303,44 +4244,32 @@
       },
       {
         "class": "new_resource_brief",
-        "id": "SL-OPP-005",
-        "summary": "[Most aware] HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even (score 19, observed)",
-        "default_if_unanswered": "hold"
-      },
-      {
-        "class": "new_resource_brief",
-        "id": "SL-OPP-010",
-        "summary": "[Most aware] How to migrate from ClickFunnels or Kajabi to Systeme.io (checklist & free migration rules) (score 18, observed)",
-        "default_if_unanswered": "hold"
-      },
-      {
-        "class": "new_resource_brief",
-        "id": "SL-OPP-003",
-        "summary": "[Product aware] How to migrate from Pipedrive to HighLevel without losing deal history (score 18, observed)",
+        "id": "SL-OPP-022",
+        "summary": "[Product aware] When HighLevel Starter stops being enough: the sub-account, white-label and rebilling threshold (score 20, observed)",
         "default_if_unanswered": "hold"
       },
       {
         "class": "distribution_vendor_fact_check_packet",
         "id": "stack-ledger-DIST-002",
-        "summary": "vendor_fact_checks: Fact-check outreach packet for highlevel (saas-mode-breakeven)",
+        "summary": "vendor_fact_checks: Fact-check outreach packet for highlevel (a2p-campaign-rejection-triage)",
         "default_if_unanswered": "hold"
       },
       {
         "class": "distribution_shareable_scenario_and_embed",
+        "id": "stack-ledger-DIST-005",
+        "summary": "newsletter_and_embeds: Shareable calculator/resource placement for: HighLevel Agency Wallet: how auto-recharge and Smart Adjustment bill you",
+        "default_if_unanswered": "hold"
+      },
+      {
+        "class": "distribution_community_answer_brief",
         "id": "stack-ledger-DIST-003",
-        "summary": "newsletter_and_embeds: Shareable calculator/resource placement for: HighLevel real monthly cost: base tiers, LC Phone, A2P & AI fees",
+        "summary": "communities: Human Q&A answer draft: gohighlevel a2p campaign rejected",
         "default_if_unanswered": "hold"
       },
       {
         "class": "distribution_vendor_fact_check_packet",
         "id": "stack-ledger-DIST-004",
-        "summary": "vendor_fact_checks: Fact-check outreach packet for highlevel (highlevel-total-cost)",
-        "default_if_unanswered": "hold"
-      },
-      {
-        "class": "distribution_shareable_scenario_and_embed",
-        "id": "stack-ledger-DIST-006",
-        "summary": "newsletter_and_embeds: Shareable calculator/resource placement for: HighLevel AI Employee pricing: $0 pay-per-use vs $50 Growth vs $97 Unlimited break-even",
+        "summary": "vendor_fact_checks: Fact-check outreach packet for highlevel (saas-mode-breakeven)",
         "default_if_unanswered": "hold"
       }
     ],
@@ -2359,21 +4288,26 @@
     "automated_completed": [
       {
         "task": "Opportunity deduplication & 9-factor prioritization",
-        "count": 18
+        "count": 30
       },
       {
         "task": "SEO/GEO/HTML static & link audit",
-        "pages_audited": 21
+        "pages_audited": 23
       },
       {
         "task": "Distribution queue & numerical consistency validation",
-        "assets_queued": 21
+        "assets_queued": 19
+      },
+      {
+        "task": "Quality gates (blocking defects separated from advisories)",
+        "blocking": 0,
+        "advisory": 11
       }
     ],
-    "briefs_ready_count": 14
+    "briefs_ready_count": 19
   },
   "run_log": {
-    "key": "7ba7ce32c35f",
+    "key": "061590dda1b1",
     "last_stage": "distribute",
     "completed_stages": [
       "briefs",
@@ -2382,6 +4316,6 @@
       "maintain"
     ],
     "status": "done",
-    "updated_at": "2026-12-16T21:20:40Z"
+    "updated_at": "2026-12-17T03:41:38Z"
   }
 }

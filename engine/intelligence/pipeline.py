@@ -10,6 +10,8 @@ from discovery import build_interceptor_seed_record, merge_opportunities
 from distribution import generate_distribution_queue
 from feedback import load_performance_feedback
 from maintenance import run_maintenance_audit
+from standards import assess_opportunity_readiness, standard_for_format
+from video import VideoCandidateError, evaluate_video_candidate
 
 SUPPORTED_FORMATS = frozenset({
     "educational_article",
@@ -45,10 +47,31 @@ def select_format(opp: dict) -> str:
     return FORMAT_BY_JOB.get(opp.get("lifecycle_job", "educate"), "educational_article")
 
 
-def build_content_brief(opp: dict, profile: dict) -> dict:
+def evaluate_video_plan(opp: dict, as_of_date: str) -> list[dict]:
+    """Score recorded video candidates. Invalid records are reported, never silently dropped."""
+    results = []
+    for vc in opp.get("video_plan", []) or []:
+        try:
+            ev = evaluate_video_candidate(
+                vc, as_of=as_of_date, max_age_days=vc.get("max_age_days", 548),
+                relevant_change_date=vc.get("relevant_change_date"),
+            )
+        except VideoCandidateError as exc:
+            ev = {"video_id": vc.get("video_id"), "decision": "invalid", "reject_reasons": [str(exc)], "notes": []}
+        results.append({"candidate": vc, "evaluation": ev})
+    return results
+
+
+def build_content_brief(opp: dict, profile: dict, as_of_date: str = "2026-12-16") -> dict:
     """Produce an evidence-backed content brief ready for writer & verifier review."""
     fmt = select_format(opp)
     return {
+        "page_standard": standard_for_format(fmt),
+        "readiness": assess_opportunity_readiness(opp),
+        "competitive_answer_analysis": opp.get("competitive_answers", []),
+        "original_contribution": opp.get("original_contribution", ""),
+        "defensible_reason_to_exist": opp.get("defensible_reason_to_exist", ""),
+        "video_plan": evaluate_video_plan(opp, as_of_date),
         "opportunity_id": opp["id"],
         "publication": profile["id"],
         "monetization_model": profile["monetization_model"],
@@ -104,7 +127,7 @@ def compile_review_queue(
     ]
 
     for opp in opportunities[:5]:
-        if opp["action_type"] == "create_new_resource" and opp.get("status") != "published":
+        if opp["action_type"] == "create_new_resource" and opp.get("status") not in ("published", "built"):
             human_approval.append({
                 "class": "new_resource_brief",
                 "id": opp["id"],
@@ -118,6 +141,21 @@ def compile_review_queue(
                 "summary": f"HELD: {opp['title']} — {opp['priority']['held_reason'] or 'Needs verification'}",
                 "default_if_unanswered": "hold",
             })
+
+    gates = maintenance.get("quality_gates") or {}
+    for defect in gates.get("blocking_defects", [])[:8]:
+        human_approval.append({
+            "class": "quality_gate_blocking",
+            "id": f"{defect['gate']}:{defect['file']}",
+            "summary": defect["detail"],
+            "default_if_unanswered": "hold",
+        })
+    if gates:
+        automated_done.append({
+            "task": "Quality gates (blocking defects separated from advisories)",
+            "blocking": len(gates.get("blocking_defects", [])),
+            "advisory": len(gates.get("advisory", [])),
+        })
 
     for item in maintenance["stale_claims"]:
         standing_auth.append({
@@ -247,10 +285,10 @@ def run_intelligence_cycle(
     # Stage 2: Content briefs
     if "briefs" not in completed_stages:
         briefs = [
-            build_content_brief(opp, profile)
+            build_content_brief(opp, profile, as_of_date)
             for opp in opportunities
             if opp["action_type"] in ("create_new_resource", "improve_existing_page", "add_original_evidence")
-            and opp.get("status") != "published"
+            and opp.get("status") not in ("published", "built")
         ]
         completed_stages.add("briefs")
         save_checkpoint(

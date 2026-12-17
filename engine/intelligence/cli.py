@@ -17,15 +17,34 @@ from profiles import load_profile  # noqa: E402
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run Distribution Intelligence Engine V1 cycle.")
     parser.add_argument("--profile", required=True, help="Path to publication profile JSON.")
-    parser.add_argument("--seeds", required=True, help="Path to seed opportunities JSON.")
+    parser.add_argument("--render-register", default=None, help="Write the evidence register as Markdown to this path and exit.")
+    parser.add_argument("--seeds", nargs="+", default=[], help="One or more seed opportunity JSON files, merged in order.")
     parser.add_argument("--state-dir", default=str(INTELLIGENCE_DIR / "state"), help="State output directory.")
     parser.add_argument("--site-dist", default=None, help="Optional built dist/ directory to audit.")
     parser.add_argument("--as-of", default="2026-12-16", help="Reference ISO date (YYYY-MM-DD).")
     parser.add_argument("--resume", action="store_true", help="Resume an interrupted run checkpoint.")
     args = parser.parse_args(argv)
 
+    if args.render_register:
+        from evidence import load_register, render_register_markdown, validate_register
+
+        register = load_register()
+        problems = validate_register(register)
+        if problems:
+            print("\n".join(problems))
+            return 1
+        Path(args.render_register).write_text(render_register_markdown(register), encoding="utf-8")
+        print(f"Wrote {args.render_register}")
+        return 0
+
+    if not args.seeds:
+        parser.error("--seeds is required unless --render-register is used")
     profile = load_profile(Path(args.profile))
-    seed_data = json.loads(Path(args.seeds).read_text(encoding="utf-8"))
+    seed_data = {"opportunities": [], "interceptor_seeds": []}
+    for seeds_path in args.seeds:
+        part = json.loads(Path(seeds_path).read_text(encoding="utf-8"))
+        seed_data["opportunities"].extend(part.get("opportunities", []))
+        seed_data["interceptor_seeds"].extend(part.get("interceptor_seeds", []))
     site_dist = Path(args.site_dist) if args.site_dist else None
     if not site_dist and profile.get("local_dist_relpath"):
         candidate = INTELLIGENCE_DIR.parent.parent / profile["local_dist_relpath"]

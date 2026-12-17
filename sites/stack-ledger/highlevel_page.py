@@ -283,7 +283,7 @@ def build_highlevel_page_content(
 <ol>
 <li><strong>The 4th sub-account cliff ($97 → $297):</strong> Starter includes unlimited users and contacts, which makes solo and single-location buyers assume they will stay at $97. The moment you onboard a fourth client or separate business brand, you must upgrade to Unlimited ($297/mo)—a +$200/mo fixed jump.</li>
 <li><strong>Multi-segment SMS &amp; A2P compliance delays:</strong> Long appointment reminders or texts containing emojis split into 2–3 billed segments on both outbound and inbound replies. For US numbers, each distinct client brand requires A2P 10DLC approval (~$22.50+ setup and ~$2.10–$10.50/mo) before reliable delivery begins. See our <a href="{lnk('a2p-10dlc-guide')}">A2P 10DLC fees and setup guide</a>.</li>
-<li><strong>Agency Wallet rebilling vs. SaaS Mode ($297 vs. $497):</strong> Unlimited lets you rebill clients for LC Phone/Email <em>at cost</em>, offsetting variable wallet spend. Only Agency Pro ($497/mo) unlocks automated Stripe SaaS provisioning and custom usage markups. Do not pay an extra $200/mo for SaaS Mode until active client sub-accounts generate at least $200/mo in net software margin.</li>
+<li><strong>Agency Wallet rebilling vs. SaaS Mode ($297 vs. $497):</strong> Unlimited lets you rebill clients for LC Phone/Email <em>at cost</em>, offsetting variable wallet spend. Only Agency Pro ($497/mo) unlocks automated Stripe SaaS provisioning and custom usage markups. Do not pay an extra $200/mo for SaaS Mode until active client sub-accounts generate at least $200/mo in net software margin. HighLevel’s pricing page lists the $497 tier as “Founder” while its FAQ calls it “Pro”, and this page keeps the calculator label “Agency Pro”. For how the wallet charges your card, see <a href="{lnk('highlevel-wallet-auto-recharge')}">the Agency Wallet guide</a>.</li>
 </ol>
 
 <h2>When HighLevel is NOT the best choice</h2>
@@ -377,7 +377,7 @@ def build_a2p_guide_content(
 <h2>Why agencies misprice A2P across client sub-accounts</h2>
 <ol>
 <li><strong>Each separate legal business needs its own Brand &amp; EIN:</strong> An agency on HighLevel Unlimited ($297/mo) managing 10 distinct plumbing or dental clinics cannot legally share one brand campaign across all 10 businesses. Plan roughly <strong>$10/mo × 10 = $100/mo</strong> in carrier campaign fees plus separate setup charges unless billed directly to clients via SaaS Mode or wallet rebilling.</li>
-<li><strong>Approval waits delay live texting campaigns:</strong> Submitting mismatched legal entity names, missing privacy/opt-in disclosures on web forms, or broken STOP/HELP keyword language triggers carrier rejections that add days or weeks—and repeat campaign vetting fees—to client launches.</li>
+<li><strong>Approval waits delay live texting campaigns:</strong> Submitting mismatched legal entity names, missing privacy/opt-in disclosures on web forms, or broken STOP/HELP keyword language triggers carrier rejections that add days or weeks to client launches. HighLevel says resubmissions have been free since 1 February 2026, but the monthly campaign fee starts when you submit, whatever the outcome. See <a href="{lnk('highlevel-a2p-campaign-rejected')}">what to do when a campaign is rejected</a>.</li>
 <li><strong>Per-segment rates still bill separately:</strong> Paying TCR monthly campaign fees only authorizes delivery; every inbound and outbound SMS segment still draws $0.00747 (plus carrier surcharges) from your prepaid Agency Wallet.</li>
 </ol>
 

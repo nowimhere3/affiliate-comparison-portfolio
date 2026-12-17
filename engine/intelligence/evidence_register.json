@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "as_of": "2026-12-16",
+  "classes": {
+    "A": "Established: stated in primary platform documentation or independently measurable. Adopt as a standard.",
+    "B": "Promising: credible but conditional, vendor-measured, correlational or secondary-reported. Adopt cheaply, keep the evaluation running.",
+    "C": "Experimental: early, contested or unmeasurable today. Run as a labelled experiment only. Never present as a proven lever.",
+    "D": "Unsupported, obsolete or harmful. Do not adopt. Listed so agents stop rediscovering it."
+  },
+  "evidence_quality_scale": {
+    "primary": "Read on the platform owner's own page on the as_of date.",
+    "primary_in_prior_play": "Read on the platform owner's own page in an earlier Play. Recheck before relying on exact wording.",
+    "secondary_reported": "Reported by a third party. The primary page was not located or not read.",
+    "vendor_study": "Published by a vendor with a commercial interest. Method not independently reproduced.",
+    "academic_conditional": "Peer-reviewed or preprint result that holds under stated experimental conditions only.",
+    "policy_or_absence": "Rests on a platform policy, or on the absence of any supporting documentation."
+  },
+  "entries": [
+    {
+      "id": "A-01", "class": "A",
+      "practice": "Ship the answer, tables and sources as crawlable static HTML that reads fully without JavaScript.",
+      "source": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "evidence_quality": "primary_in_prior_play", "source_date": "undated documentation",
+      "expected_benefit": "Indexability and reliable extraction by search crawlers and AI retrieval agents.",
+      "effort": "low",
+      "evaluation_method": "check.py no-JS render assertions; quality gate 'static_answer_present'.",
+      "engine_binding": "quality_gates.static_answer"
+    },
+    {
+      "id": "A-02", "class": "A",
+      "practice": "Show a visible 'Last verified' date, keep it equal to the structured dateModified, never use a future date, and move it only when the page's substance changed.",
+      "source": "https://developers.google.com/search/docs/appearance/publication-dates",
+      "evidence_quality": "primary", "source_date": "undated documentation, read 2026-12-16",
+      "expected_benefit": "Avoids deceptive-freshness signals and keeps human and machine dates consistent.",
+      "effort": "low",
+      "evaluation_method": "quality gate 'date_integrity' compares visible date, JSON-LD dateModified and the as-of date.",
+      "engine_binding": "quality_gates.date_integrity"
+    },
+    {
+      "id": "A-03", "class": "A",
+      "practice": "Disclose the commercial relationship before the first affiliate link and mark affiliate links rel=sponsored.",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links",
+      "evidence_quality": "primary_in_prior_play", "source_date": "undated documentation",
+      "expected_benefit": "Policy compliance, reader trust, and compliance with vendor programme rules that require clear disclosure.",
+      "effort": "low",
+      "evaluation_method": "quality gates 'disclosure_before_commercial_link' and 'commercial_link_rel'.",
+      "engine_binding": "quality_gates.disclosure"
+    },
+    {
+      "id": "A-04", "class": "A",
+      "practice": "Publish only when the page adds something a reader cannot get from the vendor page or the top results. Test this before writing.",
+      "source": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "evidence_quality": "primary", "source_date": "undated documentation, read 2026-12-16",
+      "expected_benefit": "Lower scaled-content and thin-affiliate risk. Concentrates effort on pages that can earn links and citations.",
+      "effort": "medium",
+      "evaluation_method": "opportunity readiness check: competitive_answers, original_contribution and defensible_reason_to_exist must be recorded before a brief is marked ready.",
+      "engine_binding": "standards.assess_opportunity_readiness"
+    },
+    {
+      "id": "A-05", "class": "A",
+      "practice": "Explain how a page was produced: what was source-checked, what was calculated, and what was not hands-on tested.",
+      "source": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "evidence_quality": "primary", "source_date": "undated documentation, read 2026-12-16",
+      "expected_benefit": "Reader trust. The guidance says people trust content more when they understand how it was made and what was tested.",
+      "effort": "low",
+      "evaluation_method": "page carries an evidence-basis note; gate 'evidence_basis_statement'.",
+      "engine_binding": "quality_gates.evidence_basis"
+    },
+    {
+      "id": "A-06", "class": "A",
+      "practice": "Use clear headings, tables and short question-led sections, support claims with sources, and keep facts current.",
+      "source": "https://blogs.bing.com/webmaster",
+      "evidence_quality": "primary", "source_date": "2026-02-10 (Bing Webmaster Blog, AI Performance announcement; exact post URL not recorded)",
+      "expected_benefit": "Matches Bing's published guidance for being cited in AI answers.",
+      "effort": "low",
+      "evaluation_method": "gate 'thin_or_unstructured' (advisory) plus Bing Webmaster Tools AI Performance export, reviewed manually.",
+      "engine_binding": "quality_gates.structure"
+    },
+    {
+      "id": "A-07", "class": "A",
+      "practice": "Use semantic buttons and links, label form controls, keep layout stable, and avoid overlays that hide interactive elements.",
+      "source": "https://web.dev/",
+      "evidence_quality": "primary", "source_date": "undated web.dev article on AI-agent-ready UX, read 2026-12-16; exact URL not recorded",
+      "expected_benefit": "Accessibility for people, and more reliable use by screenshot-driven and DOM-driven agents. The agent benefit itself is not measured.",
+      "effort": "low",
+      "evaluation_method": "gate 'accessibility_basics'.",
+      "engine_binding": "quality_gates.accessibility"
+    },
+    {
+      "id": "B-07", "class": "B",
+      "practice": "Do not load a video player until the reader asks for it. Use a link fallback that works without JavaScript.",
+      "source": "https://web.dev/articles/embed-best-practices",
+      "evidence_quality": "secondary_reported", "source_date": "undated; figures (about 500 KB saved by lazy iframes, about 540 KB player replaced by about 3 KB facade) reported not re-measured here",
+      "expected_benefit": "Faster pages, no third-party request before consent-by-click.",
+      "effort": "low",
+      "evaluation_method": "gate 'video_embed_safety' forbids eager iframes. Page weight is checked by the existing build.",
+      "engine_binding": "video.render_video_card"
+    },
+    {
+      "id": "A-09", "class": "A",
+      "practice": "Embed only through YouTube's official embed. Do not modify or overlay the player, and do not download or re-host third-party video.",
+      "source": "https://developers.google.com/youtube/terms/required-minimum-functionality",
+      "evidence_quality": "primary", "source_date": "undated documentation, read 2026-12-16",
+      "expected_benefit": "Stays inside the platform terms. Keeps attribution and the creator's view counts intact.",
+      "effort": "low",
+      "evaluation_method": "gate 'video_embed_safety' allows only youtube-nocookie.com/embed or youtube.com/embed sources.",
+      "engine_binding": "video.render_video_card"
+    },
+    {
+      "id": "B-01", "class": "B",
+      "practice": "Answer the adjacent sub-questions a buyer asks next on the same page, instead of only the head query.",
+      "source": "https://www.airops.com/",
+      "evidence_quality": "vendor_study", "source_date": "2026 (AirOps study; primary page not re-read)",
+      "expected_benefit": "Reported: most ChatGPT searches fan out into two or more queries. Covering every fan-out sub-query added only about 4.6 points to citation rate, so the benefit is real but small.",
+      "effort": "medium",
+      "evaluation_method": "record the question set per page; compare Bing AI Performance grounding queries to it after indexing.",
+      "engine_binding": "discovery.long_tail_queries"
+    },
+    {
+      "id": "B-02", "class": "B",
+      "practice": "Include exact figures with the source named beside them, and short attributed quotations where licensing allows.",
+      "source": "https://arxiv.org/abs/2311.09735",
+      "evidence_quality": "academic_conditional", "source_date": "2023-11 preprint, KDD 2024",
+      "expected_benefit": "The paper reports gains for quotations and statistics in its test setup. Critics say the gains depend on the setup, and a 2026 factorial study found relevance and position dominate.",
+      "effort": "low",
+      "evaluation_method": "none claimed. Treat as writing discipline, not as a lever.",
+      "engine_binding": "standards.assess_opportunity_readiness"
+    },
+    {
+      "id": "B-03", "class": "B",
+      "practice": "Re-verify volatile facts such as prices on a schedule, and update the page when the fact changed.",
+      "source": "https://ahrefs.com/blog/",
+      "evidence_quality": "vendor_study", "source_date": "2026 (reported: AI-cited pages are about 25% newer than organic results; correlational)",
+      "expected_benefit": "Correct pages. Any citation benefit is correlational and unproven.",
+      "effort": "medium",
+      "evaluation_method": "maintenance stale-claim check at 90 days. Date moves only on a substantive change (see D-02).",
+      "engine_binding": "maintenance.stale_claims"
+    },
+    {
+      "id": "B-04", "class": "B",
+      "practice": "Open with a direct answer and a small comparison or worked-example table.",
+      "source": "https://blogs.bing.com/webmaster",
+      "evidence_quality": "primary", "source_date": "2026-02-10 (structure guidance); the placement claim is our inference",
+      "expected_benefit": "Faster reader answer. The effect on citation is untested.",
+      "effort": "low",
+      "evaluation_method": "experiments-log entry EXP-02: compare search impressions and CTR on pages with and without an answer-first block after 8 weeks of indexing.",
+      "engine_binding": "quality_gates.structure"
+    },
+    {
+      "id": "B-05", "class": "B",
+      "practice": "Notify Bing through IndexNow when a page's substance genuinely changes.",
+      "source": "https://blogs.bing.com/webmaster",
+      "evidence_quality": "primary", "source_date": "2026-02-10 (Bing guidance lists IndexNow under freshness)",
+      "expected_benefit": "Faster Bing recrawl. No effect on Google.",
+      "effort": "low",
+      "evaluation_method": "log submission time and first Bing Webmaster Tools crawl time. Requires production hosting, so not exercised in preview.",
+      "engine_binding": "none (production-phase)"
+    },
+    {
+      "id": "B-06", "class": "B",
+      "practice": "Use Bing Webmaster Tools' AI Performance report as the citation signal, exported by hand.",
+      "source": "https://blogs.bing.com/webmaster",
+      "evidence_quality": "primary", "source_date": "2026-02-10",
+      "expected_benefit": "The report shows citations and grounding queries. It does not show clicks or rankings.",
+      "effort": "low",
+      "evaluation_method": "weekly manual export into the feedback snapshot once the site is indexed.",
+      "engine_binding": "feedback.load_performance_feedback"
+    },
+    {
+      "id": "C-01", "class": "C",
+      "practice": "Expose site actions to browser agents through WebMCP.",
+      "source": "https://web.dev/",
+      "evidence_quality": "secondary_reported", "source_date": "2026-12-16 (web.dev says 'in active development and may change'; origin-trial and cross-browser status reported by secondary sources)",
+      "expected_benefit": "Unknown. The standard is unfinished.",
+      "effort": "high",
+      "evaluation_method": "do not build. Revisit when two major browsers ship it.",
+      "engine_binding": "none"
+    },
+    {
+      "id": "C-02", "class": "C",
+      "practice": "Add structured data beyond accurate Article or WebPage in the hope of AI citation lift.",
+      "source": "https://ahrefs.com/blog/",
+      "evidence_quality": "secondary_reported", "source_date": "2026-05 (Ahrefs study reported: no meaningful citation lift for pages with JSON-LD; pages were already heavily cited, which limits the finding). Primary page not located.",
+      "expected_benefit": "None demonstrated. Keep accurate Article or WebPage markup only because Google documents it, and add nothing speculative.",
+      "effort": "low",
+      "evaluation_method": "none. No investment.",
+      "engine_binding": "none"
+    },
+    {
+      "id": "C-03", "class": "C",
+      "practice": "Build topic clusters to raise site-level 'topical authority'.",
+      "source": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "evidence_quality": "secondary_reported", "source_date": "2026 (Google staff dismiss the term; a leaked field name is reported and its meaning is disputed)",
+      "expected_benefit": "Unproven as a ranking mechanism. Clusters still help readers move between decisions.",
+      "effort": "medium",
+      "evaluation_method": "judge links by reader journey, not by ranking claims. Track internal-link click-through when analytics exist.",
+      "engine_binding": "maintenance.missing_internal_links"
+    },
+    {
+      "id": "C-04", "class": "C",
+      "practice": "Companion YouTube videos improve citation in AI answers.",
+      "source": "https://www.youtube.com/",
+      "evidence_quality": "policy_or_absence", "source_date": "2026-12-16 (no primary measurement found)",
+      "expected_benefit": "Untested. Embedded videos help some readers, which is the only benefit we claim.",
+      "effort": "medium",
+      "evaluation_method": "experiments-log entry EXP-04: record whether pages with a video block are cited, against matched pages without one.",
+      "engine_binding": "video.evaluate_video_candidate"
+    },
+    {
+      "id": "C-05", "class": "C",
+      "practice": "Use the Search Console API generativeAi scope to measure AI-surface traffic.",
+      "source": "https://developers.google.com/search/blog",
+      "evidence_quality": "secondary_reported", "source_date": "2026-12-09 (reported; not read on Google's own page)",
+      "expected_benefit": "Possible measurement. Unverified.",
+      "effort": "low",
+      "evaluation_method": "verify on Google's page before adding anything to the feedback loader.",
+      "engine_binding": "none"
+    },
+    {
+      "id": "D-01", "class": "D",
+      "practice": "Add llms.txt as a ranking or citation lever.",
+      "source": "https://developers.google.com/search/docs/appearance/ai-features",
+      "evidence_quality": "primary_in_prior_play", "source_date": "2026 (Google: no special files needed. An Ahrefs study of 137,210 domains is reported to find 97% of llms.txt files drew zero requests.)",
+      "expected_benefit": "None demonstrated.",
+      "effort": "low",
+      "evaluation_method": "none. Do not build.",
+      "engine_binding": "maintenance.rejected_hacks"
+    },
+    {
+      "id": "D-02", "class": "D",
+      "practice": "Change the visible or structured date of a page that has not substantively changed, or publish recurring month-labelled copies of the same page.",
+      "source": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "evidence_quality": "primary", "source_date": "undated documentation, read 2026-12-16 (the page lists it as a question to avoid)",
+      "expected_benefit": "None. Deceptive-freshness and duplicate-content risk.",
+      "effort": "low",
+      "evaluation_method": "gate 'date_integrity' and the freshness policy in publishing-standard.md.",
+      "engine_binding": "quality_gates.date_integrity"
+    },
+    {
+      "id": "D-03", "class": "D",
+      "practice": "Mass-produce keyword-permutation pages.",
+      "source": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "evidence_quality": "primary_in_prior_play", "source_date": "undated documentation (scaled content abuse policy)",
+      "expected_benefit": "Negative. Spam-policy exposure.",
+      "effort": "low",
+      "evaluation_method": "opportunity fingerprints plus the 'duplicate_intent' check.",
+      "engine_binding": "maintenance.duplicate_intent"
+    },
+    {
+      "id": "D-04", "class": "D",
+      "practice": "Set a minimum word count, a fixed section length or a publishing quota.",
+      "source": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "evidence_quality": "policy_or_absence", "source_date": "2026-12-16 (negative finding: the guidance asks whether the content helps the reader and sets no length target)",
+      "expected_benefit": "None. It pushes writers to pad.",
+      "effort": "low",
+      "evaluation_method": "gates test structure and evidence, never length.",
+      "engine_binding": "quality_gates.structure"
+    },
+    {
+      "id": "D-05", "class": "D",
+      "practice": "Invent GEO scores, citation probabilities, search volumes, keyword difficulty or ranking guarantees.",
+      "source": "https://github.com/nowimhere3/affiliate-comparison-portfolio/blob/main/AGENTS.md",
+      "evidence_quality": "policy_or_absence", "source_date": "project rule",
+      "expected_benefit": "None. Misleads the operator.",
+      "effort": "low",
+      "evaluation_method": "discovery.FORBIDDEN_VOLUME_KEYS rejects such fields.",
+      "engine_binding": "discovery.validate_opportunity"
+    },
+    {
+      "id": "D-06", "class": "D",
+      "practice": "Download, re-host or transcribe third-party videos, or present a third-party demo as our own hands-on test.",
+      "source": "https://developers.google.com/youtube/terms/required-minimum-functionality",
+      "evidence_quality": "policy_or_absence", "source_date": "undated documentation; project rule",
+      "expected_benefit": "None. Platform-terms, copyright and honesty risk.",
+      "effort": "low",
+      "evaluation_method": "video.evaluate_video_candidate rejects anything that is not an official embed with attribution.",
+      "engine_binding": "video.evaluate_video_candidate"
+    }
+  ]
+}

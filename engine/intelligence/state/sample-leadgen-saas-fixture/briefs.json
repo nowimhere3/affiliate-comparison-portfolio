@@ -1,5 +1,30 @@
 [
   {
+    "page_standard": {
+      "must_show": [
+        "ordered checklist",
+        "prerequisites",
+        "cost and time expectations",
+        "non-buying alternative"
+      ],
+      "proof": "Steps match the vendor's documented flow on the checked date."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "FIX-OPP-002",
     "publication": "sample-leadgen-saas-fixture",
     "monetization_model": "direct_lead",
@@ -37,6 +62,31 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "criteria stated before verdicts",
+        "who each option is for",
+        "who should skip both",
+        "plan limits table"
+      ],
+      "proof": "Editorial verdicts are labelled as judgement. Commission rates play no part."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "FIX-OPP-001",
     "publication": "sample-leadgen-saas-fixture",
     "monetization_model": "direct_lead",
@@ -74,6 +124,30 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "plain-language definition",
+        "real cost or consequence",
+        "when it does not apply"
+      ],
+      "proof": "Terms are defined from the primary source."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "FIX-INT-001",
     "publication": "sample-leadgen-saas-fixture",
     "monetization_model": "direct_lead",
@@ -111,6 +185,30 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "plain-language definition",
+        "real cost or consequence",
+        "when it does not apply"
+      ],
+      "proof": "Terms are defined from the primary source."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "FIX-INT-002",
     "publication": "sample-leadgen-saas-fixture",
     "monetization_model": "direct_lead",
@@ -148,6 +246,30 @@
     ]
   },
   {
+    "page_standard": {
+      "must_show": [
+        "plain-language definition",
+        "real cost or consequence",
+        "when it does not apply"
+      ],
+      "proof": "Terms are defined from the primary source."
+    },
+    "readiness": {
+      "ready": true,
+      "blocking": [],
+      "advisory": [
+        "Examine at least 2 competing answers (found 0).",
+        "State the original contribution: what this page adds that the vendor page and the top results do not.",
+        "State why this page deserves to exist in one sentence a reader would accept.",
+        "No observed primary evidence is recorded.",
+        "No video candidates evaluated. Video is optional. Record 'none suitable' if nothing passes.",
+        "Fewer than three buyer questions recorded. Add the follow-up questions a buyer asks next."
+      ]
+    },
+    "competitive_answer_analysis": [],
+    "original_contribution": "",
+    "defensible_reason_to_exist": "",
+    "video_plan": [],
     "opportunity_id": "FIX-INT-003",
     "publication": "sample-leadgen-saas-fixture",
     "monetization_model": "direct_lead",

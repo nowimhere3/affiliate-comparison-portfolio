@@ -1,5 +1,5 @@
 # Founder Review Queue — Sample AI DevOps Product (Direct Lead-Gen Portability Fixture)
-Generated: 2026-12-16T21:18:59Z | Model: direct_lead
+Generated: 2026-12-17T03:41:38Z | Model: direct_lead
 
 ## Requires Human Approval (Default: HOLD)
 - **[new_resource_brief] FIX-OPP-002:** [Most aware] 5-minute direct product trial setup & sandbox verification checklist (score 18, hypothesis)
